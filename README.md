@@ -15,6 +15,11 @@ the `input` folder alongside the sample input. They should be named
 `puzzle01.txt`, `puzzle02.txt`, etc. See the README in each language's
 subdirectory for further instructions.
 
+## License
+
+This repository is licensed under the GNU General Public License v3.0. See
+[LICENSE](LICENSE).
+
 ## Other resources
 
 I wrote a custom user style for the AoC website that makes it a bit more
