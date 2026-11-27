@@ -54,36 +54,17 @@ internal class Program
                 await DownloadDay(session, year, day);
                 return;
             case "download-year":
-                await DownloadYear(session, year);
+                if (year is not null)
+                {
+                    await DownloadYear(session, year.Value);
+                }
                 break;
             case "benchmark":
-                if (!year.HasValue)
-                {
-                    ConsoleWriter.Error("Year not provided.");
-                    break;
-                }
-
-                await Benchmarker.Run(year.Value, day, session);
+                await Benchmark(session, year, day);
                 break;
             case "run":
             case "solve":
-                if (!year.HasValue)
-                {
-                    ConsoleWriter.Error("Year not specified.");
-                    return;
-                }
-
-                if (day.HasValue)
-                {
-                    await RunSolver(year.Value, day.Value, part, cliArgs.ContainsKey("example"), cliArgs.ContainsKey("verbose"), session);
-                }
-                else
-                {
-                    for (var d = 1; d < PuzzlesPerYear(year.Value); d++)
-                    {
-                        await RunSolver(year.Value, d, part, cliArgs.ContainsKey("example"), cliArgs.ContainsKey("verbose"), session);
-                    }
-                }
+                await Solve(session, year, day, part, cliArgs.ContainsKey("example"), cliArgs.ContainsKey("verbose"));
                 break;
             default:
                 ConsoleWriter.Error("Invalid program argument.");
@@ -96,7 +77,7 @@ internal class Program
         var cliArgs = new Dictionary<string, string>();
         for (var i = 0; i < args.Length; i++)
         {
-            if (args[i].StartsWith("--") && args.Length >= i)
+            if (args[i].StartsWith("--") && args.Length > i + 1)
             {
                 cliArgs.Add(args[i][2..], args[i + 1]);
                 i++;
@@ -112,16 +93,7 @@ internal class Program
 
     private static async Task RunSolver(int year, int day, int? part, bool useExample, bool printOutput, string session)
     {
-        var types = typeof(PuzzleSolver).Assembly.GetTypes()
-            .Where(t => t.FullName == $"AdventOfCode.Solvers._{year}.Puzzle{day.ToString().PadLeft(2, '0')}Solver");
-
-        if (!types.Any())
-        {
-            ConsoleWriter.Error($"Can't create a solver for {year} puzzle {day}.");
-            return;
-        }
-
-        var solver = (PuzzleSolver?)Activator.CreateInstance(types.First());
+        var solver = PuzzleSoverFactory.Create(year, day, printOutput);
 
         if (solver is null)
         {
@@ -129,7 +101,6 @@ internal class Program
             return;
         }
 
-        solver.ShouldPrint = printOutput;
         if (part.HasValue)
         {
             try
@@ -181,7 +152,7 @@ internal class Program
         ConsoleWriter.Info("Downloading today's input...");
 
         var today = DateTime.Now;
-        if (today.Month != 12 || !IsValidDay(today.Year, today.Day))
+        if (today.Month != 12 || !Utilities.IsValidDay(today.Year, today.Day))
         {
             ConsoleWriter.Error("Advent of Code is not active today.");
             return;
@@ -192,13 +163,13 @@ internal class Program
 
     private static async Task DownloadDay(string session, int? year, int? day)
     {
-        if (!year.HasValue || !IsValidYear(year.Value))
+        if (!year.HasValue || !Utilities.IsValidYear(year.Value))
         {
             ConsoleWriter.Error($"Invalid year: {year}");
             return;
         }
 
-        if (!day.HasValue || !IsValidDay(year.Value, day.Value))
+        if (!day.HasValue || !Utilities.IsValidDay(year.Value, day.Value))
         {
             ConsoleWriter.Error($"Invalid day: {day}");
             return;
@@ -207,11 +178,10 @@ internal class Program
         await DownloadInner(session, year.Value, day.Value);
     }
 
-    private static async Task DownloadYear(string session, int? year)
+    private static async Task DownloadYear(string session, int year)
     {
         ConsoleWriter.Info($"Downloading all missing inputs for {year}...");
-        var maxDay = year == DateTime.Now.Year ? DateTime.Now.Day : PuzzlesPerYear(DateTime.Now.Year);
-        for (var day = 1; day <= maxDay; day++)
+        foreach (var day in Utilities.DaysForYear(year))
         {
             await DownloadDay(session, year, day);
         }
@@ -228,6 +198,38 @@ internal class Program
         if (Downloader.SetUpDirectories(year))
         {
             await Downloader.DownloadInput(year, day, session);
+        }
+    }
+
+    private static async Task Benchmark(string session, int? year, int? day)
+    {
+        if (!year.HasValue)
+        {
+            ConsoleWriter.Error("Year not provided.");
+            return;
+        }
+
+        await Benchmarker.Run(year.Value, day, session);
+    }
+
+    private static async Task Solve(string session, int? year, int? day, int? part, bool example, bool verbose)
+    {
+        if (!year.HasValue)
+        {
+            ConsoleWriter.Error("Year not specified.");
+            return;
+        }
+
+        if (day.HasValue)
+        {
+            await RunSolver(year.Value, day.Value, part, example, verbose, session);
+        }
+        else
+        {
+            foreach (var d in Utilities.DaysForYear(year.Value))
+            {
+                await RunSolver(year.Value, d, part, example, verbose, session);
+            }
         }
     }
 
@@ -256,10 +258,4 @@ internal class Program
             }
         }
     }
-
-    private static bool IsValidYear(int year) => year >= 2015 && year <= DateTime.Now.Year;
-
-    private static int PuzzlesPerYear(int year) => year < 2025 ? 25 : 12;
-
-    private static bool IsValidDay(int year, int day) => day >= 1 && day <= PuzzlesPerYear(year);
 }

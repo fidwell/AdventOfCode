@@ -15,26 +15,19 @@ internal static class Benchmarker
         ConsoleWriter.Error($"WARNING: Running benchmarks in debug mode.");
 #endif
 
-        var solvers = typeof(PuzzleSolver).Assembly.GetTypes()
-            .Where(t => t.Namespace == $"AdventOfCode.Solvers._{year}" && typeof(PuzzleSolver).IsAssignableFrom(t))
-            .Where(t => !day.HasValue || t.Name.Contains(day.Value.ToString("00")))
-            .Select(t => (PuzzleSolver?)Activator.CreateInstance(t)) ?? [];
-
-        if (!solvers.Any())
-        {
-            ConsoleWriter.Error($"No solvers found for {year}");
-            return;
-        }
-
         ConsoleWriter.Write("┌─────┬──────┬────┬─────────────┬─────────────┬─────────────┬─────────────┐");
         ConsoleWriter.Write("│ Day │ Part │  n │ Mean time   │ Mode time   │ Min time    │ Max time    │");
 
         var aggregates = new List<Aggregate>();
+        var days = day.HasValue ? [day.Value] : Utilities.DaysForYear(year);
 
-        foreach (var solver in solvers)
+        foreach (var d in days)
         {
+            var solver = PuzzleSoverFactory.Create(year, d);
             if (solver is null)
+            {
                 continue;
+            }
 
             var dayNum = int.Parse(Regexes.NonNegativeInteger().Match(solver.GetType().Name).Value);
 
@@ -64,10 +57,7 @@ internal static class Benchmarker
             aggregates.AddRange(partOne);
             WritePartLine(dayNum, 1, partOne);
 
-            var hasPartTwo =
-                (year < 2025 && dayNum < 25) ||
-                dayNum < 12;
-            if (hasPartTwo)
+            if (Utilities.HasPartTwo(year, dayNum))
             {
                 var partTwo = AggregateSolves(dayNum, 2, () => solver.SolvePartTwo(input));
                 aggregates.AddRange(partTwo);
@@ -100,7 +90,9 @@ internal static class Benchmarker
     {
         var filtered = aggregates.Where(matcher);
         if (!filtered.Any())
+        {
             return;
+        }
 
         var averageMean = new TimeSpan((long)filtered.Average(a => a.Mean.Ticks));
         var averageMode = new TimeSpan((long)filtered.Average(a => a.Mode.Ticks));
