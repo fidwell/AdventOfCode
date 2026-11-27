@@ -1,10 +1,11 @@
 ﻿using Microsoft.Extensions.Configuration;
 
-namespace AdventOfCode.ConsoleApp;
+namespace AdventOfCode;
 
 internal sealed class AocConfiguration
 {
     public string SessionKey { get; set; } = string.Empty;
+    public string InputDirectoryPath { get; set; } = string.Empty;
     public string AnswerFilePath { get; set; } = string.Empty;
 
     internal static AocConfiguration Get()

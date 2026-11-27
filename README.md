@@ -8,12 +8,39 @@ See details at [https://adventofcode.com/](https://adventofcode.com/).
 
 ## Puzzle input
 
-All of my solutions read puzzle input from a common `input` directory in the
-repository's root folder. Sample data from each puzzle is included, but my own
-personal input files are not. If you'd like to run your own, they should go in
-the `input` folder alongside the sample input. They should be named
-`puzzle01.txt`, `puzzle02.txt`, etc. See the README in each language's
-subdirectory for further instructions.
+All of my solutions read puzzle input from a common `input` directory that can
+be stored wherever you like. The C\# solution will determine the location of
+this folder with the `InputDirectoryPath` value in each `appconfig.json` file.
+(Python not implemented yet.)
+
+Expected structure:
+```text
+input/
+  2015/
+    puzzle01.txt
+    puzzle02.txt
+    puzzle03.txt
+    puzzle03_example.txt
+    ...
+  2016/
+    puzzle01.txt
+    puzzle02.txt
+    puzzle02_example.txt
+    puzzle03.txt
+    puzzle03_example.txt
+    ...
+    puzzle07.txt
+    puzzle07_part1_example.txt
+    puzzle07_part2_example.txt
+    puzzle08.txt
+    ...
+  2017/...
+  2018/...
+  ...
+```
+
+Sample data from each puzzle is included, but real input files are not. You will
+have to provide your own.
 
 ## License
 

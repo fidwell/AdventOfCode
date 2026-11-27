@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using AdventOfCode;
 using AdventOfCode.ConsoleApp;
 using AdventOfCode.Core.Input;
 using AdventOfCode.Solvers;
@@ -27,7 +28,7 @@ internal class Program
             return;
         }
 
-        var session = AocConfiguration.Get().SessionKey;
+        var configuration = AocConfiguration.Get();
 
         int? year = null, day = null, part = null;
         if (cliArgs.TryGetValue("year", out string? yearStr))
@@ -46,24 +47,24 @@ internal class Program
         switch (action)
         {
             case "download-today":
-                await DownloadToday(session);
+                await DownloadToday(configuration);
                 break;
             case "download-day":
                 ConsoleWriter.Info($"Downloading input for {year} day {day}...");
-                await DownloadDay(session, year, day);
+                await DownloadDay(configuration, year, day);
                 return;
             case "download-year":
                 if (year is not null)
                 {
-                    await DownloadYear(session, year.Value);
+                    await DownloadYear(configuration, year.Value);
                 }
                 break;
             case "benchmark":
-                await Benchmark(session, year, day);
+                await Benchmark(configuration, year, day);
                 break;
             case "run":
             case "solve":
-                await Solve(session, year, day, part, cliArgs.ContainsKey("example"), cliArgs.ContainsKey("verbose"));
+                await Solve(configuration, year, day, part, cliArgs.ContainsKey("example"), cliArgs.ContainsKey("verbose"));
                 break;
             default:
                 ConsoleWriter.Error("Invalid program argument.");
@@ -90,7 +91,7 @@ internal class Program
         return cliArgs;
     }
 
-    private static async Task RunSolver(int year, int day, int? part, bool useExample, bool printOutput, string session)
+    private static async Task RunSolver(AocConfiguration configuration, int year, int day, int? part, bool useExample, bool printOutput)
     {
         var solver = PuzzleSoverFactory.Create(year, day, printOutput);
 
@@ -105,7 +106,7 @@ internal class Program
             try
             {
                 ConsoleWriter.Info($"Solving day {day} part {part}...");
-                var input = await GetData(year, day, part.Value, useExample, session);
+                var input = await GetData(configuration, year, day, part.Value, useExample);
                 var stopwatch = new Stopwatch();
                 stopwatch.Start();
                 var result = part.Value == 1
@@ -126,14 +127,14 @@ internal class Program
                 var stopwatch = new Stopwatch();
 
                 ConsoleWriter.Info($"Solving day {day} part 1...");
-                var input1 = await GetData(year, day, 1, useExample, session);
+                var input1 = await GetData(configuration, year, day, 1, useExample);
                 stopwatch.Start();
                 var answer1 = solver.SolvePartOne(input1);
                 stopwatch.Stop();
                 ConsoleWriter.Answer(1, answer1, stopwatch.Elapsed);
 
                 ConsoleWriter.Info($"Solving day {day} part 2...");
-                var input2 = await GetData(year, day, 2, useExample, session);
+                var input2 = await GetData(configuration, year, day, 2, useExample);
                 stopwatch.Restart();
                 var answer2 = solver.SolvePartTwo(input2);
                 stopwatch.Stop();
@@ -146,7 +147,7 @@ internal class Program
         }
     }
 
-    private static async Task DownloadToday(string session)
+    private static async Task DownloadToday(AocConfiguration configuration)
     {
         ConsoleWriter.Info("Downloading today's input...");
 
@@ -157,10 +158,10 @@ internal class Program
             return;
         }
 
-        await DownloadInner(session, today.Year, today.Day);
+        await DownloadInner(configuration, today.Year, today.Day);
     }
 
-    private static async Task DownloadDay(string session, int? year, int? day)
+    private static async Task DownloadDay(AocConfiguration configuration, int? year, int? day)
     {
         if (!year.HasValue || !Utilities.IsValidYear(year.Value))
         {
@@ -174,33 +175,33 @@ internal class Program
             return;
         }
 
-        await DownloadInner(session, year.Value, day.Value);
+        await DownloadInner(configuration, year.Value, day.Value);
     }
 
-    private static async Task DownloadYear(string session, int year)
+    private static async Task DownloadYear(AocConfiguration configuration, int year)
     {
         ConsoleWriter.Info($"Downloading all missing inputs for {year}...");
         foreach (var day in Utilities.DaysForYear(year))
         {
-            await DownloadDay(session, year, day);
+            await DownloadDay(configuration, year, day);
         }
     }
 
-    private static async Task DownloadInner(string session, int year, int day)
+    private static async Task DownloadInner(AocConfiguration configuration, int year, int day)
     {
-        if (string.IsNullOrWhiteSpace(session))
+        if (string.IsNullOrWhiteSpace(configuration.SessionKey))
         {
             ConsoleWriter.Error("No session value provided.");
             return;
         }
 
-        if (Downloader.SetUpDirectories(year))
+        if (Downloader.SetUpDirectories(configuration.InputDirectoryPath, year))
         {
-            await Downloader.DownloadInput(year, day, session);
+            await Downloader.DownloadInput(configuration, year, day);
         }
     }
 
-    private static async Task Benchmark(string session, int? year, int? day)
+    private static async Task Benchmark(AocConfiguration configuration, int? year, int? day)
     {
         if (!year.HasValue)
         {
@@ -208,10 +209,10 @@ internal class Program
             return;
         }
 
-        await Benchmarker.Run(year.Value, day, session);
+        await Benchmarker.Run(year.Value, day, configuration.InputDirectoryPath);
     }
 
-    private static async Task Solve(string session, int? year, int? day, int? part, bool example, bool verbose)
+    private static async Task Solve(AocConfiguration configuration, int? year, int? day, int? part, bool example, bool verbose)
     {
         if (!year.HasValue)
         {
@@ -221,13 +222,13 @@ internal class Program
 
         if (day.HasValue)
         {
-            await RunSolver(year.Value, day.Value, part, example, verbose, session);
+            await RunSolver(configuration, year.Value, day.Value, part, example, verbose);
         }
         else
         {
             foreach (var d in Utilities.DaysForYear(year.Value))
             {
-                await RunSolver(year.Value, d, part, example, verbose, session);
+                await RunSolver(configuration, year.Value, d, part, example, verbose);
             }
         }
     }
@@ -235,21 +236,21 @@ internal class Program
     private static int? TryParseNullable(string val) =>
         int.TryParse(val, out int outValue) ? outValue : null;
 
-    private static async Task<string> GetData(int year, int day, int part, bool useExample, string session)
+    private static async Task<string> GetData(AocConfiguration configuration, int year, int day, int part, bool useExample)
     {
         try
         {
-            return DataReader.GetData(year, day, part, useExample);
+            return DataReader.GetData(configuration.InputDirectoryPath, year, day, part, useExample);
         }
         catch (FileNotFoundException) when (!useExample)
         {
             try
             {
-                if (Downloader.SetUpDirectories(year))
+                if (Downloader.SetUpDirectories(configuration.InputDirectoryPath, year))
                 {
-                    await Downloader.DownloadInput(year, day, session);
+                    await Downloader.DownloadInput(configuration, year, day);
                 }
-                return DataReader.GetData(year, day, part, useExample);
+                return DataReader.GetData(configuration.InputDirectoryPath, year, day, part, useExample);
             }
             catch
             {

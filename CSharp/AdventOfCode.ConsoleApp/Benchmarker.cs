@@ -7,7 +7,7 @@ namespace AdventOfCode.ConsoleApp;
 
 internal static class Benchmarker
 {
-    internal static async Task Run(int year, int? day, string session)
+    internal static async Task Run(AocConfiguration configuration, int year, int? day)
     {
         Console.WriteLine($"Running benchmarks for year {year}...");
 
@@ -34,14 +34,14 @@ internal static class Benchmarker
             string input;
             try
             {
-                input = DataReader.GetData(year, dayNum, 0, false);
+                input = DataReader.GetData(configuration.InputDirectoryPath, year, dayNum, 0, false);
             }
             catch (FileNotFoundException)
             {
                 try
                 {
-                    await Downloader.DownloadInput(year, dayNum, session, isVerbose: false);
-                    input = DataReader.GetData(year, dayNum, 0, false);
+                    await Downloader.DownloadInput(configuration, year, dayNum, isVerbose: false);
+                    input = DataReader.GetData(configuration.InputDirectoryPath, year, dayNum, 0, false);
                 }
                 catch
                 {

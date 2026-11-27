@@ -75,6 +75,8 @@ Update `appsettings.json` with the following values:
 - `SessionKey`: Your session token for the Advent of Code site. To get it, open
   your browser's dev tools, go to Storage (Firefox) or Application (Chrome),
   find the Advent of Code cookie named `session`, and copy its value.
+- `InputDirectoryPath`: The full path to a directory containing your inputs as
+  text files. See the main README for the file structure convention.
 - `AnswerFilePath`: The full path to your `answers.json` file. (Not implemented
   yet.)
 

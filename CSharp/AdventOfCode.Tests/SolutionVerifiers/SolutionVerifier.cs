@@ -1,6 +1,5 @@
 ﻿using AdventOfCode.Core.Input;
 using AdventOfCode.Solvers;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AdventOfCode.Tests.SolutionVerifiers;
 
@@ -13,7 +12,8 @@ public abstract class SolutionVerifier(int year)
 
     protected void Solve(PuzzleSolver solver, int puzzle, int part, bool useExample, object expected)
     {
-        var input = DataReader.GetData(Year, puzzle, part, useExample);
+        var configuration = AocConfiguration.Get();
+        var input = DataReader.GetData(configuration.InputDirectoryPath, Year, puzzle, part, useExample);
         var result = part == 1
             ? solver.SolvePartOne(input)
             : solver.SolvePartTwo(input);

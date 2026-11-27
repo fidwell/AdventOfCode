@@ -1,14 +1,12 @@
 ﻿using System.Net;
-using AdventOfCode.Core.Input;
 
 namespace AdventOfCode.ConsoleApp;
 
 internal static class Downloader
 {
-    internal static async Task DownloadInput(int year, int day, string cookie, bool isVerbose = true)
+    internal static async Task DownloadInput(AocConfiguration configuration, int year, int day, bool isVerbose = true)
     {
-        var inputDirectoryName = DataReader.GetInputDirectory();
-        var filename = Path.Combine(inputDirectoryName, year.ToString(), $"puzzle{day.ToString().PadLeft(2, '0')}.txt");
+        var filename = Path.Combine(configuration.InputDirectoryPath, year.ToString(), $"puzzle{day.ToString().PadLeft(2, '0')}.txt");
         if (File.Exists(filename))
         {
             if (isVerbose)
@@ -23,7 +21,7 @@ internal static class Downloader
 
         var uri = new Uri("https://adventofcode.com");
         var cookies = new CookieContainer();
-        cookies.Add(uri, new Cookie("session", cookie));
+        cookies.Add(uri, new Cookie("session", configuration.SessionKey));
         using var handler = new HttpClientHandler() { CookieContainer = cookies };
         using var client = new HttpClient(handler) { BaseAddress = uri };
         using var response = await client.GetAsync($"/{year}/day/{day}/input");
@@ -44,10 +42,9 @@ internal static class Downloader
         }
     }
 
-    internal static bool SetUpDirectories(int year, bool isVerbose = true)
+    internal static bool SetUpDirectories(string inputDirectory, int year, bool isVerbose = true)
     {
-        var inputDirectoryName = DataReader.GetInputDirectory();
-        if (!Directory.Exists(inputDirectoryName))
+        if (!Directory.Exists(inputDirectory))
         {
             if (isVerbose)
             {
@@ -56,7 +53,7 @@ internal static class Downloader
             return false;
         }
 
-        var thisYearDirectory = Path.Join(inputDirectoryName, year.ToString());
+        var thisYearDirectory = Path.Join(inputDirectory, year.ToString());
         if (!Directory.Exists(thisYearDirectory))
         {
             if (isVerbose)
