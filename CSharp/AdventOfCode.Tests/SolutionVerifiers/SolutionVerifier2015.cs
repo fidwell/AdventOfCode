@@ -1,16 +1,15 @@
 ﻿using AdventOfCode.Solvers._2015;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AdventOfCode.Tests.SolutionVerifiers;
 
 [TestClass]
 public class SolutionVerifier2015() : SolutionVerifier(2015)
 {
-    [DataTestMethod, Timeout(Timeout)]
-    [DataRow(1, false, 232, DisplayName = "2015.01.1-problem")]
-    [DataRow(2, false, 1783, DisplayName = "2015.01.2-problem")]
-    public void Solve_2015_01(int part, bool useExample, object expected) =>
-        Solve(new Puzzle01Solver(), 1, part, useExample, expected);
+    [TestMethod, Timeout(Timeout, CooperativeCancellation = true)]
+    [DataRow(1, false, DisplayName = "2015.01.1-problem")]
+    [DataRow(2, false, DisplayName = "2015.01.2-problem")]
+    public void Solve_2015_01(int part, bool useExample) =>
+        Solve(new Puzzle01Solver(), 1, part, useExample);
 
     [DataTestMethod, Timeout(Timeout)]
     [DataRow(1, false, 1588178, DisplayName = "2015.02.1-problem")]
