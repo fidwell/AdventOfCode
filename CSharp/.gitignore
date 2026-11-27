@@ -9,8 +9,5 @@
 [Tt]est[Rr]esult*/
 [Bb]uild[Ll]og.*
 
-# Input files
-**/Inputs/*
-
 # Launch settings for console app (contains session key)
 launchSettings.json
