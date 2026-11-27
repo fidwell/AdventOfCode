@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "AdventOfCode.ConsoleApp": {
+        "commandName": "Project",
+        "commandLineArgs": "--action benchmark --year 2025 --session YOUR_KEY_HERE"
+    }
+  }
+}
