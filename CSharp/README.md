@@ -66,11 +66,17 @@ these arguments. Options prefixed with `--` require a value, for example
     - `-verbose`: Set this flag to get extra printed console output, if
       applicable.
 - `--year` and `--day`: Pretty self-explanatory.
-- `--session`: Your session token for the Advent of Code site. To get it, open
-  your browser's dev tools, go to Storage (Firefox) or Application (Chrome),
-  find the Advent of Code cookie named `session`, and copy its value.
 - `-wait-to-exit` to wait for a keypress before exiting, in case you are running
   in a loose console window.
+
+### Configuration
+
+Update `appsettings.json` with the following values:
+- `SessionKey`: Your session token for the Advent of Code site. To get it, open
+  your browser's dev tools, go to Storage (Firefox) or Application (Chrome),
+  find the Advent of Code cookie named `session`, and copy its value.
+- `AnswerFilePath`: The full path to your `answers.json` file. (Not implemented
+  yet.)
 
 ## Progress
 
@@ -101,3 +107,6 @@ these arguments. Options prefixed with `--` require a value, for example
 | 23  | ⭐⭐ | | | | | | | | ⭐⭐ | ⭐⭐ | |
 | 24  | ⭐⭐ | | | | | | | | ⭐⭐ | ⭐⭐ | |
 | 25  | ⭐⭐ | | | | | | | | ⭐⭐ | ⭐⭐ | |
+
+(Apparently I've solved 2016 days 16 and 17, but solutions are not in this repo
+yet. I don't know where they are.)

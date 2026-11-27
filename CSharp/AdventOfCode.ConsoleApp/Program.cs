@@ -27,8 +27,7 @@ internal class Program
             return;
         }
 
-        cliArgs.TryGetValue("session", out string? session);
-        session ??= string.Empty;
+        var session = AocConfiguration.Get().SessionKey;
 
         int? year = null, day = null, part = null;
         if (cliArgs.TryGetValue("year", out string? yearStr))

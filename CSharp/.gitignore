@@ -9,5 +9,6 @@
 [Tt]est[Rr]esult*/
 [Bb]uild[Ll]og.*
 
-# Launch settings for console app (contains session key)
+# Settings for console app (contains session key)
+appsettings.json
 launchSettings.json
