@@ -400,7 +400,7 @@
     },
     "16": {
       "1": {
-        "example": "",
+        "example": "01100",
         "problem": ""
       },
       "2": {
@@ -410,11 +410,11 @@
     },
     "17": {
       "1": {
-        "example": "",
+        "example": "DDRRRD",
         "problem": ""
       },
       "2": {
-        "example": "",
+        "example": "370",
         "problem": ""
       }
     },

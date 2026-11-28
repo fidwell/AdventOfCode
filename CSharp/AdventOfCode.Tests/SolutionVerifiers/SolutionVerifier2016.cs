@@ -56,6 +56,13 @@ public class SolutionVerifier2016() : SolutionVerifier(2016)
     [DataRow(15, 1, true, DisplayName = "2016.15.1-example")]
     [DataRow(15, 1, false, DisplayName = "2016.15.1-problem")]
     [DataRow(15, 2, false, DisplayName = "2016.15.2-problem")]
+    [DataRow(16, 1, true, DisplayName = "2016.16.1-example")]
+    [DataRow(16, 1, false, DisplayName = "2016.16.1-problem")]
+    [DataRow(16, 2, false, DisplayName = "2016.16.2-problem")]
+    [DataRow(17, 1, true, DisplayName = "2016.17.1-example")]
+    [DataRow(17, 1, false, DisplayName = "2016.17.1-problem")]
+    [DataRow(17, 2, true, DisplayName = "2016.17.2-example")]
+    [DataRow(17, 2, false, DisplayName = "2016.17.2-problem")]
     public void Solve_2016(int day, int part, bool useExample)
     {
         var solver = PuzzleSoverFactory.Create(Year, day);

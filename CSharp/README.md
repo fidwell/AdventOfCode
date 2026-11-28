@@ -107,6 +107,3 @@ values:
 | 23  | ⭐⭐ | | | | | | | | ⭐⭐ | ⭐⭐ | |
 | 24  | ⭐⭐ | | | | | | | | ⭐⭐ | ⭐⭐ | |
 | 25  | ⭐⭐ | | | | | | | | ⭐⭐ | ⭐⭐ | |
-
-(Apparently I've solved 2016 days 16 and 17, but solutions are not in this repo
-yet. I don't know where they are.)
