@@ -11,11 +11,15 @@ public static class DataReader
 
         var fileWithSample = Path.Combine(inputDirectory, year.ToString(), $"puzzle{day:00}{exampleStringWithPart}.txt");
         if (File.Exists(fileWithSample))
+        {
             return File.ReadAllText(fileWithSample);
+        }
 
         var fileWithoutSample = Path.Combine(inputDirectory, year.ToString(), $"puzzle{day:00}{exampleStringWithoutPart}.txt");
         if (File.Exists(fileWithoutSample))
+        {
             return File.ReadAllText(fileWithoutSample);
+        }
 
         throw new FileNotFoundException();
     }
@@ -28,7 +32,9 @@ public static class DataReader
         }
 
         var data = File.ReadAllText(answerFilePath);
-        var root = JsonDocument.Parse(data)?.RootElement;
+
+        using var document = JsonDocument.Parse(data);
+        var root = document?.RootElement;
         if (root is null)
         {
             return "";

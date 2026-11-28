@@ -17,7 +17,8 @@ re-usable code, with an architecture that makes starting each new puzzle simple.
 
 ## Development setup
 
-Prerequisite: .NET SDK with `net11.0` targeting support (.NET 11 or later). Run all commands from the `CSharp` directory:
+Prerequisite: .NET SDK with `net11.0` targeting support (.NET 11 or later). Run
+all commands from the `CSharp` directory:
 
 ```powershell
 dotnet build AdventOfCode.slnx
@@ -28,30 +29,24 @@ dotnet run --project AdventOfCode.ConsoleApp --action run --year 2025 --day 1 --
 The solution targets `net11.0` and `x64`. NuGet packages are restored
 automatically by `dotnet build` and `dotnet test`.
 
-Input lookup currently walks up from the current directory until it finds a
-folder named `AdventOfCode`, so keep that repository folder name until the path
-handling is made configurable.
-
 ## Running the solvers
 
-If you'd like to try this code yourself, put your puzzle input in the `input`
-directory at the repository root. (See the root README for more info.)
+If you'd like to try this code yourself, put your puzzle input in the configured
+`InputDirectoryPath` directory. (See the root README for more info.) Create
+`answers.json` (based on `answers.json.example`) with your own personal puzzle
+solutions. Then simply run the unit tests in the `SolutionVerifiers` namespace.
+If your input and answer files are properly set up, the tests should pass for
+any part I've implemented.
 
-Unit tests for puzzle solvers are in the `SolutionVerifiers` namespace. Before
-running the tests, change the values in each `DataRow` attribute to match what
-your solution ought to be. Then simply run the unit tests. If your input files
-are properly set up, they should pass for any part I've implemented.
-
-Solution verifier tests use explicit timeouts defined in `SolutionVerifier.cs`:
-2 seconds normally, 5 seconds where `LongTimeout` is used, and no timeout for
-some solutions that can run very long. Utility tests also have no timeout.
+Test may have no timeouts; if your solutions take a long time to run, the tests
+will not fail if they take too long.
 
 ## Console app
 
 I've created a utility application to download input files automatically, run
 solvers on-demand, and perform benchmarks. Run the application in a console with
-these arguments. Options prefixed with `--` require a value, for example
-`--year 2025`. Single-dash flags such as `-example` do not take values.
+these arguments. Options prefixed with `--` require a value, for example `--year
+2025`. Single-dash flags such as `-example` do not take values.
 
 - `--action`
   - `download-today` to get today's puzzle input;

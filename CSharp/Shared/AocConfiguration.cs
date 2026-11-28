@@ -11,7 +11,7 @@ internal sealed class AocConfiguration
     internal static AocConfiguration Get()
     {
         var configurationRoot = new ConfigurationBuilder()
-            .SetBasePath(Directory.GetCurrentDirectory())
+            .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("appsettings.json", optional: false)
             .Build();
         return configurationRoot.GetSection("AdventOfCode").Get<AocConfiguration>() ?? new();

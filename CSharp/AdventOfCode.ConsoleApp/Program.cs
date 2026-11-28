@@ -209,7 +209,7 @@ internal class Program
             return;
         }
 
-        await Benchmarker.Run(year.Value, day, configuration.InputDirectoryPath);
+        await Benchmarker.Run(configuration, year.Value, day);
     }
 
     private static async Task Solve(AocConfiguration configuration, int? year, int? day, int? part, bool example, bool verbose)
