@@ -64,9 +64,13 @@ these arguments. Options prefixed with `--` require a value, for example `--year
 - `-wait-to-exit` to wait for a keypress before exiting, in case you are running
   in a loose console window.
 
+If you want to run from Visual Studio, create `launchSettings.json` based on
+`launchSettings.json.example` to fill in whichever arguments you prefer.
+
 ### Configuration
 
-Update `appsettings.json` with the following values:
+Create `appsettings.json` based on `appsettings.json.example` with the following
+values:
 - `SessionKey`: Your session token for the Advent of Code site. To get it, open
   your browser's dev tools, go to Storage (Firefox) or Application (Chrome),
   find the Advent of Code cookie named `session`, and copy its value.

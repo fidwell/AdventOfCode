@@ -40,6 +40,16 @@ internal static class Benchmarker
             {
                 try
                 {
+                    if (string.IsNullOrWhiteSpace(configuration.SessionKey))
+                    {
+                        ConsoleWriter.Write($"│             │ No session value provided.                                        │");
+                        break;
+                    }
+                    if (!Downloader.SetUpDirectories(configuration.InputDirectoryPath, year))
+                    {
+                        ConsoleWriter.Write($"│             │ Couldn't set up directories.                                      │");
+                        break;
+                    }
                     await Downloader.DownloadInput(configuration, year, dayNum, isVerbose: false);
                     input = DataReader.GetData(configuration.InputDirectoryPath, year, dayNum, 0, false);
                 }

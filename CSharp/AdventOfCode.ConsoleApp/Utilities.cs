@@ -25,7 +25,7 @@ internal static class Utilities
     /// </summary>
     /// <param name="year"></param>
     /// <returns></returns>
-    internal static bool IsValidYear(int year) => year >= 2015;
+    internal static bool IsValidYear(int year) => year >= 2015 && year <= DateTime.Today.Year;
 
     /// <summary>
     /// Determines whether there was a valid Advent of Code puzzle
@@ -39,6 +39,17 @@ internal static class Utilities
 
     private static int PuzzlesPerYear(int year) => year < 2025 ? 25 : 12;
 
-    private static bool IsInTheFuture(int year, int day) =>
-        new DateTime(year, 12, day).Date > DateTime.Today;
+    private static bool IsInTheFuture(int year, int day)
+    {
+        try
+        {
+            var date = new DateTime(year, 12, day);
+            return date > DateTime.Today;
+        }
+        catch
+        {
+            // Invalid date parameters; return true so we skip this day.
+            return true;
+        }
+    }
 }

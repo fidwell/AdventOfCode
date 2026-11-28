@@ -10,8 +10,8 @@ See details at [https://adventofcode.com/](https://adventofcode.com/).
 
 ## Puzzle input
 
-All of my solutions read puzzle input from a common `input` directory that can
-be stored wherever you like. The C\# solution will determine the location of
+All of my C\# solutions read puzzle input from a common `input` directory that
+can be stored wherever you like. The C\# solution will determine the location of
 this folder with the `InputDirectoryPath` value in each `appsettings.json` file.
 (Python not implemented yet.)
 

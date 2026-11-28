@@ -21,7 +21,7 @@ public static class DataReader
             return File.ReadAllText(fileWithoutSample);
         }
 
-        throw new FileNotFoundException();
+        throw new FileNotFoundException("Could not find input file.", fileWithoutSample);
     }
 
     public static string GetAnswer(string answerFilePath, int year, int day, int part, bool useExample)

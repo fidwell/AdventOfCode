@@ -54,10 +54,7 @@ internal class Program
                 await DownloadDay(configuration, year, day);
                 return;
             case "download-year":
-                if (year is not null)
-                {
-                    await DownloadYear(configuration, year.Value);
-                }
+                await DownloadYear(configuration, year);
                 break;
             case "benchmark":
                 await Benchmark(configuration, year, day);
@@ -79,12 +76,12 @@ internal class Program
         {
             if (args[i].StartsWith("--") && args.Length > i + 1)
             {
-                cliArgs.Add(args[i][2..], args[i + 1]);
+                cliArgs.TryAdd(args[i][2..], args[i + 1]);
                 i++;
             }
             else if (args[i].StartsWith('-'))
             {
-                cliArgs.Add(args[i][1..], string.Empty);
+                cliArgs.TryAdd(args[i][1..], string.Empty);
             }
         }
 
@@ -178,10 +175,16 @@ internal class Program
         await DownloadInner(configuration, year.Value, day.Value);
     }
 
-    private static async Task DownloadYear(AocConfiguration configuration, int year)
+    private static async Task DownloadYear(AocConfiguration configuration, int? year)
     {
+        if (!year.HasValue)
+        {
+            ConsoleWriter.Error("No year provided.");
+            return;
+        }
+
         ConsoleWriter.Info($"Downloading all missing inputs for {year}...");
-        foreach (var day in Utilities.DaysForYear(year))
+        foreach (var day in Utilities.DaysForYear(year.Value))
         {
             await DownloadDay(configuration, year, day);
         }
@@ -209,6 +212,12 @@ internal class Program
             return;
         }
 
+        if (!Utilities.IsValidYear(year.Value))
+        {
+            ConsoleWriter.Error("Invalid year provided.");
+            return;
+        }
+
         await Benchmarker.Run(configuration, year.Value, day);
     }
 
@@ -220,13 +229,27 @@ internal class Program
             return;
         }
 
+        if (!Utilities.IsValidYear(year.Value))
+        {
+            ConsoleWriter.Error("Invalid year provided.");
+            return;
+        }
+
         if (day.HasValue)
         {
             await RunSolver(configuration, year.Value, day.Value, part, example, verbose);
         }
         else
         {
-            foreach (var d in Utilities.DaysForYear(year.Value))
+            var daysForYear = Utilities.DaysForYear(year.Value);
+
+            if (!daysForYear.Any())
+            {
+                ConsoleWriter.Error("No valid days for this year.");
+                return;
+            }
+
+            foreach (var d in daysForYear)
             {
                 await RunSolver(configuration, year.Value, d, part, example, verbose);
             }
