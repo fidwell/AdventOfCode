@@ -1,0 +1,2718 @@
+{
+  "2015": {
+    "1": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "2": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "3": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "4": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "5": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "2",
+        "problem": ""
+      }
+    },
+    "6": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "7": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "8": {
+      "1": {
+        "example": "12",
+        "problem": ""
+      },
+      "2": {
+        "example": "19",
+        "problem": ""
+      }
+    },
+    "9": {
+      "1": {
+        "example": "605",
+        "problem": ""
+      },
+      "2": {
+        "example": "982",
+        "problem": ""
+      }
+    },
+    "10": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "11": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "12": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "13": {
+      "1": {
+        "example": "330",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "14": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "15": {
+      "1": {
+        "example": "62842880",
+        "problem": ""
+      },
+      "2": {
+        "example": "57600000",
+        "problem": ""
+      }
+    },
+    "16": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "17": {
+      "1": {
+        "example": "4",
+        "problem": ""
+      },
+      "2": {
+        "example": "3",
+        "problem": ""
+      }
+    },
+    "18": {
+      "1": {
+        "example": "4",
+        "problem": ""
+      },
+      "2": {
+        "example": "17",
+        "problem": ""
+      }
+    },
+    "19": {
+      "1": {
+        "example": "7",
+        "problem": ""
+      },
+      "2": {
+        "example": "6",
+        "problem": ""
+      }
+    },
+    "20": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "21": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "22": {
+      "1": {
+        "example": "226",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "23": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "24": {
+      "1": {
+        "example": "99",
+        "problem": ""
+      },
+      "2": {
+        "example": "44",
+        "problem": ""
+      }
+    },
+    "25": {
+      "1": {
+        "example": "",
+        "problem": ""
+      }
+    }
+  },
+  "2016": {
+    "1": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "2": {
+      "1": {
+        "example": "1985",
+        "problem": ""
+      },
+      "2": {
+        "example": "5DB3",
+        "problem": ""
+      }
+    },
+    "3": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "4": {
+      "1": {
+        "example": "1514",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "5": {
+      "1": {
+        "example": "18f47a30",
+        "problem": ""
+      },
+      "2": {
+        "example": "05ace8e3",
+        "problem": ""
+      }
+    },
+    "6": {
+      "1": {
+        "example": "easter",
+        "problem": ""
+      },
+      "2": {
+        "example": "advent",
+        "problem": ""
+      }
+    },
+    "7": {
+      "1": {
+        "example": "2",
+        "problem": ""
+      },
+      "2": {
+        "example": "3",
+        "problem": ""
+      }
+    },
+    "8": {
+      "1": {
+        "example": "6",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "9": {
+      "1": {
+        "example": "18",
+        "problem": ""
+      },
+      "2": {
+        "example": "241920",
+        "problem": ""
+      }
+    },
+    "10": {
+      "1": {
+        "example": "2",
+        "problem": ""
+      },
+      "2": {
+        "example": "30",
+        "problem": ""
+      }
+    },
+    "11": {
+      "1": {
+        "example": "11",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "12": {
+      "1": {
+        "example": "42",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "13": {
+      "1": {
+        "example": "11",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "14": {
+      "1": {
+        "example": "22728",
+        "problem": ""
+      },
+      "2": {
+        "example": "22551",
+        "problem": ""
+      }
+    },
+    "15": {
+      "1": {
+        "example": "5",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "16": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "17": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "18": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "19": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "20": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "21": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "22": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "23": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "24": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "25": {
+      "1": {
+        "example": "",
+        "problem": ""
+      }
+    }
+  },
+  "2017": {
+    "1": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "2": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "3": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "4": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "5": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "6": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "7": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "8": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "9": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "10": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "11": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "12": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "13": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "14": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "15": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "16": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "17": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "18": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "19": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "20": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "21": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "22": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "23": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "24": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "25": {
+      "1": {
+        "example": "",
+        "problem": ""
+      }
+    }
+  },
+  "2018": {
+    "1": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "2": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "3": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "4": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "5": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "6": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "7": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "8": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "9": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "10": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "11": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "12": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "13": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "14": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "15": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "16": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "17": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "18": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "19": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "20": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "21": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "22": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "23": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "24": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "25": {
+      "1": {
+        "example": "",
+        "problem": ""
+      }
+    }
+  },
+  "2019": {
+    "1": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "2": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "3": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "4": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "5": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "6": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "7": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "8": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "9": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "10": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "11": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "12": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "13": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "14": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "15": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "16": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "17": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "18": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "19": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "20": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "21": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "22": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "23": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "24": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "25": {
+      "1": {
+        "example": "",
+        "problem": ""
+      }
+    }
+  },
+  "2020": {
+    "1": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "2": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "3": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "4": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "5": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "6": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "7": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "8": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "9": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "10": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "11": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "12": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "13": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "14": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "15": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "16": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "17": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "18": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "19": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "20": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "21": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "22": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "23": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "24": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "25": {
+      "1": {
+        "example": "",
+        "problem": ""
+      }
+    }
+  },
+  "2021": {
+    "1": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "2": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "3": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "4": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "5": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "6": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "7": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "8": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "9": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "10": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "11": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "12": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "13": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "14": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "15": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "16": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "17": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "18": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "19": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "20": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "21": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "22": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "23": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "24": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "25": {
+      "1": {
+        "example": "",
+        "problem": ""
+      }
+    }
+  },
+  "2022": {
+    "1": {
+      "1": {
+        "example": "24000",
+        "problem": ""
+      },
+      "2": {
+        "example": "45000",
+        "problem": ""
+      }
+    },
+    "2": {
+      "1": {
+        "example": "15",
+        "problem": ""
+      },
+      "2": {
+        "example": "12",
+        "problem": ""
+      }
+    },
+    "3": {
+      "1": {
+        "example": "157",
+        "problem": ""
+      },
+      "2": {
+        "example": "70",
+        "problem": ""
+      }
+    },
+    "4": {
+      "1": {
+        "example": "2",
+        "problem": ""
+      },
+      "2": {
+        "example": "4",
+        "problem": ""
+      }
+    },
+    "5": {
+      "1": {
+        "example": "CMZ",
+        "problem": ""
+      },
+      "2": {
+        "example": "MCD",
+        "problem": ""
+      }
+    },
+    "6": {
+      "1": {
+        "example": "7",
+        "problem": ""
+      },
+      "2": {
+        "example": "19",
+        "problem": ""
+      }
+    },
+    "7": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "8": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "9": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "10": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "11": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "12": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "13": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "14": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "15": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "16": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "17": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "18": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "19": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "20": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "21": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "22": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "23": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "24": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "25": {
+      "1": {
+        "example": "",
+        "problem": ""
+      }
+    }
+  },
+  "2023": {
+    "1": {
+      "1": {
+        "example": "142",
+        "problem": ""
+      },
+      "2": {
+        "example": "281",
+        "problem": ""
+      }
+    },
+    "2": {
+      "1": {
+        "example": "8",
+        "problem": ""
+      },
+      "2": {
+        "example": "2286",
+        "problem": ""
+      }
+    },
+    "3": {
+      "1": {
+        "example": "4361",
+        "problem": ""
+      },
+      "2": {
+        "example": "467835",
+        "problem": ""
+      }
+    },
+    "4": {
+      "1": {
+        "example": "13",
+        "problem": ""
+      },
+      "2": {
+        "example": "30",
+        "problem": ""
+      }
+    },
+    "5": {
+      "1": {
+        "example": "35",
+        "problem": ""
+      },
+      "2": {
+        "example": "46",
+        "problem": ""
+      }
+    },
+    "6": {
+      "1": {
+        "example": "288",
+        "problem": ""
+      },
+      "2": {
+        "example": "71503",
+        "problem": ""
+      }
+    },
+    "7": {
+      "1": {
+        "example": "6440",
+        "problem": ""
+      },
+      "2": {
+        "example": "5905",
+        "problem": ""
+      }
+    },
+    "8": {
+      "1": {
+        "example": "6",
+        "problem": ""
+      },
+      "2": {
+        "example": "6",
+        "problem": ""
+      }
+    },
+    "9": {
+      "1": {
+        "example": "114",
+        "problem": ""
+      },
+      "2": {
+        "example": "2",
+        "problem": ""
+      }
+    },
+    "10": {
+      "1": {
+        "example": "8",
+        "problem": ""
+      },
+      "2": {
+        "example": "10",
+        "problem": ""
+      }
+    },
+    "11": {
+      "1": {
+        "example": "374",
+        "problem": ""
+      },
+      "2": {
+        "example": "82000210",
+        "problem": ""
+      }
+    },
+    "12": {
+      "1": {
+        "example": "21",
+        "problem": ""
+      },
+      "2": {
+        "example": "525152",
+        "problem": ""
+      }
+    },
+    "13": {
+      "1": {
+        "example": "405",
+        "problem": ""
+      },
+      "2": {
+        "example": "400",
+        "problem": ""
+      }
+    },
+    "14": {
+      "1": {
+        "example": "136",
+        "problem": ""
+      },
+      "2": {
+        "example": "64",
+        "problem": ""
+      }
+    },
+    "15": {
+      "1": {
+        "example": "1320",
+        "problem": ""
+      },
+      "2": {
+        "example": "145",
+        "problem": ""
+      }
+    },
+    "16": {
+      "1": {
+        "example": "46",
+        "problem": ""
+      },
+      "2": {
+        "example": "51",
+        "problem": ""
+      }
+    },
+    "17": {
+      "1": {
+        "example": "102",
+        "problem": ""
+      },
+      "2": {
+        "example": "94",
+        "problem": ""
+      }
+    },
+    "18": {
+      "1": {
+        "example": "62",
+        "problem": ""
+      },
+      "2": {
+        "example": "952408144115",
+        "problem": ""
+      }
+    },
+    "19": {
+      "1": {
+        "example": "19114",
+        "problem": ""
+      },
+      "2": {
+        "example": "167409079868000",
+        "problem": ""
+      }
+    },
+    "20": {
+      "1": {
+        "example": "11687500",
+        "problem": ""
+      },
+      "2": {
+        "example": "1",
+        "problem": ""
+      }
+    },
+    "21": {
+      "1": {
+        "example": "16",
+        "problem": ""
+      },
+      "2": {
+        "example": "6536",
+        "problem": ""
+      }
+    },
+    "22": {
+      "1": {
+        "example": "5",
+        "problem": ""
+      },
+      "2": {
+        "example": "7",
+        "problem": ""
+      }
+    },
+    "23": {
+      "1": {
+        "example": "94",
+        "problem": ""
+      },
+      "2": {
+        "example": "154",
+        "problem": ""
+      }
+    },
+    "24": {
+      "1": {
+        "example": "2",
+        "problem": ""
+      },
+      "2": {
+        "example": "47",
+        "problem": ""
+      }
+    },
+    "25": {
+      "1": {
+        "example": "54",
+        "problem": ""
+      }
+    }
+  },
+  "2024": {
+    "1": {
+      "1": {
+        "example": "11",
+        "problem": ""
+      },
+      "2": {
+        "example": "31",
+        "problem": ""
+      }
+    },
+    "2": {
+      "1": {
+        "example": "2",
+        "problem": ""
+      },
+      "2": {
+        "example": "4",
+        "problem": ""
+      }
+    },
+    "3": {
+      "1": {
+        "example": "161",
+        "problem": ""
+      },
+      "2": {
+        "example": "48",
+        "problem": ""
+      }
+    },
+    "4": {
+      "1": {
+        "example": "18",
+        "problem": ""
+      },
+      "2": {
+        "example": "9",
+        "problem": ""
+      }
+    },
+    "5": {
+      "1": {
+        "example": "143",
+        "problem": ""
+      },
+      "2": {
+        "example": "123",
+        "problem": ""
+      }
+    },
+    "6": {
+      "1": {
+        "example": "41",
+        "problem": ""
+      },
+      "2": {
+        "example": "6",
+        "problem": ""
+      }
+    },
+    "7": {
+      "1": {
+        "example": "3749",
+        "problem": ""
+      },
+      "2": {
+        "example": "11387",
+        "problem": ""
+      }
+    },
+    "8": {
+      "1": {
+        "example": "14",
+        "problem": ""
+      },
+      "2": {
+        "example": "34",
+        "problem": ""
+      }
+    },
+    "9": {
+      "1": {
+        "example": "1928",
+        "problem": ""
+      },
+      "2": {
+        "example": "2858",
+        "problem": ""
+      }
+    },
+    "10": {
+      "1": {
+        "example": "36",
+        "problem": ""
+      },
+      "2": {
+        "example": "81",
+        "problem": ""
+      }
+    },
+    "11": {
+      "1": {
+        "example": "55312",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "12": {
+      "1": {
+        "example": "1930",
+        "problem": ""
+      },
+      "2": {
+        "example": "1206",
+        "problem": ""
+      }
+    },
+    "13": {
+      "1": {
+        "example": "480",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "14": {
+      "1": {
+        "example": "12",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "15": {
+      "1": {
+        "example": "10092",
+        "problem": ""
+      },
+      "2": {
+        "example": "9021",
+        "problem": ""
+      }
+    },
+    "16": {
+      "1": {
+        "example": "7036",
+        "problem": ""
+      },
+      "2": {
+        "example": "45",
+        "problem": ""
+      }
+    },
+    "17": {
+      "1": {
+        "example": "4,6,3,5,6,3,5,2,1,0",
+        "problem": ""
+      },
+      "2": {
+        "example": "117440",
+        "problem": ""
+      }
+    },
+    "18": {
+      "1": {
+        "example": "22",
+        "problem": ""
+      },
+      "2": {
+        "example": "6,1",
+        "problem": ""
+      }
+    },
+    "19": {
+      "1": {
+        "example": "6",
+        "problem": ""
+      },
+      "2": {
+        "example": "16",
+        "problem": ""
+      }
+    },
+    "20": {
+      "1": {
+        "example": "44",
+        "problem": ""
+      },
+      "2": {
+        "example": "285",
+        "problem": ""
+      }
+    },
+    "21": {
+      "1": {
+        "example": "126384",
+        "problem": ""
+      },
+      "2": {
+        "example": "154115708116294",
+        "problem": ""
+      }
+    },
+    "22": {
+      "1": {
+        "example": "37327623",
+        "problem": ""
+      },
+      "2": {
+        "example": "23",
+        "problem": ""
+      }
+    },
+    "23": {
+      "1": {
+        "example": "7",
+        "problem": ""
+      },
+      "2": {
+        "example": "co,de,ka,ta",
+        "problem": ""
+      }
+    },
+    "24": {
+      "1": {
+        "example": "2024",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "25": {
+      "1": {
+        "example": "3",
+        "problem": ""
+      }
+    }
+  },
+  "2025": {
+    "1": {
+      "1": {
+        "example": "3",
+        "problem": ""
+      },
+      "2": {
+        "example": "6",
+        "problem": ""
+      }
+    },
+    "2": {
+      "1": {
+        "example": "1227775554",
+        "problem": ""
+      },
+      "2": {
+        "example": "4174379265",
+        "problem": ""
+      }
+    },
+    "3": {
+      "1": {
+        "example": "357",
+        "problem": ""
+      },
+      "2": {
+        "example": "3121910778619",
+        "problem": ""
+      }
+    },
+    "4": {
+      "1": {
+        "example": "13",
+        "problem": ""
+      },
+      "2": {
+        "example": "43",
+        "problem": ""
+      }
+    },
+    "5": {
+      "1": {
+        "example": "3",
+        "problem": ""
+      },
+      "2": {
+        "example": "14",
+        "problem": ""
+      }
+    },
+    "6": {
+      "1": {
+        "example": "4277556",
+        "problem": ""
+      },
+      "2": {
+        "example": "3263827",
+        "problem": ""
+      }
+    },
+    "7": {
+      "1": {
+        "example": "21",
+        "problem": ""
+      },
+      "2": {
+        "example": "40",
+        "problem": ""
+      }
+    },
+    "8": {
+      "1": {
+        "example": "40",
+        "problem": ""
+      },
+      "2": {
+        "example": "25272",
+        "problem": ""
+      }
+    },
+    "9": {
+      "1": {
+        "example": "50",
+        "problem": ""
+      },
+      "2": {
+        "example": "24",
+        "problem": ""
+      }
+    },
+    "10": {
+      "1": {
+        "example": "7",
+        "problem": ""
+      },
+      "2": {
+        "example": "33",
+        "problem": ""
+      }
+    },
+    "11": {
+      "1": {
+        "example": "5",
+        "problem": ""
+      },
+      "2": {
+        "example": "2",
+        "problem": ""
+      }
+    },
+    "12": {
+      "1": {
+        "example": "2",
+        "problem": ""
+      }
+    }
+  },
+  "2026": {
+    "1": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "2": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "3": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "4": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "5": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "6": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "7": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "8": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "9": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "10": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "11": {
+      "1": {
+        "example": "",
+        "problem": ""
+      },
+      "2": {
+        "example": "",
+        "problem": ""
+      }
+    },
+    "12": {
+      "1": {
+        "example": "",
+        "problem": ""
+      }
+    }
+  }
+}

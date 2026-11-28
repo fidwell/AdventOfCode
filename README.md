@@ -2,7 +2,9 @@
 
 My implementations for the yearly Advent of Code puzzle series.
 
-> Advent of Code is an Advent calendar of small programming puzzles for a variety of skill sets and skill levels that can be solved in any programming language you like.
+> Advent of Code is an Advent calendar of small programming puzzles for a
+> variety of skill sets and skill levels that can be solved in any programming
+> language you like.
 
 See details at [https://adventofcode.com/](https://adventofcode.com/).
 
@@ -41,6 +43,17 @@ input/
 
 Sample data from each puzzle is included, but real input files are not. You will
 have to provide your own.
+
+## Puzzle output
+
+All of my solution tests verify their answers from a common `answers.json` file
+that can be stored wherever you like. The C\# solution will determine the
+location of this folder with the `AnswerFilePath` value in each
+`appsettings.json` file. (Python not implemented yet.)
+
+The example answers for each puzzle is included, but real answers are not. You
+will have to provide your own. Copy `answers.json.example` and fill in the empty
+strings.
 
 ## License
 
