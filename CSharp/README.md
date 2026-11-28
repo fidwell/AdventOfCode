@@ -7,39 +7,53 @@ re-usable code, with an architecture that makes starting each new puzzle simple.
 
 ## Solution architecture overview
 
-- `AdventOfCode.ConsoleApp`: Input downloader; see below.
+- `AdventOfCode.ConsoleApp`: Command-line utility for downloading input, running
+  solvers individually, and benchmarking suites; see below.
 - `AdventOfCode.Core`: Common library functions.
 - `AdventOfCode.Solvers`: Classes for solving each problem. Each solver
-  implements the `IPuzzleSolver` interface, which should contain separate
+  implements the `PuzzleSolver` abstract class, which requires separate
   implementations for both parts of each day's puzzle.
 - `AdventOfCode.Tests`: Unit tests for solvers and some library functions.
 
+## Development setup
+
+Prerequisite: .NET SDK with `net11.0` targeting support (.NET 11 or later). Run
+all commands from the `CSharp` directory:
+
+```powershell
+dotnet build AdventOfCode.slnx
+dotnet test AdventOfCode.Tests/AdventOfCode.Tests.csproj
+dotnet run --project AdventOfCode.ConsoleApp --action run --year 2025 --day 1 --part 1
+```
+
+The solution targets `net11.0` and `x64`. NuGet packages are restored
+automatically by `dotnet build` and `dotnet test`.
+
 ## Running the solvers
 
-If you'd like to try this code yourself, put your puzzle input in the `input`
-directory at the repository root. (See the root README for more info.)
+If you'd like to try this code yourself, put your puzzle input in the configured
+`InputDirectoryPath` directory. (See the root README for more info.) Create
+`answers.json` (based on `answers.json.example`) with your own personal puzzle
+solutions. Then simply run the unit tests in the `SolutionVerifiers` namespace.
+If your input and answer files are properly set up, the tests should pass for
+any part I've implemented.
 
-Unit tests for puzzle solvers are in the `SolutionVerifiers` namespace. Before
-running the tests, change the values in each `DataRow` attribute to match what
-your solution ought to be. Then simply run the unit tests. If your input files
-are properly set up, they should pass for any part I've implemented.
-
-Most tests have a default timeout of 2 seconds, after which the tests will fail.
-Tests without a timeout may run for a long time. I should rewrite those at some
-point in the future to make them faster.
+Test may have no timeouts; if your solutions take a long time to run, the tests
+will not fail if they take too long.
 
 ## Console app
 
-I've created a utility application to download input files for you
-automatically. Run the application in a console with these arguments:
+I've created a utility application to download input files automatically, run
+solvers on-demand, and perform benchmarks. Run the application in a console with
+these arguments. Options prefixed with `--` require a value, for example `--year
+2025`. Single-dash flags such as `-example` do not take values.
 
 - `--action`
   - `download-today` to get today's puzzle input;
   - `download-day` to get an older day's input;
   - `download-year` to get a whole year's inputs at once;
-  - `benchmark` or `benchmarks` to run performance benchmarks for a given year.
-    The application will generate a fancy table with some statistics for each
-    solver.
+  - `benchmark` to run performance benchmarks for a given year. The application
+    will generate a fancy table with some statistics for each solver.
   - `run` or `solve` to run the solver for a specific year, day, and part.
     - `--part` is optional; if omitted, the application will run both.
     - `-example`: Set this flag if you want to test against the example input
@@ -47,9 +61,22 @@ automatically. Run the application in a console with these arguments:
     - `-verbose`: Set this flag to get extra printed console output, if
       applicable.
 - `--year` and `--day`: Pretty self-explanatory.
-- `--session`: Your session token for the Advent of Code site. To get it, open
+- `-wait-to-exit` to wait for a keypress before exiting, in case you are running
+  in a loose console window.
+
+If you want to run from Visual Studio, create `launchSettings.json` based on
+`launchSettings.json.example` to fill in whichever arguments you prefer.
+
+### Configuration
+
+Create `appsettings.json` based on `appsettings.json.example` with the following
+values:
+- `SessionKey`: Your session token for the Advent of Code site. To get it, open
   your browser's dev tools, go to Storage (Firefox) or Application (Chrome),
   find the Advent of Code cookie named `session`, and copy its value.
+- `InputDirectoryPath`: The full path to a directory containing your inputs as
+  text files. See the main README for the file structure convention.
+- `AnswerFilePath`: The full path to your `answers.json` file.
 
 ## Progress
 
@@ -80,3 +107,6 @@ automatically. Run the application in a console with these arguments:
 | 23  | ⭐⭐ | | | | | | | | ⭐⭐ | ⭐⭐ | |
 | 24  | ⭐⭐ | | | | | | | | ⭐⭐ | ⭐⭐ | |
 | 25  | ⭐⭐ | | | | | | | | ⭐⭐ | ⭐⭐ | |
+
+(Apparently I've solved 2016 days 16 and 17, but solutions are not in this repo
+yet. I don't know where they are.)

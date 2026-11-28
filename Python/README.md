@@ -14,10 +14,30 @@ un-optimized.
 So far, each puzzle's code is very self-contained, so I haven't needed any
 common utility functions.
 
+## Development setup
+
+Prerequisite: Python 3.x (standard library only). Visual Studio Code is optional
+to use the built-in test runner.
+
+Run all commands from the `Python` directory:
+
+```powershell
+python -m unittest discover -s tests -p "test*.py" -v
+python -m unittest tests._2022.test_2022_solver01 -v
+```
+
+Input paths are currently relative to the `Python` directory and use Windows
+separators, so use `Python` as the working directory until path handling is made
+portable.
+
 ## Running the solvers
 
 If you'd like to try this code yourself, put your puzzle input in the `input`
 directory at the repository root. (See the root README for more info.)
+
+The expected answers in the tests are specific to my personal puzzle input. If
+you're using your own input, update the expected values in the test files before
+running them.
 
 I wrote this code in Visual Studio Code and use the built-in testing suite to
 run my solution verifiers. All tests should appear in VSCode's "Testing" panel,

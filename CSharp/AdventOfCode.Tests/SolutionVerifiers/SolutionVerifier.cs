@@ -1,6 +1,5 @@
 ﻿using AdventOfCode.Core.Input;
 using AdventOfCode.Solvers;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AdventOfCode.Tests.SolutionVerifiers;
 
@@ -11,12 +10,31 @@ public abstract class SolutionVerifier(int year)
     protected const int MaxTimeout = 15000;
     protected readonly int Year = year;
 
-    protected void Solve(PuzzleSolver solver, int puzzle, int part, bool useExample, object expected)
+    protected void Solve(PuzzleSolver solver, int day, int part, bool useExample, object expected)
     {
-        var input = DataReader.GetData(Year, puzzle, part, useExample);
+        var configuration = AocConfiguration.Get();
+        var input = DataReader.GetData(configuration.InputDirectoryPath, Year, day, part, useExample);
         var result = part == 1
             ? solver.SolvePartOne(input)
             : solver.SolvePartTwo(input);
+        Assert.AreEqual(expected.ToString(), result.ToString());
+    }
+
+    protected void Solve(PuzzleSolver solver, int day, int part, bool useExample)
+    {
+        var configuration = AocConfiguration.Get();
+        var expected = DataReader.GetAnswer(configuration.AnswerFilePath, Year, day, part, useExample);
+
+        if (string.IsNullOrWhiteSpace(expected))
+        {
+            Assert.Fail("No expected value for this puzzle.");
+        }
+
+        var input = DataReader.GetData(configuration.InputDirectoryPath, Year, day, part, useExample);
+        var result = part == 1
+            ? solver.SolvePartOne(input)
+            : solver.SolvePartTwo(input);
+
         Assert.AreEqual(expected.ToString(), result.ToString());
     }
 }

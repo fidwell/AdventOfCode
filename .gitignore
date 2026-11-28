@@ -1,3 +1,6 @@
 # Input files
 input/**/*.txt
 !input/**/*example.txt
+
+# Answer file
+answers.json
