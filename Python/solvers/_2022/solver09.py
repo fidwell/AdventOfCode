@@ -1,10 +1,12 @@
 def solve_part1(data):
-    return str(len(solve(data, 2)))
+    return str(len(solve_inner(data, 2)))
+
 
 def solve_part2(data):
-    return str(len(solve(data, 10)))
+    return str(len(solve_inner(data, 10)))
 
-def solve(data, knot_count):
+
+def solve_inner(data, knot_count):
     knots = [(0, 0)] * knot_count
     expanded_instructions = []
     for instruction in data:
@@ -24,6 +26,7 @@ def solve(data, knot_count):
         tail_visited.add(knots[-1])
     return tail_visited
 
+
 def move(direction, knot):
     if direction == "R":
         return (knot[0] + 1, knot[1])
@@ -34,6 +37,7 @@ def move(direction, knot):
     if direction == "U":
         return (knot[0], knot[1] - 1)
     raise ValueError("Invalid direction")
+
 
 def follow(head, tail):
     dist_x = head[0] - tail[0]

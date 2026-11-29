@@ -2,14 +2,14 @@ from functools import reduce
 
 
 def solve_part1(data):
-    return solve(data, 20, True)
+    return solve_inner(data, 20, True)
 
 
 def solve_part2(data):
-    return solve(data, 10000, False)
+    return solve_inner(data, 10000, False)
 
 
-def solve(data, round_count, worry_reduces):
+def solve_inner(data, round_count, worry_reduces):
     monkeys = parse_monkeys(data)
     monkeys = run(monkeys, round_count, worry_reduces)
     return str(monkey_business(monkeys))

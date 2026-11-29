@@ -1,0 +1,6 @@
+{
+    "AdventOfCode": {
+        "InputDirectoryPath": "PATH_TO_INPUT",
+        "AnswerFilePath": "PATH_TO_ANSWERS_FILE"
+    }
+}

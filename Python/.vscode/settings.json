@@ -2,17 +2,21 @@
     "python.testing.unittestArgs": [
         "-v",
         "-s",
-        "./tests",
+        "tests",
+        "-t",
+        ".",
         "-p",
         "test*.py"
     ],
     "python.testing.unittestEnabled": true,
     "python.testing.pytestEnabled": false,
+    "python.testing.cwd": "${workspaceFolder}",
     "files.exclude": {
         "**/__pycache__": true,
         "debug.log": true
     },
     "pylint.args": [
         "--disable=C0114,C0115,C0116"
-    ]
+    ],
+    "python.useEnvironmentsExtension": false
 }
