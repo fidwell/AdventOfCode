@@ -1,21 +1,14 @@
-import unittest
-from solvers._2022 import solver12
-from tests import datareader
+from tests.solution_verifier import SolutionVerifier
 
-
-class TestSolver202212(unittest.TestCase):
+class TestSolver202212(SolutionVerifier):
     def test_solver12_part1_example(self):
-        data = datareader.read_lines(2022, 12, 1, True)
-        self.assertEqual(solver12.solve_part1(data), "31")
+        self.solve(2022, 12, 1, True)
 
     def test_solver12_part1(self):
-        data = datareader.read_lines(2022, 12, 1, False)
-        self.assertEqual(solver12.solve_part1(data), "520")
+        self.solve(2022, 12, 1, False)
 
     def test_solver12_part2_example(self):
-        data = datareader.read_lines(2022, 12, 2, True)
-        self.assertEqual(solver12.solve_part2(data), "29")
+        self.solve(2022, 12, 2, True)
 
     def test_solver12_part2(self):
-        data = datareader.read_lines(2022, 12, 2, False)
-        self.assertEqual(solver12.solve_part2(data), "508")
+        self.solve(2022, 12, 2, False)
