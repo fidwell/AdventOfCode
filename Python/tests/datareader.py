@@ -1,5 +1,7 @@
 from os.path import exists
 
+from tests.configuration import get_input_directory
+
 def read_lines(year: int, puzzle: int, part: int, use_example: bool):
     filename = get_path(year, puzzle, part, use_example)
 
@@ -16,4 +18,5 @@ def read_lines(year: int, puzzle: int, part: int, use_example: bool):
 def get_path(year: int, puzzle: int, part: int, use_example: bool):
     part_str = f"_part{part}" if part > 0 else ""
     example_str = f"{part_str}_example" if use_example else ""
-    return f"..\\input\\{year}\\puzzle{puzzle:02}{example_str}.txt"
+    input_dir = get_input_directory()
+    return input_dir / f"{year}\\puzzle{puzzle:02}{example_str}.txt"
