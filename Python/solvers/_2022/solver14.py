@@ -1,12 +1,12 @@
 def solve_part1(data):
-    return str(solve(parse_data(data), False) - 1)
+    return str(solve_inner(parse_data(data), False) - 1)
 
 
 def solve_part2(data):
-    return str(solve(parse_data(data), True))
+    return str(solve_inner(parse_data(data), True))
 
 
-def solve(filled_points, add_floor):
+def solve_inner(filled_points, add_floor):
     sand_dropped = 0
     done = False
     floor = max(p[1] for p in filled_points) + 2
