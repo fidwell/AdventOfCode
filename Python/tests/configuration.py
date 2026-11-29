@@ -6,9 +6,9 @@ def get_input_directory():
     return pathlib.Path(get_config()["InputDirectoryPath"])
 
 
-def get_answer(year: int, puzzle: int, day: int, use_example: bool):
+def get_answer(year: int, day: int, part: int, use_example: bool):
     answers = read_answer_file()
-    answer = answers[str(year)][str(puzzle)][str(day)]["example" if use_example else "problem"]
+    answer = answers[str(year)][str(day)][str(part)]["example" if use_example else "problem"]
     return answer
 
 
