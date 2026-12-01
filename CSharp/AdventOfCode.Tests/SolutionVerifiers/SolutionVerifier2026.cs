@@ -1,0 +1,23 @@
+﻿using AdventOfCode.Solvers;
+
+namespace AdventOfCode.Tests.SolutionVerifiers;
+
+[TestClass]
+public class SolutionVerifier2026() : SolutionVerifier(2026)
+{
+    [TestMethod]
+    [DataRow(1, 1, true, DisplayName = "2025.01.1-example")]
+    [DataRow(1, 1, false, DisplayName = "2025.01.1-problem")]
+    [DataRow(1, 2, true, DisplayName = "2025.01.2-example")]
+    [DataRow(1, 2, false, DisplayName = "2025.01.2-problem")]
+    public void Solve_2026(int day, int part, bool useExample)
+    {
+        var solver = PuzzleSoverFactory.Create(Year, day);
+        if (solver is null)
+        {
+            Assert.Fail("Couldn't create solver.");
+        }
+
+        Solve(solver, day, part, useExample);
+    }
+}
