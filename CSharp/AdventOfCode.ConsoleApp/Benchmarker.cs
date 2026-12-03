@@ -7,8 +7,14 @@ namespace AdventOfCode.ConsoleApp;
 
 internal static class Benchmarker
 {
-    internal static async Task Run(AocConfiguration configuration, int year, int? day)
+    internal static async Task Run(AocConfiguration configuration, int? year, int? day)
     {
+        if (!year.HasValue)
+        {
+            year = DateTime.Today.Year;
+            day = DateTime.Today.Day;
+        }
+
         Console.WriteLine($"Running benchmarks for year {year}...");
 
 #if DEBUG
@@ -19,7 +25,7 @@ internal static class Benchmarker
         ConsoleWriter.Write("│ Day │ Part │  n │ Mean time   │ Median time │ Min time    │ Max time    │");
 
         var aggregates = new List<Aggregate>();
-        var days = day.HasValue ? [day.Value] : Utilities.DaysForYear(year);
+        var days = day.HasValue ? [day.Value] : Utilities.DaysForYear(year.Value);
 
         foreach (var d in days)
         {
@@ -34,7 +40,7 @@ internal static class Benchmarker
             string input;
             try
             {
-                input = DataReader.GetData(configuration.InputDirectoryPath, year, dayNum, 0, false);
+                input = DataReader.GetData(configuration.InputDirectoryPath, year.Value, dayNum, 0, false);
             }
             catch (FileNotFoundException)
             {
@@ -45,13 +51,13 @@ internal static class Benchmarker
                         ConsoleWriter.Write($"│             │ No session value provided; couldn't download input. Skipping day. │");
                         continue;
                     }
-                    if (!Downloader.SetUpDirectories(configuration.InputDirectoryPath, year))
+                    if (!Downloader.SetUpDirectories(configuration.InputDirectoryPath, year.Value))
                     {
                         ConsoleWriter.Write($"│             │ Couldn't set up directories.                                      │");
                         break;
                     }
-                    await Downloader.DownloadInput(configuration, year, dayNum, isVerbose: false);
-                    input = DataReader.GetData(configuration.InputDirectoryPath, year, dayNum, 0, false);
+                    await Downloader.DownloadInput(configuration, year.Value, dayNum, isVerbose: false);
+                    input = DataReader.GetData(configuration.InputDirectoryPath, year.Value, dayNum, 0, false);
                 }
                 catch
                 {
@@ -67,7 +73,7 @@ internal static class Benchmarker
             aggregates.AddRange(partOne);
             WritePartLine(dayNum, 1, partOne);
 
-            if (Utilities.HasPartTwo(year, dayNum))
+            if (Utilities.HasPartTwo(year.Value, dayNum))
             {
                 var partTwo = AggregateSolves(dayNum, 2, () => solver.SolvePartTwo(input));
                 aggregates.AddRange(partTwo);

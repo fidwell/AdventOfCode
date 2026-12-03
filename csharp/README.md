@@ -23,7 +23,7 @@ all commands from the `CSharp` directory:
 ```powershell
 dotnet build AdventOfCode.slnx
 dotnet test AdventOfCode.Tests/AdventOfCode.Tests.csproj
-dotnet run --project AdventOfCode.ConsoleApp --action run --year 2025 --day 1 --part 1
+dotnet run --project AdventOfCode.ConsoleApp solve --year 2025 --day 1 --part 1
 ```
 
 The solution targets `net11.0` and `x64`. NuGet packages are restored
@@ -45,25 +45,23 @@ will not fail if they take too long.
 
 I've created a utility application to download input files automatically, run
 solvers on-demand, and perform benchmarks. Run the application in a console with
-these arguments. Options prefixed with `--` require a value, for example `--year
-2025`. Single-dash flags such as `-example` do not take values.
+these arguments. Add `--help` after any command to list its options.
 
-- `--action`
-  - `download-today` to get today's puzzle input;
-  - `download-day` to get an older day's input;
-  - `download-year` to get a whole year's inputs at once;
-  - `benchmark` to run performance benchmarks for a given year. The application
-    will generate a fancy table with some statistics for each solver.
-  - `run` or `solve` to run the solver for a specific year, day, and part.
-    - `-example`: Set this flag if you want to test against the example input
-    and output, if it exists.
-    - `-verbose`: Set this flag to get extra printed console output, if
-      applicable.
-- `--year` is required (except for `download-today`).
-- `--day` is optional; if omitted, the application will run for all valid days. `--day` is required if `--part` is specified.
-- `--part` is optional; if omitted, the application will run both.
-- `-wait-to-exit` to wait for a keypress before exiting, in case you are running
-  in a loose console window.
+- `run` or `solve` to run a solver.
+  - `--year`, `-y`: required.
+  - `--day`, `-d`: omit to run every valid day of the year.
+  - `--part`, `-p`: `1` or `2`; requires `--day`. Omit to run both parts.
+  - `--example`, `-e`: use the example input instead of your puzzle input.
+  - `--verbose`, `-v`: print extra output from the solver, if it has any.
+- `download` to get puzzle input for a year or day. Existing files are not replaced.
+  - No options: today's input.
+  - `--year`: every valid day of that year.
+  - `--year` and `--day`: that day only.
+- `benchmark` to run performance benchmarks for a given year. The application
+  will generate a fancy table with some statistics for each solver.
+  - No options: today's input.
+  - `--year`: every valid day of that year.
+  - `--year` and `--day`: that day only.
 
 If you want to run from Visual Studio, create `launchSettings.json` based on
 `launchSettings.json.example` to fill in whichever arguments you prefer.

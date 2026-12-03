@@ -1,4 +1,6 @@
-﻿using System.Diagnostics;
+﻿using System.CommandLine;
+using System.CommandLine.Parsing;
+using System.Diagnostics;
 using AdventOfCode;
 using AdventOfCode.ConsoleApp;
 using AdventOfCode.Core.Input;
@@ -6,119 +8,123 @@ using AdventOfCode.Solvers;
 
 internal class Program
 {
-    private static async Task Main(string[] args)
+    private static async Task<int> Main(string[] args)
     {
         ConsoleWriter.Write(" ** Advent of Code utility helper ** ", ConsoleColor.Yellow);
 
-        var cliArgs = ParseArgs(args);
-        await Run(cliArgs);
-
-        if (cliArgs.ContainsKey("wait-to-exit"))
+        Command runCommand = new("run", "Run solvers for a year, day, or part");
+        Option<int> runYearOption = CreateYearOption<int>("Year to run", required: true);
+        Option<int?> runDayOption = CreateDayOption("Day to run. Omit to run every valid day of the specified year");
+        Option<int?> partOption = new("--part", "-p")
         {
-            Console.WriteLine($"{Environment.NewLine}Press any key to close this window . . .");
-            Console.ReadKey();
-        }
+            Description = "Part to run; requires --day. Omit to run both parts"
+        };
+        partOption.AcceptOnlyFromAmong("1", "2");
+        Option<bool> exampleOption = new("--example", "-e")
+        {
+            Description = "Use the example input instead of the real input"
+        };
+        Option<bool> verboseOption = new("--verbose", "-v")
+        {
+            Description = "Print additional logging information"
+        };
+        runCommand.Aliases.Add("solve");
+        runCommand.Options.Add(runYearOption);
+        runCommand.Options.Add(runDayOption);
+        runCommand.Options.Add(partOption);
+        runCommand.Options.Add(exampleOption);
+        runCommand.Options.Add(verboseOption);
+        runCommand.Validators.Add(result =>
+        {
+            var year = result.GetValue(runYearOption);
+            var day = result.GetValue(runDayOption);
+            if (day.HasValue && !Utilities.IsValidDay(year, day.Value))
+            {
+                result.AddError($"Day '{day}' is not valid for year {year}.");
+            }
+        });
+        runCommand.Validators.Add(result =>
+        {
+            if (result.GetResult(partOption) is not null &&
+                result.GetResult(runDayOption) is null)
+            {
+                result.AddError("--part requires --day.");
+            }
+        });
+        runCommand.SetAction((parseResult, cancellationToken) => Solve(
+            parseResult.GetValue(runYearOption),
+            parseResult.GetValue(runDayOption),
+            parseResult.GetValue(partOption),
+            parseResult.GetValue(exampleOption),
+            parseResult.GetValue(verboseOption)));
+
+        Command downloadCommand = new("download", "Download puzzle input for today, a specific day, or the entire specified year");
+        Option<int?> downloadYearOption = CreateYearOption<int?>("Year to download. Omit to download for today");
+        Option<int?> downloadDayOption = CreateDayOption("Day to download; requires --year. Omit to download every valid day of the specified year");
+        downloadCommand.Options.Add(downloadYearOption);
+        downloadCommand.Options.Add(downloadDayOption);
+        downloadCommand.Validators.Add(result => ValidateYearAndDay(result, downloadYearOption, downloadDayOption));
+        downloadCommand.SetAction((parseResult, cancellationToken) => Download(
+            parseResult.GetValue(downloadYearOption),
+            parseResult.GetValue(downloadDayOption)));
+
+        Command benchmarkCommand = new("benchmark", "Run performance benchmarks for a specific day or an entire year");
+        Option<int?> benchmarkYearOption = CreateYearOption<int?>("Year to benchmark. Omit to benchmark the current today");
+        Option<int?> benchmarkDayOption = CreateDayOption("Day to benchmark; requires --year. Omit to benchmark every valid day of the specified year");
+        benchmarkCommand.Options.Add(benchmarkYearOption);
+        benchmarkCommand.Options.Add(benchmarkDayOption);
+        benchmarkCommand.Validators.Add(result => ValidateYearAndDay(result, benchmarkYearOption, benchmarkDayOption));
+        benchmarkCommand.SetAction((parseResult, cancellationToken) => Benchmarker.Run(
+            AocConfiguration.Get(),
+            parseResult.GetValue(benchmarkYearOption),
+            parseResult.GetValue(benchmarkDayOption)));
+
+        RootCommand rootCommand = [with("CLI for Advent of Code")];
+        rootCommand.Subcommands.Add(runCommand);
+        rootCommand.Subcommands.Add(downloadCommand);
+        rootCommand.Subcommands.Add(benchmarkCommand);
+
+        return await rootCommand.Parse(args).InvokeAsync();
     }
 
-    private static async Task Run(Dictionary<string, string> cliArgs)
+    private static void ValidateYearAndDay(CommandResult result,
+        Option<int?> optionalYearOption, Option<int?> dayOption)
     {
-        if (!cliArgs.TryGetValue("action", out string? action))
+        if (result.GetResult(dayOption) is not null && result.GetResult(optionalYearOption) is null)
         {
-            ConsoleWriter.Error("No CLI action provided.");
-            return;
+            result.AddError("--day requires --year.");
         }
 
-        var configuration = AocConfiguration.Get();
-
-        int year = 0;
-        int? day = null, part = null;
-
-        if (cliArgs.TryGetValue("year", out string? yearStr))
+        var year = result.GetValue(optionalYearOption);
+        var day = result.GetValue(dayOption);
+        if (year.HasValue && day.HasValue && !Utilities.IsValidDay(year.Value, day.Value))
         {
-            if (!int.TryParse(yearStr, out year) || !Utilities.IsValidYear(year))
-            {
-                ConsoleWriter.Error($"Invalid value '{yearStr}' for year.");
-                return;
-            }
-        }
-        else if (action != "download-today")
-        {
-            ConsoleWriter.Error($"Year value not provided.");
-            return;
-        }
-
-        if (cliArgs.TryGetValue("day", out string? dayStr))
-        {
-            day = TryParseNullable(dayStr);
-
-            if (!string.IsNullOrWhiteSpace(dayStr) &&
-                (!day.HasValue || !Utilities.IsValidDay(year, day.Value)))
-            {
-                ConsoleWriter.Error($"Invalid values '{yearStr}' and '{dayStr}' for year and day.");
-                return;
-            }
-        }
-
-        if (cliArgs.TryGetValue("part", out string? partStr))
-        {
-            if (!day.HasValue)
-            {
-                ConsoleWriter.Error($"Day value not provided.");
-                return;
-            }
-
-            part = TryParseNullable(partStr);
-
-            if (!string.IsNullOrWhiteSpace(partStr) && part != 1 && part != 2)
-            {
-                ConsoleWriter.Error($"Invalid value '{partStr}' for part.");
-                return;
-            }
-        }
-
-        switch (action)
-        {
-            case "download-today":
-                await DownloadToday(configuration);
-                break;
-            case "download-day":
-                ConsoleWriter.Info($"Downloading input for {year} day {day}...");
-                await DownloadDay(configuration, year, day);
-                return;
-            case "download-year":
-                await DownloadYear(configuration, year);
-                break;
-            case "benchmark":
-                await Benchmark(configuration, year, day);
-                break;
-            case "run":
-            case "solve":
-                await Solve(configuration, year, day, part, cliArgs.ContainsKey("example"), cliArgs.ContainsKey("verbose"));
-                break;
-            default:
-                ConsoleWriter.Error("Invalid program argument.");
-                break;
+            result.AddError($"Day '{day}' is not valid for year {year}.");
         }
     }
 
-    private static Dictionary<string, string> ParseArgs(string[] args)
+    private static Option<T> CreateYearOption<T>(string description, bool required = false)
     {
-        var cliArgs = new Dictionary<string, string>();
-        for (var i = 0; i < args.Length; i++)
+        Option<T> yearOption = new("--year", "-y")
         {
-            if (args[i].StartsWith("--") && args.Length > i + 1)
+            Description = description,
+            Required = required
+        };
+        yearOption.Validators.Add(result =>
+        {
+            var year = result.GetValueOrDefault<int>();
+            if (!Utilities.IsValidYear(year))
             {
-                cliArgs.TryAdd(args[i][2..], args[i + 1]);
-                i++;
+                result.AddError($"Year '{year}' is not valid.");
             }
-            else if (args[i].StartsWith('-'))
-            {
-                cliArgs.TryAdd(args[i][1..], string.Empty);
-            }
-        }
-
-        return cliArgs;
+        });
+        return yearOption;
     }
+
+    private static Option<int?> CreateDayOption(string description) => new("--day", "-d")
+    {
+        Description = description
+    };
 
     private static async Task RunSolver(AocConfiguration configuration, int year, int day, int? part, bool useExample, bool printOutput)
     {
@@ -179,6 +185,26 @@ internal class Program
         }
     }
 
+    private static async Task Download(int? year, int? day)
+    {
+        var configuration = AocConfiguration.Get();
+        if (year.HasValue)
+        {
+            if (day.HasValue)
+            {
+                await DownloadInner(configuration, year.Value, day.Value);
+            }
+            else
+            {
+                await DownloadYear(configuration, year.Value);
+            }
+        }
+        else
+        {
+            await DownloadToday(configuration);
+        }
+    }
+
     private static async Task DownloadToday(AocConfiguration configuration)
     {
         ConsoleWriter.Info("Downloading today's input...");
@@ -193,23 +219,12 @@ internal class Program
         await DownloadInner(configuration, today.Year, today.Day);
     }
 
-    private static async Task DownloadDay(AocConfiguration configuration, int year, int? day)
-    {
-        if (!day.HasValue || !Utilities.IsValidDay(year, day.Value))
-        {
-            ConsoleWriter.Error($"Invalid day: {day}");
-            return;
-        }
-
-        await DownloadInner(configuration, year, day.Value);
-    }
-
     private static async Task DownloadYear(AocConfiguration configuration, int year)
     {
         ConsoleWriter.Info($"Downloading all missing inputs for {year}...");
         foreach (var day in Utilities.DaysForYear(year))
         {
-            await DownloadDay(configuration, year, day);
+            await DownloadInner(configuration, year, day);
         }
     }
 
@@ -227,11 +242,9 @@ internal class Program
         }
     }
 
-    private static async Task Benchmark(AocConfiguration configuration, int year, int? day) =>
-        await Benchmarker.Run(configuration, year, day);
-
-    private static async Task Solve(AocConfiguration configuration, int year, int? day, int? part, bool example, bool verbose)
+    private static async Task Solve(int year, int? day, int? part, bool example, bool verbose)
     {
+        var configuration = AocConfiguration.Get();
         if (day.HasValue)
         {
             await RunSolver(configuration, year, day.Value, part, example, verbose);
@@ -252,9 +265,6 @@ internal class Program
             }
         }
     }
-
-    private static int? TryParseNullable(string val) =>
-        int.TryParse(val, out int outValue) ? outValue : null;
 
     private static async Task<string> GetData(AocConfiguration configuration, int year, int day, int part, bool useExample)
     {
