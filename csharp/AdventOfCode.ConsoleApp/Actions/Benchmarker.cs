@@ -3,16 +3,16 @@ using AdventOfCode.Core.Input;
 using AdventOfCode.Core.StringUtilities;
 using AdventOfCode.Solvers;
 
-namespace AdventOfCode.ConsoleApp;
+namespace AdventOfCode.ConsoleApp.Actions;
 
 internal static class Benchmarker
 {
-    internal static async Task Run(AocConfiguration configuration, int? year, int? day)
+    internal static async Task Run(int? year, int? day)
     {
+        var configuration = AocConfiguration.Get();
         if (!year.HasValue)
         {
             year = DateTime.Today.Year;
-            day = DateTime.Today.Day;
         }
 
         Console.WriteLine($"Running benchmarks for year {year}...");

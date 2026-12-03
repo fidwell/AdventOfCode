@@ -23,7 +23,7 @@ all commands from the `CSharp` directory:
 ```powershell
 dotnet build AdventOfCode.slnx
 dotnet test AdventOfCode.Tests/AdventOfCode.Tests.csproj
-dotnet run --project AdventOfCode.ConsoleApp solve --year 2025 --day 1 --part 1
+dotnet run --project AdventOfCode.ConsoleApp -- solve --year 2025 --day 1 --part 1
 ```
 
 The solution targets `net11.0` and `x64`. NuGet packages are restored
@@ -59,7 +59,7 @@ these arguments. Add `--help` after any command to list its options.
   - `--year` and `--day`: that day only.
 - `benchmark` to run performance benchmarks for a given year. The application
   will generate a fancy table with some statistics for each solver.
-  - No options: today's input.
+  - No options: this year's input.
   - `--year`: every valid day of that year.
   - `--year` and `--day`: that day only.
 

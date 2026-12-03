@@ -1,9 +1,29 @@
 ﻿using System.Net;
 
-namespace AdventOfCode.ConsoleApp;
+namespace AdventOfCode.ConsoleApp.Actions;
 
 internal static class Downloader
 {
+    internal static async Task Download(int? year, int? day)
+    {
+        var configuration = AocConfiguration.Get();
+        if (year.HasValue)
+        {
+            if (day.HasValue)
+            {
+                await DownloadDay(configuration, year.Value, day.Value);
+            }
+            else
+            {
+                await DownloadYear(configuration, year.Value);
+            }
+        }
+        else
+        {
+            await DownloadToday(configuration);
+        }
+    }
+
     internal static async Task DownloadInput(AocConfiguration configuration, int year, int day, bool isVerbose = true)
     {
         var filename = Path.Combine(configuration.InputDirectoryPath, year.ToString(), $"puzzle{day.ToString().PadLeft(2, '0')}.txt");
@@ -63,5 +83,42 @@ internal static class Downloader
             Directory.CreateDirectory(thisYearDirectory);
         }
         return true;
+    }
+
+    private static async Task DownloadToday(AocConfiguration configuration)
+    {
+        ConsoleWriter.Info("Downloading today's input...");
+
+        var today = DateTime.Now;
+        if (today.Month != 12 || !Utilities.IsValidDay(today.Year, today.Day))
+        {
+            ConsoleWriter.Error("Advent of Code is not active today.");
+            return;
+        }
+
+        await DownloadDay(configuration, today.Year, today.Day);
+    }
+
+    private static async Task DownloadYear(AocConfiguration configuration, int year)
+    {
+        ConsoleWriter.Info($"Downloading all missing inputs for {year}...");
+        foreach (var day in Utilities.DaysForYear(year))
+        {
+            await DownloadDay(configuration, year, day);
+        }
+    }
+
+    private static async Task DownloadDay(AocConfiguration configuration, int year, int day)
+    {
+        if (string.IsNullOrWhiteSpace(configuration.SessionKey))
+        {
+            ConsoleWriter.Error("No session value provided.");
+            return;
+        }
+
+        if (SetUpDirectories(configuration.InputDirectoryPath, year))
+        {
+            await DownloadInput(configuration, year, day);
+        }
     }
 }
