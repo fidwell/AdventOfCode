@@ -44,6 +44,7 @@ internal static class Downloader
         cookies.Add(uri, new Cookie("session", configuration.SessionKey));
         using var handler = new HttpClientHandler() { CookieContainer = cookies };
         using var client = new HttpClient(handler) { BaseAddress = uri };
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("https://github.com/fidwell/AdventOfCode by andrew@fidwell.org");
         using var response = await client.GetAsync($"/{year}/day/{day}/input");
 
         if (response.IsSuccessStatusCode)
