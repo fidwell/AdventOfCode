@@ -34,14 +34,34 @@ internal class Program
         if (cliArgs.TryGetValue("year", out string? yearStr))
         {
             year = TryParseNullable(yearStr);
+
+            if (year.HasValue && !Utilities.IsValidYear(year.Value))
+            {
+                ConsoleWriter.Error($"Invalid value {year} for year.");
+                year = null;
+            }
         }
+
         if (cliArgs.TryGetValue("day", out string? dayStr))
         {
             day = TryParseNullable(dayStr);
+
+            if (year.HasValue && day.HasValue && !Utilities.IsValidDay(year.Value, day.Value))
+            {
+                ConsoleWriter.Error($"Invalid values {year} and {day} for year and day.");
+                day = null;
+            }
         }
+
         if (cliArgs.TryGetValue("part", out string? partStr))
         {
             part = TryParseNullable(partStr);
+
+            if (part.HasValue && part != 1 && part != 2)
+            {
+                ConsoleWriter.Error($"Invalid value {part} for part.");
+                part = null;
+            }
         }
 
         switch (action)
@@ -130,12 +150,15 @@ internal class Program
                 stopwatch.Stop();
                 ConsoleWriter.Answer(1, answer1, stopwatch.Elapsed);
 
-                ConsoleWriter.Info($"Solving day {day} part 2...");
-                var input2 = await GetData(configuration, year, day, 2, useExample);
-                stopwatch.Restart();
-                var answer2 = solver.SolvePartTwo(input2);
-                stopwatch.Stop();
-                ConsoleWriter.Answer(2, answer2, stopwatch.Elapsed);
+                if (Utilities.HasPartTwo(year, day))
+                {
+                    ConsoleWriter.Info($"Solving day {day} part 2...");
+                    var input2 = await GetData(configuration, year, day, 2, useExample);
+                    stopwatch.Restart();
+                    var answer2 = solver.SolvePartTwo(input2);
+                    stopwatch.Stop();
+                    ConsoleWriter.Answer(2, answer2, stopwatch.Elapsed);
+                }
             }
             catch (Exception e)
             {
