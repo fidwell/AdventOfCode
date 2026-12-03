@@ -6,15 +6,13 @@ public class Puzzle03Solver : PuzzleSolver
 {
     public override object SolvePartOne(string input)
     {
-        // Naive checking. Pretty slow.
-
         var grid = new CharacterMatrix(input);
-        IEnumerable<Coord> trees = grid.FindAllCharacters('#');
+        var trees = grid.FindAllCharacters('#').ToList();
 
         var count = 0;
         foreach (var treeNW in trees)
         {
-            var treesToEast = trees.Where(t => treeNW.Item2 == t.Item2 && treeNW.Item1 < t.Item1);
+            var treesToEast = trees.Where(t => treeNW.Item2 == t.Item2 && treeNW.Item1 < t.Item1).ToList();
 
             // These two trees would create a square if and only if there
             // is a matching tree the same distance away in the y direction,
@@ -37,17 +35,15 @@ public class Puzzle03Solver : PuzzleSolver
 
     public override object SolvePartTwo(string input)
     {
-        // Naive checking. Really very slow.
-
         var grid = new CharacterMatrix(input);
-        IEnumerable<Coord> trees = grid.FindAllCharacters('#');
+        var trees = grid.FindAllCharacters('#').ToList();
 
         var count = 0;
         foreach (Coord treeOne in trees)
         {
             // Only check for the second tree by traveling east, then south.
             // This should eliminate duplicates. (It works for me, anyway.)
-            foreach (Coord treeTwo in trees.Where(t => treeOne.Item1 < t.Item1 && treeOne.Item2 <= t.Item2))
+            foreach (Coord treeTwo in trees.Where(t => treeOne.Item1 < t.Item1 && treeOne.Item2 <= t.Item2).ToList())
             {
                 var diff = Minus(treeOne, treeTwo);
                 var dirToTreeThree = Rotate90CW(diff);
