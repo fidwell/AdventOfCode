@@ -55,12 +55,13 @@ these arguments. Options prefixed with `--` require a value, for example `--year
   - `benchmark` to run performance benchmarks for a given year. The application
     will generate a fancy table with some statistics for each solver.
   - `run` or `solve` to run the solver for a specific year, day, and part.
-    - `--part` is optional; if omitted, the application will run both.
     - `-example`: Set this flag if you want to test against the example input
     and output, if it exists.
     - `-verbose`: Set this flag to get extra printed console output, if
       applicable.
-- `--year` and `--day`: Pretty self-explanatory.
+- `--year` is required (except for `download-today`).
+- `--day` is optional; if omitted, the application will run for all valid days. `--day` is required if `--part` is specified.
+- `--part` is optional; if omitted, the application will run both.
 - `-wait-to-exit` to wait for a keypress before exiting, in case you are running
   in a loose console window.
 

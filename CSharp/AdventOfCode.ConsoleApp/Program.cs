@@ -30,37 +30,49 @@ internal class Program
 
         var configuration = AocConfiguration.Get();
 
-        int? year = null, day = null, part = null;
+        int year = 0;
+        int? day = null, part = null;
+
         if (cliArgs.TryGetValue("year", out string? yearStr))
         {
-            year = TryParseNullable(yearStr);
-
-            if (year.HasValue && !Utilities.IsValidYear(year.Value))
+            if (!int.TryParse(yearStr, out year) || !Utilities.IsValidYear(year))
             {
-                ConsoleWriter.Error($"Invalid value {year} for year.");
-                year = null;
+                ConsoleWriter.Error($"Invalid value '{yearStr}' for year.");
+                return;
             }
+        }
+        else if (action != "download-today")
+        {
+            ConsoleWriter.Error($"Year value not provided.");
+            return;
         }
 
         if (cliArgs.TryGetValue("day", out string? dayStr))
         {
             day = TryParseNullable(dayStr);
 
-            if (year.HasValue && day.HasValue && !Utilities.IsValidDay(year.Value, day.Value))
+            if (!string.IsNullOrWhiteSpace(dayStr) &&
+                (!day.HasValue || !Utilities.IsValidDay(year, day.Value)))
             {
-                ConsoleWriter.Error($"Invalid values {year} and {day} for year and day.");
-                day = null;
+                ConsoleWriter.Error($"Invalid values '{yearStr}' and '{dayStr}' for year and day.");
+                return;
             }
         }
 
         if (cliArgs.TryGetValue("part", out string? partStr))
         {
+            if (!day.HasValue)
+            {
+                ConsoleWriter.Error($"Day value not provided.");
+                return;
+            }
+
             part = TryParseNullable(partStr);
 
-            if (part.HasValue && part != 1 && part != 2)
+            if (!string.IsNullOrWhiteSpace(partStr) && part != 1 && part != 2)
             {
-                ConsoleWriter.Error($"Invalid value {part} for part.");
-                part = null;
+                ConsoleWriter.Error($"Invalid value '{partStr}' for part.");
+                return;
             }
         }
 
@@ -181,33 +193,21 @@ internal class Program
         await DownloadInner(configuration, today.Year, today.Day);
     }
 
-    private static async Task DownloadDay(AocConfiguration configuration, int? year, int? day)
+    private static async Task DownloadDay(AocConfiguration configuration, int year, int? day)
     {
-        if (!year.HasValue || !Utilities.IsValidYear(year.Value))
-        {
-            ConsoleWriter.Error($"Invalid year: {year}");
-            return;
-        }
-
-        if (!day.HasValue || !Utilities.IsValidDay(year.Value, day.Value))
+        if (!day.HasValue || !Utilities.IsValidDay(year, day.Value))
         {
             ConsoleWriter.Error($"Invalid day: {day}");
             return;
         }
 
-        await DownloadInner(configuration, year.Value, day.Value);
+        await DownloadInner(configuration, year, day.Value);
     }
 
-    private static async Task DownloadYear(AocConfiguration configuration, int? year)
+    private static async Task DownloadYear(AocConfiguration configuration, int year)
     {
-        if (!year.HasValue)
-        {
-            ConsoleWriter.Error("No year provided.");
-            return;
-        }
-
         ConsoleWriter.Info($"Downloading all missing inputs for {year}...");
-        foreach (var day in Utilities.DaysForYear(year.Value))
+        foreach (var day in Utilities.DaysForYear(year))
         {
             await DownloadDay(configuration, year, day);
         }
@@ -227,44 +227,18 @@ internal class Program
         }
     }
 
-    private static async Task Benchmark(AocConfiguration configuration, int? year, int? day)
+    private static async Task Benchmark(AocConfiguration configuration, int year, int? day) =>
+        await Benchmarker.Run(configuration, year, day);
+
+    private static async Task Solve(AocConfiguration configuration, int year, int? day, int? part, bool example, bool verbose)
     {
-        if (!year.HasValue)
-        {
-            ConsoleWriter.Error("Year not provided.");
-            return;
-        }
-
-        if (!Utilities.IsValidYear(year.Value))
-        {
-            ConsoleWriter.Error("Invalid year provided.");
-            return;
-        }
-
-        await Benchmarker.Run(configuration, year.Value, day);
-    }
-
-    private static async Task Solve(AocConfiguration configuration, int? year, int? day, int? part, bool example, bool verbose)
-    {
-        if (!year.HasValue)
-        {
-            ConsoleWriter.Error("Year not specified.");
-            return;
-        }
-
-        if (!Utilities.IsValidYear(year.Value))
-        {
-            ConsoleWriter.Error("Invalid year provided.");
-            return;
-        }
-
         if (day.HasValue)
         {
-            await RunSolver(configuration, year.Value, day.Value, part, example, verbose);
+            await RunSolver(configuration, year, day.Value, part, example, verbose);
         }
         else
         {
-            var daysForYear = Utilities.DaysForYear(year.Value);
+            var daysForYear = Utilities.DaysForYear(year);
 
             if (!daysForYear.Any())
             {
@@ -274,7 +248,7 @@ internal class Program
 
             foreach (var d in daysForYear)
             {
-                await RunSolver(configuration, year.Value, d, part, example, verbose);
+                await RunSolver(configuration, year, d, part, example, verbose);
             }
         }
     }
