@@ -32,7 +32,7 @@ public class SolutionVerifier2022() : SolutionVerifier(2022)
     [DataRow(6, 2, false, DisplayName = "2022.06.2-problem")]
     public void Solve_2022(int day, int part, bool useExample)
     {
-        var solver = PuzzleSoverFactory.Create(Year, day);
+        var solver = PuzzleSolverFactory.Create(Year, day);
         if (solver is null)
         {
             Assert.Fail("Couldn't create solver.");

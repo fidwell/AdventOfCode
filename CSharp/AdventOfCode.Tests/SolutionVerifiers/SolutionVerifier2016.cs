@@ -65,7 +65,7 @@ public class SolutionVerifier2016() : SolutionVerifier(2016)
     [DataRow(17, 2, false, DisplayName = "2016.17.2-problem")]
     public void Solve_2016(int day, int part, bool useExample)
     {
-        var solver = PuzzleSoverFactory.Create(Year, day);
+        var solver = PuzzleSolverFactory.Create(Year, day);
         if (solver is null)
         {
             Assert.Fail("Couldn't create solver.");

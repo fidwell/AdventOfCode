@@ -23,7 +23,7 @@ internal static class Benchmarker
 
         foreach (var d in days)
         {
-            var solver = PuzzleSoverFactory.Create(year, d);
+            var solver = PuzzleSolverFactory.Create(year, d);
             if (solver is null)
             {
                 continue;

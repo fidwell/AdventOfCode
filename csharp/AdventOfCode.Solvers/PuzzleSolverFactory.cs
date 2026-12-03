@@ -1,6 +1,6 @@
 ﻿namespace AdventOfCode.Solvers;
 
-public static class PuzzleSoverFactory
+public static class PuzzleSolverFactory
 {
     public static PuzzleSolver? Create(int? year, int? day, bool shouldPrint = false)
     {

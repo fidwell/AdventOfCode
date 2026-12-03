@@ -6,21 +6,21 @@ namespace AdventOfCode.Tests.SolutionVerifiers;
 public class SolutionVerifier2026() : SolutionVerifier(2026)
 {
     [TestMethod]
-    [DataRow(1, 1, true, DisplayName = "2025.01.1-example")]
-    [DataRow(1, 1, false, DisplayName = "2025.01.1-problem")]
-    [DataRow(1, 2, true, DisplayName = "2025.01.2-example")]
-    [DataRow(1, 2, false, DisplayName = "2025.01.2-problem")]
-    [DataRow(2, 1, true, DisplayName = "2025.02.1-example")]
-    [DataRow(2, 1, false, DisplayName = "2025.02.1-problem")]
-    [DataRow(2, 2, true, DisplayName = "2025.02.2-example")]
-    [DataRow(2, 2, false, DisplayName = "2025.02.2-problem")]
-    [DataRow(3, 1, true, DisplayName = "2025.03.1-example")]
-    [DataRow(3, 1, false, DisplayName = "2025.03.1-problem")]
-    [DataRow(3, 2, true, DisplayName = "2025.03.2-example")]
-    [DataRow(3, 2, false, DisplayName = "2025.03.2-problem")]
+    [DataRow(1, 1, true, DisplayName = "2026.01.1-example")]
+    [DataRow(1, 1, false, DisplayName = "2026.01.1-problem")]
+    [DataRow(1, 2, true, DisplayName = "2026.01.2-example")]
+    [DataRow(1, 2, false, DisplayName = "2026.01.2-problem")]
+    [DataRow(2, 1, true, DisplayName = "2026.02.1-example")]
+    [DataRow(2, 1, false, DisplayName = "2026.02.1-problem")]
+    [DataRow(2, 2, true, DisplayName = "2026.02.2-example")]
+    [DataRow(2, 2, false, DisplayName = "2026.02.2-problem")]
+    [DataRow(3, 1, true, DisplayName = "2026.03.1-example")]
+    [DataRow(3, 1, false, DisplayName = "2026.03.1-problem")]
+    [DataRow(3, 2, true, DisplayName = "2026.03.2-example")]
+    [DataRow(3, 2, false, DisplayName = "2026.03.2-problem")]
     public void Solve_2026(int day, int part, bool useExample)
     {
-        var solver = PuzzleSoverFactory.Create(Year, day);
+        var solver = PuzzleSolverFactory.Create(Year, day);
         if (solver is null)
         {
             Assert.Fail("Couldn't create solver.");

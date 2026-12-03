@@ -90,7 +90,7 @@ internal class Program
 
     private static async Task RunSolver(AocConfiguration configuration, int year, int day, int? part, bool useExample, bool printOutput)
     {
-        var solver = PuzzleSoverFactory.Create(year, day, printOutput);
+        var solver = PuzzleSolverFactory.Create(year, day, printOutput);
 
         if (solver is null)
         {

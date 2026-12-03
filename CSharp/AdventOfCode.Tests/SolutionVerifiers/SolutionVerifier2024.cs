@@ -103,7 +103,7 @@ public class SolutionVerifier2024() : SolutionVerifier(2024)
     [DataRow(25, 1, false, DisplayName = "2024.25.1-problem")]
     public void Solve_2024(int day, int part, bool useExample)
     {
-        var solver = PuzzleSoverFactory.Create(Year, day);
+        var solver = PuzzleSolverFactory.Create(Year, day);
         if (solver is null)
         {
             Assert.Fail("Couldn't create solver.");
