@@ -16,7 +16,7 @@ internal static class Benchmarker
 #endif
 
         ConsoleWriter.Write("┌─────┬──────┬────┬─────────────┬─────────────┬─────────────┬─────────────┐");
-        ConsoleWriter.Write("│ Day │ Part │  n │ Mean time   │ Mode time   │ Min time    │ Max time    │");
+        ConsoleWriter.Write("│ Day │ Part │  n │ Mean time   │ Median time │ Min time    │ Max time    │");
 
         var aggregates = new List<Aggregate>();
         var days = day.HasValue ? [day.Value] : Utilities.DaysForYear(year);
@@ -80,7 +80,7 @@ internal static class Benchmarker
 
         Console.WriteLine();
         ConsoleWriter.Write("┌─────────────────┬─────────────┬─────────────┬─────────────┬─────────────┐");
-        ConsoleWriter.Write("│  ** OVERALL **  │ Mean time   │ Mode time   │ Min time    │ Max time    │");
+        ConsoleWriter.Write("│  ** OVERALL **  │ Mean time   │ Median time │ Min time    │ Max time    │");
         ConsoleWriter.Write("├─────────────────┼─────────────┼─────────────┼─────────────┼─────────────┤");
 
         WriteAggregateMean(aggregates, "Part 1 average ", a => a.Part == 1);
@@ -105,14 +105,14 @@ internal static class Benchmarker
         }
 
         var averageMean = new TimeSpan((long)filtered.Average(a => a.Mean.Ticks));
-        var averageMode = new TimeSpan((long)filtered.Average(a => a.Mode.Ticks));
+        var averageMedian = new TimeSpan((long)filtered.Average(a => a.Median.Ticks));
         var averageMin = new TimeSpan((long)filtered.Average(a => a.Min.Ticks));
         var averageMax = new TimeSpan((long)filtered.Average(a => a.Max.Ticks));
 
         Console.Write($"│ {header} │ ");
         ConsoleWriter.WriteTime(averageMean);
         Console.Write(" │ ");
-        ConsoleWriter.WriteTime(averageMode);
+        ConsoleWriter.WriteTime(averageMedian);
         Console.Write(" │ ");
         ConsoleWriter.WriteTime(averageMin);
         Console.Write(" │ ");
@@ -123,14 +123,14 @@ internal static class Benchmarker
     private static void WriteAggregateTotal(List<Aggregate> aggregates, string header, Func<Aggregate, bool> matcher)
     {
         var part1TotalMean = new TimeSpan(aggregates.Where(matcher).Sum(a => a.Mean.Ticks));
-        var part1TotalMode = new TimeSpan(aggregates.Where(matcher).Sum(a => a.Mode.Ticks));
+        var part1TotalMedian = new TimeSpan(aggregates.Where(matcher).Sum(a => a.Median.Ticks));
         var part1TotalMin = new TimeSpan(aggregates.Where(matcher).Sum(a => a.Min.Ticks));
         var part1TotalMax = new TimeSpan(aggregates.Where(matcher).Sum(a => a.Max.Ticks));
 
         Console.Write($"│ {header} │ ");
         ConsoleWriter.WriteTime(part1TotalMean, false);
         Console.Write(" │ ");
-        ConsoleWriter.WriteTime(part1TotalMode, false);
+        ConsoleWriter.WriteTime(part1TotalMedian, false);
         Console.Write(" │ ");
         ConsoleWriter.WriteTime(part1TotalMin, false);
         Console.Write(" │ ");
@@ -157,11 +157,13 @@ internal static class Benchmarker
         }
         stopwatch.Stop();
 
+        results.Sort();
+
         return new Aggregate(
             day, part,
             results.Count,
-            new TimeSpan((long)results.Average(r => r.Ticks)),
-            results[results.Count / 2],
+            Mean: new TimeSpan((long)results.Average(r => r.Ticks)),
+            Median: results[results.Count / 2],
             results.Min(),
             results.Max());
     }
@@ -186,7 +188,7 @@ internal static class Benchmarker
         Console.Write($"│  {day,2} │    {part} │ {aggregate.Count,2} │ ");
         ConsoleWriter.WriteTime(aggregate.Mean);
         Console.Write(" │ ");
-        ConsoleWriter.WriteTime(aggregate.Mode);
+        ConsoleWriter.WriteTime(aggregate.Median);
         Console.Write(" │ ");
         ConsoleWriter.WriteTime(aggregate.Min);
         Console.Write(" │ ");
@@ -194,5 +196,5 @@ internal static class Benchmarker
         Console.WriteLine(" │");
     }
 
-    private record Aggregate(int Day, int Part, int Count, TimeSpan Mean, TimeSpan Mode, TimeSpan Min, TimeSpan Max);
+    private record Aggregate(int Day, int Part, int Count, TimeSpan Mean, TimeSpan Median, TimeSpan Min, TimeSpan Max);
 }
