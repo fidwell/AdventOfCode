@@ -290,18 +290,11 @@ internal class Program
         }
         catch (FileNotFoundException) when (!useExample)
         {
-            try
+            if (Downloader.SetUpDirectories(configuration.InputDirectoryPath, year))
             {
-                if (Downloader.SetUpDirectories(configuration.InputDirectoryPath, year))
-                {
-                    await Downloader.DownloadInput(configuration, year, day);
-                }
-                return DataReader.GetData(configuration.InputDirectoryPath, year, day, part, useExample);
+                await Downloader.DownloadInput(configuration, year, day);
             }
-            catch
-            {
-                return string.Empty;
-            }
+            return DataReader.GetData(configuration.InputDirectoryPath, year, day, part, useExample);
         }
     }
 }

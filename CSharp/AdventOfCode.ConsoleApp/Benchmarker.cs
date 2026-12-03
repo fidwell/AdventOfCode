@@ -42,8 +42,8 @@ internal static class Benchmarker
                 {
                     if (string.IsNullOrWhiteSpace(configuration.SessionKey))
                     {
-                        ConsoleWriter.Write($"│             │ No session value provided.                                        │");
-                        break;
+                        ConsoleWriter.Write($"│             │ No session value provided; couldn't download input. Skipping day. │");
+                        continue;
                     }
                     if (!Downloader.SetUpDirectories(configuration.InputDirectoryPath, year))
                     {
