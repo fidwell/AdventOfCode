@@ -83,4 +83,19 @@ public static class ArrayExtensions
         }
         return copy;
     }
+
+    /// <summary>
+    /// Split an array into sub-arrays of a given size.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="arr"></param>
+    /// <param name="size"></param>
+    /// <returns></returns>
+    public static IEnumerable<IEnumerable<T>> SplitArray<T>(this T[] arr, int size)
+    {
+        for (var i = 0; i < arr.Length / size + 1; i++)
+        {
+            yield return arr.Skip(i * size).Take(size);
+        }
+    }
 }
