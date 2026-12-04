@@ -26,6 +26,7 @@ internal static class Benchmarker
 
         var aggregates = new List<Aggregate>();
         var days = day.HasValue ? [day.Value] : Utilities.DaysForYear(year.Value);
+        using var client = Downloader.CreateClient(configuration);
 
         foreach (var d in days)
         {
@@ -56,7 +57,7 @@ internal static class Benchmarker
                         ConsoleWriter.Write($"│             │ Couldn't set up directories.                                      │");
                         break;
                     }
-                    await Downloader.DownloadInput(configuration, year.Value, dayNum, isVerbose: false);
+                    await Downloader.DownloadInput(client, configuration.InputDirectoryPath, year.Value, dayNum, isVerbose: false);
                     input = DataReader.GetData(configuration.InputDirectoryPath, year.Value, dayNum, 0, false);
                 }
                 catch

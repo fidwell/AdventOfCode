@@ -25,9 +25,11 @@ internal static class Downloader
         }
     }
 
-    internal static async Task DownloadInput(AocConfiguration configuration, int year, int day, bool isVerbose = true)
+    internal static async Task DownloadInput(
+        HttpClient client, string inputDirectoryPath,
+        int year, int day, bool isVerbose = true)
     {
-        var filename = Path.Combine(configuration.InputDirectoryPath, year.ToString(), $"puzzle{day.ToString().PadLeft(2, '0')}.txt");
+        var filename = Path.Combine(inputDirectoryPath, year.ToString(), $"puzzle{day.ToString().PadLeft(2, '0')}.txt");
         if (File.Exists(filename))
         {
             if (isVerbose)
@@ -38,16 +40,7 @@ internal static class Downloader
         }
 
         // Prevent hammering the site
-        Thread.Sleep(TimeSpan.FromSeconds(1));
-
-        var uri = new Uri("https://adventofcode.com");
-        var cookies = new CookieContainer();
-        cookies.Add(uri, new Cookie("session", configuration.SessionKey));
-        using var handler = new HttpClientHandler() { CookieContainer = cookies };
-        using var client = new HttpClient(handler) { BaseAddress = uri };
-
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(configuration.UserAgentName, "1.0"));
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue($"(+{configuration.UserUrl}; {configuration.UserEmail})"));
+        await Task.Delay(TimeSpan.FromSeconds(1));
 
         using var response = await client.GetAsync($"/{year}/day/{day}/input");
 
@@ -123,7 +116,21 @@ internal static class Downloader
 
         if (SetUpDirectories(configuration.InputDirectoryPath, year))
         {
-            await DownloadInput(configuration, year, day);
+            using var client = CreateClient(configuration);
+            await DownloadInput(client, configuration.InputDirectoryPath, year, day);
         }
+    }
+
+    internal static HttpClient CreateClient(AocConfiguration configuration)
+    {
+        var uri = new Uri("https://adventofcode.com");
+        var cookies = new CookieContainer();
+        cookies.Add(uri, new Cookie("session", configuration.SessionKey));
+        using var handler = new HttpClientHandler() { CookieContainer = cookies };
+        using var client = new HttpClient(handler) { BaseAddress = uri };
+
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(configuration.UserAgentName, "1.0"));
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue($"(+{configuration.UserUrl}; {configuration.UserEmail})"));
+        return client;
     }
 }

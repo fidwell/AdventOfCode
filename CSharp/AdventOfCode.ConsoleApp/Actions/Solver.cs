@@ -100,7 +100,8 @@ internal static class Solver
         {
             if (Downloader.SetUpDirectories(configuration.InputDirectoryPath, year))
             {
-                await Downloader.DownloadInput(configuration, year, day);
+                using var client = Downloader.CreateClient(configuration);
+                await Downloader.DownloadInput(client, configuration.InputDirectoryPath, year, day);
             }
             return DataReader.GetData(configuration.InputDirectoryPath, year, day, part, useExample);
         }
