@@ -1,13 +1,14 @@
 using System.Diagnostics;
 using AdventOfCode.Core.Input;
 using AdventOfCode.Core.StringUtilities;
+using AdventOfCode.Infrastructure;
 using AdventOfCode.Solvers;
 
 namespace AdventOfCode.ConsoleApp.Actions;
 
 internal static class Benchmarker
 {
-    internal static async Task<int> Run(int? year, int? day)
+    internal static async Task<int> Run(int? year, int? day, DateUtilities dateUtilities)
     {
         var configuration = AocConfiguration.Get();
         if (!year.HasValue)
@@ -25,7 +26,7 @@ internal static class Benchmarker
         ConsoleWriter.Write("│ Day │ Part │  n │ Mean time   │ Median time │ Min time    │ Max time    │");
 
         var aggregates = new List<Aggregate>();
-        var days = day.HasValue ? [day.Value] : Utilities.DaysForYear(year.Value);
+        var days = day.HasValue ? [day.Value] : dateUtilities.ValidDaysForYear(year.Value);
         using var client = Downloader.CreateClient(configuration);
 
         foreach (var d in days)
@@ -74,7 +75,7 @@ internal static class Benchmarker
             aggregates.AddRange(partOne);
             WritePartLine(dayNum, 1, partOne);
 
-            if (Utilities.HasPartTwo(year.Value, dayNum))
+            if (DateUtilities.HasPartTwo(year.Value, dayNum))
             {
                 var partTwo = AggregateSolves(dayNum, 2, () => solver.SolvePartTwo(input));
                 aggregates.AddRange(partTwo);

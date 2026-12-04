@@ -1,22 +1,24 @@
 using System.Diagnostics;
 using AdventOfCode.Core.Input;
+using AdventOfCode.Infrastructure;
 using AdventOfCode.Solvers;
 
 namespace AdventOfCode.ConsoleApp.Actions;
 
 internal static class Solver
 {
-    internal static async Task<int> Solve(int? year, int? day, int? part, bool useExample, bool isVerbose)
+    internal static async Task<int> Solve(int? year, int? day, int? part,
+        bool useExample, bool isVerbose, DateUtilities dateUtilities)
     {
         var configuration = AocConfiguration.Get();
 
         if (!year.HasValue)
         {
-            var today = Utilities.TodayEST();
+            var today = dateUtilities.TodayEST();
             year = today.Year;
             day = today.Day;
 
-            if (today.Month != 12 || !Utilities.IsValidDay(year.Value, day.Value))
+            if (today.Month != 12 || !dateUtilities.IsValidDay(year.Value, day.Value))
             {
                 ConsoleWriter.Error("Advent of Code is not active today.");
                 return 1;
@@ -28,7 +30,7 @@ internal static class Solver
             return await RunSolver(configuration, year.Value, day.Value, part, useExample, isVerbose);
         }
 
-        var daysForYear = Utilities.DaysForYear(year.Value);
+        var daysForYear = dateUtilities.ValidDaysForYear(year.Value);
 
         if (!daysForYear.Any())
         {
@@ -57,7 +59,7 @@ internal static class Solver
 
         IEnumerable<int> partsToRun = part.HasValue
             ? [part.Value]
-            : Utilities.HasPartTwo(year, day)
+            : DateUtilities.HasPartTwo(year, day)
                 ? [1, 2]
                 : [1];
 

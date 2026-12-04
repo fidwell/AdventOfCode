@@ -1,11 +1,12 @@
 using System.Net;
 using System.Net.Http.Headers;
+using AdventOfCode.Infrastructure;
 
 namespace AdventOfCode.ConsoleApp.Actions;
 
 internal static class Downloader
 {
-    internal static async Task<int> Download(int? year, int? day)
+    internal static async Task<int> Download(int? year, int? day, DateUtilities dateUtilities)
     {
         var configuration = AocConfiguration.Get();
 
@@ -31,10 +32,10 @@ internal static class Downloader
                 return await DownloadDay(client, configuration, year.Value, day.Value);
             }
 
-            return await DownloadYear(configuration, year.Value);
+            return await DownloadYear(configuration, year.Value, dateUtilities);
         }
 
-        return await DownloadToday(configuration);
+        return await DownloadToday(configuration, dateUtilities);
     }
 
     internal static async Task<int> DownloadInput(
@@ -97,12 +98,12 @@ internal static class Downloader
         return true;
     }
 
-    private static async Task<int> DownloadToday(AocConfiguration configuration)
+    private static async Task<int> DownloadToday(AocConfiguration configuration, DateUtilities dateUtilities)
     {
         ConsoleWriter.Info("Downloading today's input...");
 
-        var today = Utilities.TodayEST();
-        if (today.Month != 12 || !Utilities.IsValidDay(today.Year, today.Day))
+        var today = dateUtilities.TodayEST();
+        if (today.Month != 12 || !dateUtilities.IsValidDay(today.Year, today.Day))
         {
             ConsoleWriter.Error("Advent of Code is not active today.");
             return 1;
@@ -112,11 +113,11 @@ internal static class Downloader
         return await DownloadDay(client, configuration, today.Year, today.Day);
     }
 
-    private static async Task<int> DownloadYear(AocConfiguration configuration, int year)
+    private static async Task<int> DownloadYear(AocConfiguration configuration, int year, DateUtilities dateUtilities)
     {
         ConsoleWriter.Info($"Downloading all missing inputs for {year}...");
         using var client = CreateClient(configuration);
-        foreach (var day in Utilities.DaysForYear(year))
+        foreach (var day in dateUtilities.ValidDaysForYear(year))
         {
             var result = await DownloadDay(client, configuration, year, day);
             if (result != 0)
