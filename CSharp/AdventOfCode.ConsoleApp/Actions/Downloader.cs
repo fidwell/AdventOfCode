@@ -87,7 +87,8 @@ internal static class Downloader
     {
         ConsoleWriter.Info("Downloading today's input...");
 
-        var today = DateTime.Now;
+        // New puzzles open at midnight UTC-5:00.
+        var today = TimeZoneInfo.ConvertTime(DateTime.Now, TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time"));
         if (today.Month != 12 || !Utilities.IsValidDay(today.Year, today.Day))
         {
             ConsoleWriter.Error("Advent of Code is not active today.");
