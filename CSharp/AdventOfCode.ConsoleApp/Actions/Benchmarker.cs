@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using AdventOfCode.Core.Input;
 using AdventOfCode.Core.StringUtilities;
 using AdventOfCode.Solvers;
@@ -7,7 +7,7 @@ namespace AdventOfCode.ConsoleApp.Actions;
 
 internal static class Benchmarker
 {
-    internal static async Task Run(int? year, int? day)
+    internal static async Task<int> Run(int? year, int? day)
     {
         var configuration = AocConfiguration.Get();
         if (!year.HasValue)
@@ -55,7 +55,7 @@ internal static class Benchmarker
                     if (!Downloader.SetUpDirectories(configuration.InputDirectoryPath, year.Value))
                     {
                         ConsoleWriter.Write($"│             │ Couldn't set up directories.                                      │");
-                        break;
+                        return 1;
                     }
                     await Downloader.DownloadInput(client, configuration.InputDirectoryPath, year.Value, dayNum, isVerbose: false);
                     input = DataReader.GetData(configuration.InputDirectoryPath, year.Value, dayNum, 0, false);
@@ -101,6 +101,8 @@ internal static class Benchmarker
         WriteAggregateTotal(aggregates, "Overall total  ", a => true);
 
         ConsoleWriter.Write("└─────────────────┴─────────────┴─────────────┴─────────────┴─────────────┘");
+
+        return 0;
     }
 
     private static void WriteAggregateMean(List<Aggregate> aggregates, string header, Func<Aggregate, bool> matcher)

@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using AdventOfCode.Core.Input;
 using AdventOfCode.Solvers;
 
@@ -6,31 +6,31 @@ namespace AdventOfCode.ConsoleApp.Actions;
 
 internal static class Solver
 {
-    internal static async Task Solve(int year, int? day, int? part, bool useExample, bool isVerbose)
+    internal static async Task<int> Solve(int year, int? day, int? part, bool useExample, bool isVerbose)
     {
         var configuration = AocConfiguration.Get();
         if (day.HasValue)
         {
-            await RunSolver(configuration, year, day.Value, part, useExample, isVerbose);
+            return await RunSolver(configuration, year, day.Value, part, useExample, isVerbose);
         }
-        else
+
+        var daysForYear = Utilities.DaysForYear(year);
+
+        if (!daysForYear.Any())
         {
-            var daysForYear = Utilities.DaysForYear(year);
-
-            if (!daysForYear.Any())
-            {
-                ConsoleWriter.Error("No valid days for this year.");
-                return;
-            }
-
-            foreach (var d in daysForYear)
-            {
-                await RunSolver(configuration, year, d, part, useExample, isVerbose);
-            }
+            ConsoleWriter.Error("No valid days for this year.");
+            return 1;
         }
+
+        var hadError = false;
+        foreach (var d in daysForYear)
+        {
+            hadError |= await RunSolver(configuration, year, d, part, useExample, isVerbose) != 0;
+        }
+        return hadError ? 1 : 0;
     }
 
-    private static async Task RunSolver(AocConfiguration configuration,
+    private static async Task<int> RunSolver(AocConfiguration configuration,
         int year, int day, int? part, bool useExample, bool isVerbose)
     {
         var solver = PuzzleSolverFactory.Create(year, day, isVerbose);
@@ -38,7 +38,7 @@ internal static class Solver
         if (solver is null)
         {
             ConsoleWriter.Error($"Can't create a solver for {year} puzzle {day}.");
-            return;
+            return 1;
         }
 
         if (part.HasValue)
@@ -58,6 +58,7 @@ internal static class Solver
             catch (Exception e)
             {
                 ConsoleWriter.Error(e.Message);
+                return 1;
             }
         }
         else
@@ -86,8 +87,11 @@ internal static class Solver
             catch (Exception e)
             {
                 ConsoleWriter.Error(e.Message);
+                return 1;
             }
         }
+
+        return 0;
     }
 
     private static async Task<string> GetData(AocConfiguration configuration, int year, int day, int part, bool useExample)
