@@ -1,4 +1,5 @@
 ﻿using System.Net;
+using System.Net.Http.Headers;
 
 namespace AdventOfCode.ConsoleApp.Actions;
 
@@ -44,6 +45,10 @@ internal static class Downloader
         cookies.Add(uri, new Cookie("session", configuration.SessionKey));
         using var handler = new HttpClientHandler() { CookieContainer = cookies };
         using var client = new HttpClient(handler) { BaseAddress = uri };
+
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(configuration.UserAgentName, "1.0"));
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue($"(+{configuration.UserUrl}; {configuration.UserEmail})"));
+
         using var response = await client.GetAsync($"/{year}/day/{day}/input");
 
         if (response.IsSuccessStatusCode)

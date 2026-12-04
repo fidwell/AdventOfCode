@@ -76,6 +76,10 @@ values:
 - `InputDirectoryPath`: The full path to a directory containing your inputs as
   text files. See the main README for the file structure convention.
 - `AnswerFilePath`: The full path to your `answers.json` file.
+- Three items needed for the downloader to download input files:
+  - `UserAgentName`: a friendly unique id for your client (e.g. `yourusername-AdventOfCode`)
+  - `UserUrl`: your code's public URL
+  - `UserEmail`: your contact email
 
 ## Progress
 

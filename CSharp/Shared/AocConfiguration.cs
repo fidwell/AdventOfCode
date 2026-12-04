@@ -8,6 +8,11 @@ internal sealed class AocConfiguration
     public string InputDirectoryPath { get; set; } = string.Empty;
     public string AnswerFilePath { get; set; } = string.Empty;
 
+    // For the User-Agent string in downloader
+    public string UserAgentName { get; set; } = string.Empty;
+    public string UserUrl { get; set; } = string.Empty;
+    public string UserEmail { get; set; } = string.Empty;
+
     internal static AocConfiguration Get()
     {
         var configurationRoot = new ConfigurationBuilder()
