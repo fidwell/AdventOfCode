@@ -8,11 +8,27 @@ internal static class Downloader
     internal static async Task Download(int? year, int? day)
     {
         var configuration = AocConfiguration.Get();
+
+        if (string.IsNullOrWhiteSpace(configuration.SessionKey))
+        {
+            ConsoleWriter.Error("No session value provided.");
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(configuration.UserAgentName) ||
+            string.IsNullOrWhiteSpace(configuration.UserUrl) ||
+            string.IsNullOrWhiteSpace(configuration.UserEmail))
+        {
+            ConsoleWriter.Error("User agent data is not provided.");
+            return;
+        }
+
         if (year.HasValue)
         {
             if (day.HasValue)
             {
-                await DownloadDay(configuration, year.Value, day.Value);
+                using var client = CreateClient(configuration);
+                await DownloadDay(client, configuration, year.Value, day.Value);
             }
             else
             {
@@ -95,29 +111,24 @@ internal static class Downloader
             return;
         }
 
-        await DownloadDay(configuration, today.Year, today.Day);
+        using var client = CreateClient(configuration);
+        await DownloadDay(client, configuration, today.Year, today.Day);
     }
 
     private static async Task DownloadYear(AocConfiguration configuration, int year)
     {
         ConsoleWriter.Info($"Downloading all missing inputs for {year}...");
+        using var client = CreateClient(configuration);
         foreach (var day in Utilities.DaysForYear(year))
         {
-            await DownloadDay(configuration, year, day);
+            await DownloadDay(client, configuration, year, day);
         }
     }
 
-    private static async Task DownloadDay(AocConfiguration configuration, int year, int day)
+    private static async Task DownloadDay(HttpClient client, AocConfiguration configuration, int year, int day)
     {
-        if (string.IsNullOrWhiteSpace(configuration.SessionKey))
-        {
-            ConsoleWriter.Error("No session value provided.");
-            return;
-        }
-
         if (SetUpDirectories(configuration.InputDirectoryPath, year))
         {
-            using var client = CreateClient(configuration);
             await DownloadInput(client, configuration.InputDirectoryPath, year, day);
         }
     }
@@ -127,8 +138,8 @@ internal static class Downloader
         var uri = new Uri("https://adventofcode.com");
         var cookies = new CookieContainer();
         cookies.Add(uri, new Cookie("session", configuration.SessionKey));
-        using var handler = new HttpClientHandler() { CookieContainer = cookies };
-        using var client = new HttpClient(handler) { BaseAddress = uri };
+        var handler = new HttpClientHandler() { CookieContainer = cookies };
+        var client = new HttpClient(handler) { BaseAddress = uri };
 
         client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(configuration.UserAgentName, "1.0"));
         client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue($"(+{configuration.UserUrl}; {configuration.UserEmail})"));

@@ -2,6 +2,9 @@
     "AdventOfCode": {
         "SessionKey": "YOUR_SESSION_KEY_HERE",
         "InputDirectoryPath": "FULL_PATH_TO_INPUT_DIRECTORY",
-        "AnswerFilePath": "FULL_PATH_TO_ANSWER_FILE"
+        "AnswerFilePath": "FULL_PATH_TO_ANSWER_FILE",
+        "UserAgentName": "USER_AGENT",
+        "UserUrl": "USER_URL",
+        "UserEmail": "USER_EMAIL"
     }
 }
