@@ -2,7 +2,7 @@ using AdventOfCode.Core.MathUtilities;
 
 using Point = AdventOfCode.Core.MathUtilities.Point3d<double>;
 
-namespace AdventOfCode.Tests.UtilityTests;
+namespace AdventOfCode.Tests.CoreTests;
 
 [TestClass]
 public class RayTests

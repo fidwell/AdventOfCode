@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using AdventOfCode.Core.Input;
 using AdventOfCode.Core.StringUtilities;
 using AdventOfCode.Infrastructure;
 using AdventOfCode.Solvers;
@@ -42,7 +41,7 @@ internal static class Benchmarker
             string input;
             try
             {
-                input = DataReader.GetData(configuration.InputDirectoryPath, year.Value, dayNum, 0, false);
+                input = DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year.Value, dayNum, 0, false);
             }
             catch (FileNotFoundException)
             {
@@ -53,13 +52,13 @@ internal static class Benchmarker
                         ConsoleWriter.Write($"│             │ No session value provided; couldn't download input. Skipping day. │");
                         continue;
                     }
-                    if (!Downloader.SetUpDirectories(configuration.InputDirectoryPath, year.Value))
+                    if (!FileUtilities.SetUpDirectories(configuration.InputDirectoryPath, year.Value))
                     {
                         ConsoleWriter.Write($"│             │ Couldn't set up directories.                                      │");
                         return 1;
                     }
                     await Downloader.DownloadInput(client, configuration.InputDirectoryPath, year.Value, dayNum, isVerbose: false);
-                    input = DataReader.GetData(configuration.InputDirectoryPath, year.Value, dayNum, 0, false);
+                    input = DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year.Value, dayNum, 0, false);
                 }
                 catch
                 {

@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using AdventOfCode.Core.Input;
 using AdventOfCode.Infrastructure;
 using AdventOfCode.Solvers;
 
@@ -98,16 +97,16 @@ internal static class Solver
     {
         try
         {
-            return DataReader.GetData(configuration.InputDirectoryPath, year, day, part, useExample);
+            return DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year, day, part, useExample);
         }
         catch (FileNotFoundException) when (!useExample)
         {
-            if (Downloader.SetUpDirectories(configuration.InputDirectoryPath, year))
+            if (FileUtilities.SetUpDirectories(configuration.InputDirectoryPath, year))
             {
                 using var client = Downloader.CreateClient(configuration);
                 await Downloader.DownloadInput(client, configuration.InputDirectoryPath, year, day);
             }
-            return DataReader.GetData(configuration.InputDirectoryPath, year, day, part, useExample);
+            return DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year, day, part, useExample);
         }
     }
 }

@@ -1,6 +1,6 @@
 using AdventOfCode.Core.ArrayUtilities;
 
-namespace AdventOfCode.Tests.UtilityTests;
+namespace AdventOfCode.Tests.CoreTests;
 
 [TestClass]
 public class ArrayExtensionTests
@@ -12,6 +12,6 @@ public class ArrayExtensionTests
     public void ArrayCopyExceptTests(int[] input, int index, int[] expected)
     {
         var copy = input.CopyExcept(index);
-        Assert.IsTrue(Enumerable.SequenceEqual(copy, expected));
+        Assert.AreSequenceEqual(copy, expected);
     }
 }

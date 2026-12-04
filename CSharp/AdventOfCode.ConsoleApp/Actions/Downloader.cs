@@ -1,5 +1,4 @@
-using System.Net;
-using System.Net.Http.Headers;
+using System.Text;
 using AdventOfCode.Infrastructure;
 
 namespace AdventOfCode.ConsoleApp.Actions;
@@ -39,10 +38,10 @@ internal static class Downloader
     }
 
     internal static async Task<int> DownloadInput(
-        HttpClient client, string inputDirectoryPath,
+        AocClient client, string inputDirectoryPath,
         int year, int day, bool isVerbose = true)
     {
-        var filename = Path.Combine(inputDirectoryPath, year.ToString(), $"puzzle{day.ToString().PadLeft(2, '0')}.txt");
+        var filename = FileUtilities.GetInputFilePath(inputDirectoryPath, year, day);
         if (File.Exists(filename))
         {
             if (isVerbose)
@@ -52,16 +51,14 @@ internal static class Downloader
             return 0;
         }
 
-        // Prevent hammering the site
-        await Task.Delay(TimeSpan.FromSeconds(1));
+        var response = await client.DownloadInput(year, day);
 
-        using var response = await client.GetAsync($"/{year}/day/{day}/input");
-
-        if (response.IsSuccessStatusCode)
+        if (response.WasSuccess)
         {
-            using var stream = await response.Content.ReadAsStreamAsync();
             using var file = new FileStream(filename, FileMode.Create, FileAccess.Write, FileShare.None);
-            await stream.CopyToAsync(file);
+            var bytes = new UTF8Encoding().GetBytes(response.InputText);
+            file.Write(bytes);
+
             if (isVerbose)
             {
                 ConsoleWriter.Info("File successfully downloaded.");
@@ -70,32 +67,9 @@ internal static class Downloader
         }
         else if (isVerbose)
         {
-            ConsoleWriter.Error($"Couldn't download file. {(int)response.StatusCode}: {response.ReasonPhrase}");
+            ConsoleWriter.Error($"Couldn't download file. {(int)response.StatusCode}: {response.StatusText}");
         }
         return 1;
-    }
-
-    internal static bool SetUpDirectories(string inputDirectory, int year, bool isVerbose = true)
-    {
-        if (!Directory.Exists(inputDirectory))
-        {
-            if (isVerbose)
-            {
-                ConsoleWriter.Error("Couldn't find root input directory.");
-            }
-            return false;
-        }
-
-        var thisYearDirectory = Path.Join(inputDirectory, year.ToString());
-        if (!Directory.Exists(thisYearDirectory))
-        {
-            if (isVerbose)
-            {
-                ConsoleWriter.Info($"Creating new directory for {year}...");
-            }
-            Directory.CreateDirectory(thisYearDirectory);
-        }
-        return true;
     }
 
     private static async Task<int> DownloadToday(AocConfiguration configuration, DateUtilities dateUtilities)
@@ -129,21 +103,14 @@ internal static class Downloader
         return 0;
     }
 
-    private static async Task<int> DownloadDay(HttpClient client, AocConfiguration configuration, int year, int day) =>
-        SetUpDirectories(configuration.InputDirectoryPath, year)
+    private static async Task<int> DownloadDay(AocClient client, AocConfiguration configuration, int year, int day) =>
+        FileUtilities.SetUpDirectories(configuration.InputDirectoryPath, year)
             ? await DownloadInput(client, configuration.InputDirectoryPath, year, day)
             : 1;
 
-    internal static HttpClient CreateClient(AocConfiguration configuration)
-    {
-        var uri = new Uri("https://adventofcode.com");
-        var cookies = new CookieContainer();
-        cookies.Add(uri, new Cookie("session", configuration.SessionKey));
-        var handler = new HttpClientHandler() { CookieContainer = cookies };
-        var client = new HttpClient(handler) { BaseAddress = uri };
-
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(configuration.UserAgentName, "1.0"));
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue($"(+{configuration.UserUrl}; {configuration.UserEmail})"));
-        return client;
-    }
+    internal static AocClient CreateClient(AocConfiguration configuration) =>
+        new(configuration.SessionKey,
+            configuration.UserAgentName,
+            configuration.UserUrl,
+            configuration.UserEmail);
 }
