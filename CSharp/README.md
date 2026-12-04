@@ -38,8 +38,7 @@ solutions. Then simply run the unit tests in the `SolutionVerifiers` namespace.
 If your input and answer files are properly set up, the tests should pass for
 any part I've implemented.
 
-Test may have no timeouts; if your solutions take a long time to run, the tests
-will not fail if they take too long.
+Tests will not time out if your solution takes a long time to run.
 
 ## Console app
 

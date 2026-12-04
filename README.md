@@ -10,36 +10,11 @@ See details at [https://adventofcode.com/](https://adventofcode.com/).
 
 ## Puzzle input
 
-All of my C\# solutions read puzzle input from a common `input` directory that
-can be stored wherever you like. The C\# solution will determine the location of
-this folder with the `InputDirectoryPath` value in each `appsettings.json` file.
-(Python not implemented yet.)
-
-Expected structure:
-```text
-input/
-  2015/
-    puzzle01.txt
-    puzzle02.txt
-    puzzle03.txt
-    puzzle03_example.txt
-    ...
-  2016/
-    puzzle01.txt
-    puzzle02.txt
-    puzzle02_example.txt
-    puzzle03.txt
-    puzzle03_example.txt
-    ...
-    puzzle07.txt
-    puzzle07_part1_example.txt
-    puzzle07_part2_example.txt
-    puzzle08.txt
-    ...
-  2017/...
-  2018/...
-  ...
-```
+All of my C\# solutions read puzzle input from a [common `input`
+directory](input/) that can be stored wherever you like.
+The C\# solution will determine the location of this folder with the
+`InputDirectoryPath` value in each `appsettings.json` file. (Python not
+implemented yet.)
 
 Sample data from each puzzle is included, but real input files are not. You will
 have to provide your own.

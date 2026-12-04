@@ -1,1 +1,4 @@
-* text=auto eol=crlf
+* text=auto
+*.cs eol=crlf
+*.csproj eol=crlf
+*.slnx eol=crlf

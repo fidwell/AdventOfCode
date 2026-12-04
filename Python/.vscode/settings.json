@@ -12,8 +12,7 @@
     "python.testing.pytestEnabled": false,
     "python.testing.cwd": "${workspaceFolder}",
     "files.exclude": {
-        "**/__pycache__": true,
-        "debug.log": true
+        "**/__pycache__": true
     },
     "pylint.args": [
         "--disable=C0114,C0115,C0116"
