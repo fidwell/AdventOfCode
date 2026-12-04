@@ -1,5 +1,4 @@
-﻿using AdventOfCode.Core.MathUtilities;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using AdventOfCode.Core.MathUtilities;
 
 using Point = AdventOfCode.Core.MathUtilities.Point3d<double>;
 
@@ -8,7 +7,7 @@ namespace AdventOfCode.Tests.UtilityTests;
 [TestClass]
 public class RayTests
 {
-    [DataTestMethod]
+    [TestMethod]
     [DataRow(24, 13, 10, -3, 1, 2, 19, 13, 30, -2, 1, -2, 9, 18, 20, 5, DisplayName = "RaysIntersect 1")]
     [DataRow(24, 13, 10, -3, 1, 2, 18, 19, 22, -1, -1, -2, 15, 16, 16, 3, DisplayName = "RaysIntersect 2")]
     [DataRow(24, 13, 10, -3, 1, 2, 20, 25, 34, -2, -2, -4, 12, 17, 18, 4, DisplayName = "RaysIntersect 3")]
@@ -42,7 +41,7 @@ public class RayTests
         Assert.AreEqual(expectedT, t);
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow(24, 13, 70, -3, 1, -10, 18, 19, 22, -1, -1, -2, DisplayName = "RaysDontIntersect 1")]
     [DataRow(24, 13, 70, -3, 1, -10, 20, 25, 34, -2, -2, -4, DisplayName = "RaysDontIntersect 2")]
     [DataRow(24, 13, 70, -3, 1, -10, 12, 31, 28, -1, -2, -1, DisplayName = "RaysDontIntersect 3")]

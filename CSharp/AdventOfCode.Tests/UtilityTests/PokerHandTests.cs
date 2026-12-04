@@ -1,12 +1,11 @@
-﻿using AdventOfCode.Core.Poker;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using AdventOfCode.Core.Poker;
 
 namespace AdventOfCode.Tests.UtilityTests;
 
 [TestClass]
 public class PokerHandTests
 {
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("AAAAA", PokerHandType.FiveOfAKind)]
     [DataRow("AA7AA", PokerHandType.FourOfAKind)]
     [DataRow("AAAA7", PokerHandType.FourOfAKind)]
@@ -26,7 +25,7 @@ public class PokerHandTests
         Assert.AreEqual(expected, hand.Type);
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("AAAAA", PokerHandType.FiveOfAKind)]
     [DataRow("AA7AA", PokerHandType.FourOfAKind)]
     [DataRow("AAAA7", PokerHandType.FourOfAKind)]
@@ -62,7 +61,7 @@ public class PokerHandTests
         Assert.AreEqual(expected, hand.Type);
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("JKKK2", "QQQQ2", -1)]
     public void PokerHandComparisonTest(string input1, string input2, int expected)
     {

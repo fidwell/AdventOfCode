@@ -1,12 +1,11 @@
-﻿using AdventOfCode.Core.ArrayUtilities;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using AdventOfCode.Core.ArrayUtilities;
 
 namespace AdventOfCode.Tests.UtilityTests;
 
 [TestClass]
 public class ArrayExtensionTests
 {
-    [DataTestMethod]
+    [TestMethod]
     [DataRow(new[] { 1, 2, 3 }, 0, new[] { 2, 3 })]
     [DataRow(new[] { 1, 2, 3 }, 1, new[] { 1, 3 })]
     [DataRow(new[] { 1, 2, 3 }, 2, new[] { 1, 2 })]
