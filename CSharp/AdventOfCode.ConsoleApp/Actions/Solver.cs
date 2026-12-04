@@ -6,15 +6,29 @@ namespace AdventOfCode.ConsoleApp.Actions;
 
 internal static class Solver
 {
-    internal static async Task<int> Solve(int year, int? day, int? part, bool useExample, bool isVerbose)
+    internal static async Task<int> Solve(int? year, int? day, int? part, bool useExample, bool isVerbose)
     {
         var configuration = AocConfiguration.Get();
-        if (day.HasValue)
+
+        if (!year.HasValue)
         {
-            return await RunSolver(configuration, year, day.Value, part, useExample, isVerbose);
+            var today = Utilities.TodayEST();
+            year = today.Year;
+            day = today.Day;
+
+            if (today.Month != 12 || !Utilities.IsValidDay(year.Value, day.Value))
+            {
+                ConsoleWriter.Error("Advent of Code is not active today.");
+                return 1;
+            }
         }
 
-        var daysForYear = Utilities.DaysForYear(year);
+        if (day.HasValue)
+        {
+            return await RunSolver(configuration, year.Value, day.Value, part, useExample, isVerbose);
+        }
+
+        var daysForYear = Utilities.DaysForYear(year.Value);
 
         if (!daysForYear.Any())
         {
@@ -25,7 +39,7 @@ internal static class Solver
         var hadError = false;
         foreach (var d in daysForYear)
         {
-            hadError |= await RunSolver(configuration, year, d, part, useExample, isVerbose) != 0;
+            hadError |= await RunSolver(configuration, year.Value, d, part, useExample, isVerbose) != 0;
         }
         return hadError ? 1 : 0;
     }
@@ -41,48 +55,18 @@ internal static class Solver
             return 1;
         }
 
-        if (part.HasValue)
+        IEnumerable<int> partsToRun = part.HasValue
+            ? [part.Value]
+            : Utilities.HasPartTwo(year, day)
+                ? [1, 2]
+                : [1];
+
+        foreach (var partToRun in partsToRun)
         {
             try
             {
-                ConsoleWriter.Info($"Solving day {day} part {part}...");
-                var input = await GetData(configuration, year, day, part.Value, useExample);
-                var stopwatch = new Stopwatch();
-                stopwatch.Start();
-                var result = part.Value == 1
-                    ? solver.SolvePartOne(input)
-                    : solver.SolvePartTwo(input);
-                stopwatch.Stop();
-                ConsoleWriter.Answer(part.Value, result, stopwatch.Elapsed);
-            }
-            catch (Exception e)
-            {
-                ConsoleWriter.Error(e.Message);
-                return 1;
-            }
-        }
-        else
-        {
-            try
-            {
-                var stopwatch = new Stopwatch();
-
-                ConsoleWriter.Info($"Solving day {day} part 1...");
-                var input1 = await GetData(configuration, year, day, 1, useExample);
-                stopwatch.Start();
-                var answer1 = solver.SolvePartOne(input1);
-                stopwatch.Stop();
-                ConsoleWriter.Answer(1, answer1, stopwatch.Elapsed);
-
-                if (Utilities.HasPartTwo(year, day))
-                {
-                    ConsoleWriter.Info($"Solving day {day} part 2...");
-                    var input2 = await GetData(configuration, year, day, 2, useExample);
-                    stopwatch.Restart();
-                    var answer2 = solver.SolvePartTwo(input2);
-                    stopwatch.Stop();
-                    ConsoleWriter.Answer(2, answer2, stopwatch.Elapsed);
-                }
+                await RunSolverPart(configuration, partToRun == 1 ? solver.SolvePartOne : solver.SolvePartTwo,
+                    year, day, partToRun, useExample);
             }
             catch (Exception e)
             {
@@ -92,6 +76,20 @@ internal static class Solver
         }
 
         return 0;
+    }
+
+    private static async Task RunSolverPart(
+        AocConfiguration configuration,
+        Func<string, object> solverFunc,
+        int year, int day, int part, bool useExample)
+    {
+        var stopwatch = new Stopwatch();
+        ConsoleWriter.Info($"Solving day {day} part {part}...");
+        var input = await GetData(configuration, year, day, part, useExample);
+        stopwatch.Start();
+        var answer = solverFunc(input);
+        stopwatch.Stop();
+        ConsoleWriter.Answer(part, answer, stopwatch.Elapsed);
     }
 
     private static async Task<string> GetData(AocConfiguration configuration, int year, int day, int part, bool useExample)

@@ -1,4 +1,4 @@
-﻿namespace AdventOfCode.ConsoleApp;
+namespace AdventOfCode.ConsoleApp;
 
 internal static class Utilities
 {
@@ -36,6 +36,13 @@ internal static class Utilities
     /// <returns>false if the day is in the future, even if there will be a puzzle that day.</returns>
     internal static bool IsValidDay(int year, int day) =>
         day >= 1 && day <= PuzzlesPerYear(year);
+
+    /// <summary>
+    /// Gets whatever today's date is in Eastern Standard Time, since
+    /// that is the time zone that Advent of Code operates in.
+    /// </summary>
+    internal static DateTime TodayEST() =>
+        TimeZoneInfo.ConvertTime(DateTime.Now, TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time"));
 
     private static int PuzzlesPerYear(int year) => year < 2025 ? 25 : 12;
 

@@ -47,7 +47,7 @@ solvers on-demand, and perform benchmarks. Run the application in a console with
 these arguments. Add `--help` after any command to list its options.
 
 - `run` or `solve` to run a solver.
-  - `--year`, `-y`: required.
+  - `--year`, `-y`: omit to run for just today.
   - `--day`, `-d`: omit to run every valid day of the year.
   - `--part`, `-p`: `1` or `2`; requires `--day`. Omit to run both parts.
   - `--example`, `-e`: use the example input instead of your puzzle input.

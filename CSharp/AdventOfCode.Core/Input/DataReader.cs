@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 
 namespace AdventOfCode.Core.Input;
 
@@ -24,15 +24,8 @@ public static class DataReader
         throw new FileNotFoundException("Could not find input file.", fileWithoutSample);
     }
 
-    public static string GetAnswer(string answerFilePath, int year, int day, int part, bool useExample)
+    public static string GetAnswer(string data, int year, int day, int part, bool useExample)
     {
-        if (!File.Exists(answerFilePath))
-        {
-            throw new FileNotFoundException();
-        }
-
-        var data = File.ReadAllText(answerFilePath);
-
         using var document = JsonDocument.Parse(data);
         var root = document?.RootElement;
         if (root is null)
@@ -46,5 +39,15 @@ public static class DataReader
             partNode.TryGetProperty(useExample ? "example" : "problem", out var answer)
             ? answer.ToString()
             : "";
+    }
+
+    public static string ReadAnswerFile(string answerFilePath)
+    {
+        if (!File.Exists(answerFilePath))
+        {
+            throw new FileNotFoundException();
+        }
+
+        return File.ReadAllText(answerFilePath);
     }
 }

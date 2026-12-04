@@ -1,4 +1,4 @@
-﻿using System.CommandLine;
+using System.CommandLine;
 using System.CommandLine.Parsing;
 using AdventOfCode.ConsoleApp.Actions;
 
@@ -9,8 +9,8 @@ internal static class CommandSetup
     internal static RootCommand CreateRootCommand()
     {
         Command runCommand = new("run", "Run solvers for a year, day, or part");
-        Option<int> runYearOption = CreateYearOption<int>("Year to run", required: true);
-        Option<int?> runDayOption = CreateDayOption("Day to run. Omit to run every valid day of the specified year");
+        Option<int?> runYearOption = CreateYearOption("Year to run. Omit to run for today.");
+        Option<int?> runDayOption = CreateDayOption("Day to run; requires --year. Omit to run every valid day of the specified year");
         Option<int?> partOption = new("--part", "-p")
         {
             Description = "Part to run; requires --day. Omit to run both parts"
@@ -34,9 +34,17 @@ internal static class CommandSetup
         {
             var year = result.GetValue(runYearOption);
             var day = result.GetValue(runDayOption);
-            if (day.HasValue && !Utilities.IsValidDay(year, day.Value))
+            if (year.HasValue && day.HasValue && !Utilities.IsValidDay(year.Value, day.Value))
             {
                 result.AddError($"Day '{day}' is not valid for year {year}.");
+            }
+        });
+        runCommand.Validators.Add(result =>
+        {
+            if (result.GetResult(runDayOption) is not null &&
+                result.GetResult(runYearOption) is null)
+            {
+                result.AddError("--day requires --year.");
             }
         });
         runCommand.Validators.Add(result =>
@@ -55,7 +63,7 @@ internal static class CommandSetup
             parseResult.GetValue(verboseOption)));
 
         Command downloadCommand = new("download", "Download puzzle input for today, a specific day, or the entire specified year");
-        Option<int?> downloadYearOption = CreateYearOption<int?>("Year to download. Omit to download for today");
+        Option<int?> downloadYearOption = CreateYearOption("Year to download. Omit to download for today");
         Option<int?> downloadDayOption = CreateDayOption("Day to download; requires --year. Omit to download every valid day of the specified year");
         downloadCommand.Options.Add(downloadYearOption);
         downloadCommand.Options.Add(downloadDayOption);
@@ -65,7 +73,7 @@ internal static class CommandSetup
             parseResult.GetValue(downloadDayOption)));
 
         Command benchmarkCommand = new("benchmark", "Run performance benchmarks for a specific day or an entire year");
-        Option<int?> benchmarkYearOption = CreateYearOption<int?>("Year to benchmark. Omit to benchmark the current year");
+        Option<int?> benchmarkYearOption = CreateYearOption("Year to benchmark. Omit to benchmark the current year");
         Option<int?> benchmarkDayOption = CreateDayOption("Day to benchmark; requires --year. Omit to benchmark every valid day of the specified year");
         benchmarkCommand.Options.Add(benchmarkYearOption);
         benchmarkCommand.Options.Add(benchmarkDayOption);
@@ -98,12 +106,11 @@ internal static class CommandSetup
         }
     }
 
-    private static Option<T> CreateYearOption<T>(string description, bool required = false)
+    private static Option<int?> CreateYearOption(string description)
     {
-        Option<T> yearOption = new("--year", "-y")
+        Option<int?> yearOption = new("--year", "-y")
         {
-            Description = description,
-            Required = required
+            Description = description
         };
         yearOption.Validators.Add(result =>
         {
