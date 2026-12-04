@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Z3" Version="4.12.2" />
+    <PackageReference Include="Microsoft.Z3" />
   </ItemGroup>
 
 </Project>
