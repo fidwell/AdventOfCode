@@ -4,24 +4,44 @@ namespace AdventOfCode.Solvers._2026;
 
 public partial class Puzzle05Solver : PuzzleSolver
 {
-    public override object SolvePartOne(string input)
-    {
-        var buttonText = ButtonRegex.Matches(input);
+    public override object SolvePartOne(string input) =>
+        ReachedWithNPresses("0", GetButtonActions(input), 3)
+            .Select(d => d == "0" ? 0 : int.Parse(d))
+            .Distinct().Sum();
 
-        IEnumerable<Func<string, string>> buttonActions = buttonText.Select(bt =>
+    public override object SolvePartTwo(string input)
+    {
+        var possibleInputs = new Queue<string>();
+        possibleInputs.Enqueue("0");
+
+        var allOutputs = new HashSet<string>();
+
+        var buttonActions = GetButtonActions(input);
+        while (possibleInputs.Count != 0)
+        {
+            var nextInput = possibleInputs.Dequeue();
+            foreach (var button in buttonActions)
+            {
+                var result = button(nextInput);
+                if (result.Length <= 4 &&
+                    !allOutputs.Contains(result))
+                {
+                    possibleInputs.Enqueue(result);
+                    allOutputs.Add(result);
+                }
+            }
+        }
+
+        return allOutputs.Sum(int.Parse);
+    }
+
+    private static IEnumerable<Func<string, string>> GetButtonActions(string input) =>
+        ButtonRegex.Matches(input).Select(bt =>
         {
             var innerText = bt.Groups[1].Value;
             return Microwave.ParseAction(innerText);
         });
 
-        return ReachedWithNPresses("0", buttonActions, 3)
-            .Select(d => d == "0" ? 0 : int.Parse(d))
-            .Distinct().Sum();
-    }
-
-    public override object SolvePartTwo(string input) => throw new NotImplementedException();
-
-    // Todo - memoize for part 2, I just bet
     private static IEnumerable<string> ReachedWithNPresses(string display, IEnumerable<Func<string, string>> buttons, int presses)
     {
         if (presses == 0)
@@ -33,10 +53,13 @@ public partial class Puzzle05Solver : PuzzleSolver
         foreach (var button in buttons)
         {
             var result = button(display);
-            var results = ReachedWithNPresses(result, buttons, presses - 1);
-            foreach (var result2 in results)
+            if (result != display)
             {
-                yield return result2;
+                var results = ReachedWithNPresses(result, buttons, presses - 1);
+                foreach (var result2 in results)
+                {
+                    yield return result2;
+                }
             }
         }
     }
@@ -77,7 +100,7 @@ public partial class Puzzle05Solver : PuzzleSolver
             }
 
             // Appenders are always 1 digit long
-            return d => $"{d}{innerText[0]}";
+            return d => d == "0" ? $"{innerText[0]}" : $"{d}{innerText[0]}";
         }
     }
 
