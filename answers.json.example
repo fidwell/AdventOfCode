@@ -2650,11 +2650,11 @@
     },
     "6": {
       "1": {
-        "example": "",
+        "example": "6",
         "problem": ""
       },
       "2": {
-        "example": "",
+        "example": "12,22",
         "problem": ""
       }
     },
