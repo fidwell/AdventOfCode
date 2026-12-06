@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using AdventOfCode.Core.StringUtilities;
 using AdventOfCode.Solvers.Common;
 
@@ -77,12 +78,16 @@ public class Puzzle06Solver : PuzzleSolver
 
         var allIDs = AllIDs(connections);
         var gridSize = (int)Math.Sqrt(allIDs.Count);
-        var allCorners = allIDs.Where(id => connections.Count(c => c.Item1 == id || c.Item2 == id) == 2);
+        var allCorners = allIDs.Where(id => connections.Count(c => c.Item1 == id || c.Item2 == id) == 2).ToList();
         foreach (var corner in allCorners)
         {
             var neighborConnections = connections.Where(c => c.Item1 == corner || c.Item2 == corner);
             foreach (var neighborConnection in neighborConnections)
             {
+                var sw = new Stopwatch();
+                sw.Start();
+                Console.WriteLine("Attempting to form grid...");
+
                 var otherID = neighborConnection.Item1 == corner ? neighborConnection.Item2 : neighborConnection.Item1;
                 var grid = CreateGrid(connections, corner, otherID, isExample);
 
@@ -99,6 +104,9 @@ public class Puzzle06Solver : PuzzleSolver
                             grid[10 - xOffset, 22 - yOffset] == 2 &&
                             grid[12 - xOffset, 20 - yOffset] == 3)
                         {
+
+                            sw.Stop();
+                            Console.WriteLine($"Grid is good! (Took {sw.Elapsed.TotalSeconds:0.00} s)");
                             return (grid, xOffset, yOffset);
                         }
                     }
@@ -108,14 +116,20 @@ public class Puzzle06Solver : PuzzleSolver
                             grid[29 - xOffset, 59 - yOffset] == 2 &&
                             grid[56 - xOffset, 35 - yOffset] == 3)
                         {
+                            sw.Stop();
+                            Console.WriteLine($"Grid is good! (Took {sw.Elapsed.TotalSeconds:0.00} s)");
                             return (grid, xOffset, yOffset);
                         }
                     }
                 }
                 catch (IndexOutOfRangeException)
                 {
+                    sw.Stop();
+                    Console.WriteLine($"Grid is no good (OOB). (Took {sw.Elapsed.TotalSeconds:0.00} s)");
                     continue;
                 }
+                sw.Stop();
+                Console.WriteLine($"Grid is no good. (Took {sw.Elapsed.TotalSeconds:0.00} s)");
             }
         }
 
@@ -144,10 +158,17 @@ public class Puzzle06Solver : PuzzleSolver
         // it's also very slow for real puzzle input.
         // it works, but it needs optimization badly.
 
-        while (!addedIDs.Contains(1) &&
-            !addedIDs.Contains(2) &&
-            !addedIDs.Contains(3) &&
-            !addedIDs.Contains(isExample ? 7 : 2026))
+        var allCorners = allIDs.Where(id => connections.Count(c => c.Item1 == id || c.Item2 == id) == 2).ToList();
+        var allEdges = allIDs.Where(id => connections.Count(c => c.Item1 == id || c.Item2 == id) == 3).ToList();
+        var allInteriors = allIDs.Where(id => connections.Count(c => c.Item1 == id || c.Item2 == id) == 4).ToList();
+
+        allCorners.Remove(topLeft);
+        allEdges.Remove(topLeftToRight);
+
+        while (!(addedIDs.Contains(1) &&
+            addedIDs.Contains(2) &&
+            addedIDs.Contains(3) &&
+            addedIDs.Contains(isExample ? 7 : 2026)))
         {
             for (var y = 0; y < gridSize; y++)
             {
@@ -163,8 +184,7 @@ public class Puzzle06Solver : PuzzleSolver
                         (x == 0 && y == gridSize - 1);
                     if (isCorner)
                     {
-                        var cornerCandidates = allIDs.Where(id => connections.Count(c => c.Item1 == id || c.Item2 == id) == 2 && !addedIDs.Contains(id));
-                        foreach (var candidate in cornerCandidates)
+                        foreach (var candidate in allCorners)
                         {
                             var neighborCoords = NeighborsOf(x, y, gridSize);
                             var neighborValues = neighborCoords.Select(c => result[c.Item1, c.Item2]);
@@ -177,6 +197,7 @@ public class Puzzle06Solver : PuzzleSolver
                                 if (c.Item1 != 0)
                                 {
                                     // Found a match; fill in
+                                    allCorners.Remove(candidate);
                                     result[x, y] = candidate;
                                     addedIDs.Add(candidate);
                                     break;
@@ -193,8 +214,7 @@ public class Puzzle06Solver : PuzzleSolver
                     var isEdge = x == 0 || y == 0 || x == gridSize - 1 || y == gridSize - 1;
                     if (isEdge)
                     {
-                        var edgeCandidates = allIDs.Where(id => connections.Count(c => c.Item1 == id || c.Item2 == id) == 3 && !addedIDs.Contains(id));
-                        foreach (var candidate in edgeCandidates)
+                        foreach (var candidate in allEdges)
                         {
                             var neighborCoords = NeighborsOf(x, y, gridSize);
                             var neighborValues = neighborCoords.Select(c => result[c.Item1, c.Item2]);
@@ -206,6 +226,7 @@ public class Puzzle06Solver : PuzzleSolver
                                 if (candidateNeighborIDs.Any(id => filledNeighborValues.Contains(id)))
                                 {
                                     // Found a match; fill in
+                                    allEdges.Remove(candidate);
                                     result[x, y] = candidate;
                                     addedIDs.Add(candidate);
                                     break;
@@ -221,8 +242,7 @@ public class Puzzle06Solver : PuzzleSolver
 
                     // In the middle of the grid; can't fill out unless there is only 1 possibility
                     // so we need at least 2 neighbors filled in
-                    var innerCandidates = allIDs.Where(id => connections.Count(c => c.Item1 == id || c.Item2 == id) == 4 && !addedIDs.Contains(id));
-                    foreach (var candidate in innerCandidates)
+                    foreach (var candidate in allInteriors)
                     {
                         var neighborCoords = NeighborsOf(x, y, gridSize);
                         var neighborValues = neighborCoords.Select(c => result[c.Item1, c.Item2]);
@@ -234,6 +254,7 @@ public class Puzzle06Solver : PuzzleSolver
                             if (candidateNeighborIDs.Count(id => filledNeighborValues.Contains(id)) >= 2)
                             {
                                 // Found a match; fill in
+                                allInteriors.Remove(candidate);
                                 result[x, y] = candidate;
                                 addedIDs.Add(candidate);
                                 break;
