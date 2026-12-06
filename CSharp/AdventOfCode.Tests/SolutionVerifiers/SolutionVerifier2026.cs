@@ -26,6 +26,8 @@ public class SolutionVerifier2026() : SolutionVerifier(2026)
     [DataRow(5, 1, false, DisplayName = "2026.05.1-problem")]
     [DataRow(5, 2, true, DisplayName = "2026.05.2-example")]
     [DataRow(5, 2, false, DisplayName = "2026.05.2-problem")]
+    [DataRow(6, 1, true, DisplayName = "2026.06.1-example")]
+    [DataRow(6, 1, false, DisplayName = "2026.06.1-problem")]
     public void Solve_2026(int day, int part, bool useExample)
     {
         var solver = PuzzleSolverFactory.Create(Year, day);
