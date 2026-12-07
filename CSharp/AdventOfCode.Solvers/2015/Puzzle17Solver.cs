@@ -1,10 +1,10 @@
-﻿using AdventOfCode.Core.StringUtilities;
+using AdventOfCode.Core.StringUtilities;
 
 namespace AdventOfCode.Solvers._2015;
 
 public class Puzzle17Solver : PuzzleSolver
 {
-    private static readonly List<List<int>> Combinations = [];
+    private readonly List<List<int>> Combinations = [];
 
     public override string SolvePartOne(string input)
     {
@@ -28,7 +28,7 @@ public class Puzzle17Solver : PuzzleSolver
         return Combinations.Count(c => c.Count == minLength).ToString();
     }
 
-    private static int TimesYouCouldFillContainers(List<int> availableContainers, List<int> usedContainers, int target)
+    private int TimesYouCouldFillContainers(List<int> availableContainers, List<int> usedContainers, int target)
     {
         if (target == 0)
         {

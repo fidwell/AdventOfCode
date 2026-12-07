@@ -1,4 +1,4 @@
-﻿using AdventOfCode.Core.MathUtilities;
+using AdventOfCode.Core.MathUtilities;
 using AdventOfCode.Core.StringUtilities;
 
 namespace AdventOfCode.Solvers._2015;
@@ -8,7 +8,7 @@ public class Puzzle24Solver : PuzzleSolver
     public override string SolvePartOne(string input) => Solve(input, 3);
     public override string SolvePartTwo(string input) => Solve(input, 4);
 
-    private static string Solve(string input, int compartments)
+    private string Solve(string input, int compartments)
     {
         var weights = input.SplitByNewline().Select(int.Parse).ToArray();
         var groupTargetWeight = weights.Sum() / compartments;
@@ -22,16 +22,16 @@ public class Puzzle24Solver : PuzzleSolver
         return minEntanglement.ToString();
     }
 
-    private static List<int[]> BacktrackingVersion(int[] values, int target)
+    private List<int[]> BacktrackingVersion(int[] values, int target)
     {
         _solutions.Clear();
         SmallestSubsetSumBacktracting(values, 0, 0, target, []);
         return _solutions;
     }
 
-    private static readonly List<int[]> _solutions = [];
+    private readonly List<int[]> _solutions = [];
 
-    private static void SmallestSubsetSumBacktracting(int[] values, int sumSoFar, int startingIndex, int targetSum, int[] listSoFar)
+    private void SmallestSubsetSumBacktracting(int[] values, int sumSoFar, int startingIndex, int targetSum, int[] listSoFar)
     {
         // Already too long
         if (_solutions.Count > 0 && listSoFar.Length > _solutions[0].Length)
