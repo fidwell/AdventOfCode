@@ -1,4 +1,4 @@
-using System.Diagnostics;
+using AdventOfCode.Core.ArrayUtilities;
 using AdventOfCode.Core.StringUtilities;
 using AdventOfCode.Solvers.Common;
 
@@ -30,7 +30,7 @@ public class Puzzle06Solver : PuzzleSolver
     {
         var connections = ParseInput(input);
         var isExample = connections.Count == 12;
-        var (grid, xOffset, yOffset) = FormGrid(connections, isExample);
+        var (grid, xOffset, yOffset) = FindAlignedGrid(connections, isExample);
         var gridSize = grid.GetLength(0);
         var coord = FindCoordinateOf(grid, gridSize, isExample ? 7 : 2026);
         return $"{coord.Item1 + xOffset},{coord.Item2 + yOffset}";
@@ -56,84 +56,76 @@ public class Puzzle06Solver : PuzzleSolver
     }
 
     private static HashSet<int> AllIDs(HashSet<(int, int)> connections) =>
-        connections.SelectMany(c => new[] { c.Item1, c.Item2 }).ToHashSet();
+        [.. connections.SelectMany(c => new[] { c.Item1, c.Item2 })];
 
-    private static (int[,], int, int) FormGrid(HashSet<(int, int)> connections, bool isExample)
+    private static (int[,], int, int) FindAlignedGrid(HashSet<(int, int)> connections, bool isExample)
     {
-        // Hard-coded in problem definition.
-        /** Real input:
+        /** Hard-coded in problem definition.
+         * 
+         * Real input:
          * The light with ID 1 goes at coordinates 47,30.
          * The light with ID 2 goes at coordinates 29,59.
          * The light with ID 3 goes at coordinates 56,35.
-         */
-        /** Example:
+         * 
+         * Example:
          * The light with ID 1 goes at coordinates 11,20.
          * The light with ID 2 goes at coordinates 10,22.
          * The light with ID 3 goes at coordinates 12,20.
+         * 
+         * (Light 3 is redundant information.)
          */
 
-        // 8 possible orientations:
-        // - which corner ID is in the top-left
-        // - which edge ID is to its immediate right
-
+        var expectedOne = isExample ? (11, 20) : (47, 30);
         var allIDs = AllIDs(connections);
         var gridSize = (int)Math.Sqrt(allIDs.Count);
         var allCorners = allIDs.Where(id => connections.Count(c => c.Item1 == id || c.Item2 == id) == 2).ToList();
-        foreach (var corner in allCorners)
+
+        // Create grid and rotate/flip it until the reference coordinates match up.
+        var anyCorner = allCorners.First();
+        var anyNeighborConnection = connections.First(c => c.Item1 == anyCorner || c.Item2 == anyCorner);
+        var anyCornerNeighbor = anyNeighborConnection.Item1 == anyCorner ? anyNeighborConnection.Item2 : anyNeighborConnection.Item1;
+
+        var grid = CreateGrid(connections, anyCorner, anyCornerNeighbor, isExample);
+
+        for (var rotations = 0; rotations < 4; rotations++)
         {
-            var neighborConnections = connections.Where(c => c.Item1 == corner || c.Item2 == corner);
-            foreach (var neighborConnection in neighborConnections)
+            var localLocationOfOne = FindCoordinateOf(grid, gridSize, 1);
+            var xOffset = expectedOne.Item1 - localLocationOfOne.Item1;
+            var yOffset = expectedOne.Item2 - localLocationOfOne.Item2;
+
+            if (IsCorrectOrientation(grid, gridSize, xOffset, yOffset, isExample))
             {
-                var sw = new Stopwatch();
-                sw.Start();
-                Console.WriteLine("Attempting to form grid...");
-
-                var otherID = neighborConnection.Item1 == corner ? neighborConnection.Item2 : neighborConnection.Item1;
-                var grid = CreateGrid(connections, corner, otherID, isExample);
-
-                // Need to account for horizontal/vertical offset.
-                var locOfOne = FindCoordinateOf(grid, gridSize, 1);
-                var xOffset = (isExample ? 11 : 47) - locOfOne.Item1;
-                var yOffset = (isExample ? 20 : 30) - locOfOne.Item2;
-
-                try
-                {
-                    if (isExample)
-                    {
-                        if (grid[11 - xOffset, 20 - yOffset] == 1 &&
-                            grid[10 - xOffset, 22 - yOffset] == 2 &&
-                            grid[12 - xOffset, 20 - yOffset] == 3)
-                        {
-
-                            sw.Stop();
-                            Console.WriteLine($"Grid is good! (Took {sw.Elapsed.TotalSeconds:0.00} s)");
-                            return (grid, xOffset, yOffset);
-                        }
-                    }
-                    else
-                    {
-                        if (grid[47 - xOffset, 30 - yOffset] == 1 &&
-                            grid[29 - xOffset, 59 - yOffset] == 2 &&
-                            grid[56 - xOffset, 35 - yOffset] == 3)
-                        {
-                            sw.Stop();
-                            Console.WriteLine($"Grid is good! (Took {sw.Elapsed.TotalSeconds:0.00} s)");
-                            return (grid, xOffset, yOffset);
-                        }
-                    }
-                }
-                catch (IndexOutOfRangeException)
-                {
-                    sw.Stop();
-                    Console.WriteLine($"Grid is no good (OOB). (Took {sw.Elapsed.TotalSeconds:0.00} s)");
-                    continue;
-                }
-                sw.Stop();
-                Console.WriteLine($"Grid is no good. (Took {sw.Elapsed.TotalSeconds:0.00} s)");
+                return (grid, xOffset, yOffset);
             }
+
+            grid = grid.RotateCW();
+        }
+
+        grid = grid.FlipHorizontal();
+
+        for (var rotations = 0; rotations < 4; rotations++)
+        {
+            var localLocationOfOne = FindCoordinateOf(grid, gridSize, 1);
+            var xOffset = expectedOne.Item1 - localLocationOfOne.Item1;
+            var yOffset = expectedOne.Item2 - localLocationOfOne.Item2;
+
+            if (IsCorrectOrientation(grid, gridSize, xOffset, yOffset, isExample))
+            {
+                return (grid, xOffset, yOffset);
+            }
+
+            grid = grid.RotateCW();
         }
 
         throw new SolutionNotFoundException();
+    }
+
+    private static bool IsCorrectOrientation(int[,] grid, int gridSize, int xOffset, int yOffset, bool isExample)
+    {
+        var expectedTwo = isExample ? (10, 22) : (29, 59);
+        var localTwo = FindCoordinateOf(grid, gridSize, 2);
+        var actualTwo = (xOffset + localTwo.Item1, yOffset + localTwo.Item2);
+        return expectedTwo.Item1 == actualTwo.Item1 && expectedTwo.Item2 == actualTwo.Item2;
     }
 
     private static int[,] CreateGrid(HashSet<(int, int)> connections, int topLeft, int topLeftToRight, bool isExample)
@@ -141,12 +133,6 @@ public class Puzzle06Solver : PuzzleSolver
         var allIDs = AllIDs(connections);
         var gridSize = (int)Math.Sqrt(allIDs.Count);
         var result = new int[gridSize, gridSize];
-
-        var addedIDs = new HashSet<int>
-        {
-            topLeft,
-            topLeftToRight
-        };
 
         result[0, 0] = topLeft;
         result[0, 1] = topLeftToRight;
@@ -162,13 +148,14 @@ public class Puzzle06Solver : PuzzleSolver
         var allEdges = allIDs.Where(id => connections.Count(c => c.Item1 == id || c.Item2 == id) == 3).ToList();
         var allInteriors = allIDs.Where(id => connections.Count(c => c.Item1 == id || c.Item2 == id) == 4).ToList();
 
+        var added1 = false;
+        var added2 = false;
+        var addedTarget = false;
+
         allCorners.Remove(topLeft);
         allEdges.Remove(topLeftToRight);
 
-        while (!(addedIDs.Contains(1) &&
-            addedIDs.Contains(2) &&
-            addedIDs.Contains(3) &&
-            addedIDs.Contains(isExample ? 7 : 2026)))
+        while (true)
         {
             for (var y = 0; y < gridSize; y++)
             {
@@ -199,7 +186,6 @@ public class Puzzle06Solver : PuzzleSolver
                                     // Found a match; fill in
                                     allCorners.Remove(candidate);
                                     result[x, y] = candidate;
-                                    addedIDs.Add(candidate);
                                     break;
                                 }
                             }
@@ -228,7 +214,6 @@ public class Puzzle06Solver : PuzzleSolver
                                     // Found a match; fill in
                                     allEdges.Remove(candidate);
                                     result[x, y] = candidate;
-                                    addedIDs.Add(candidate);
                                     break;
                                 }
                             }
@@ -256,7 +241,27 @@ public class Puzzle06Solver : PuzzleSolver
                                 // Found a match; fill in
                                 allInteriors.Remove(candidate);
                                 result[x, y] = candidate;
-                                addedIDs.Add(candidate);
+
+                                if (candidate == 1)
+                                {
+                                    added1 = true;
+                                }
+                                else if (candidate == 2)
+                                {
+                                    added2 = true;
+                                }
+                                else if ((isExample && candidate == 7) || candidate == 2026)
+                                {
+                                    addedTarget = true;
+                                }
+
+                                // We can stop once we've found locations
+                                // for the three ids we actually care about.
+                                if (added1 && added2 && addedTarget)
+                                {
+                                    return result;
+                                }
+
                                 break;
                             }
                         }
@@ -264,8 +269,6 @@ public class Puzzle06Solver : PuzzleSolver
                 }
             }
         }
-
-        return result;
     }
 
     private static IEnumerable<(int, int)> NeighborsOf(int x, int y, int gridSize)
