@@ -1,11 +1,10 @@
-using System.Net;
-using System.Net.Http.Headers;
+using AdventOfCode.Infrastructure;
 
 namespace AdventOfCode.ConsoleApp.Actions;
 
 internal static class Downloader
 {
-    internal static async Task<int> Download(int? year, int? day)
+    internal static async Task<int> Download(int? year, int? day, DateUtilities dateUtilities)
     {
         var configuration = AocConfiguration.Get();
 
@@ -23,102 +22,74 @@ internal static class Downloader
             return 1;
         }
 
-        if (year.HasValue)
+        try
         {
-            if (day.HasValue)
+            if (year.HasValue)
             {
-                using var client = CreateClient(configuration);
-                return await DownloadDay(client, configuration, year.Value, day.Value);
+                if (day.HasValue)
+                {
+                    using var client = CreateClient(configuration);
+                    return await DownloadInput(client, configuration.InputDirectoryPath, year.Value, day.Value);
+                }
+
+                return await DownloadYear(configuration, year.Value, dateUtilities);
             }
 
-            return await DownloadYear(configuration, year.Value);
+            return await DownloadToday(configuration, dateUtilities);
         }
-
-        return await DownloadToday(configuration);
+        catch (Exception exception) when (exception is DirectoryNotFoundException or HttpRequestException)
+        {
+            ConsoleWriter.Error(exception.Message);
+            return 1;
+        }
     }
 
-    internal static async Task<int> DownloadInput(
-        HttpClient client, string inputDirectoryPath,
-        int year, int day, bool isVerbose = true)
+    internal static string Describe(DownloadResult result) => result.Status switch
     {
-        var filename = Path.Combine(inputDirectoryPath, year.ToString(), $"puzzle{day.ToString().PadLeft(2, '0')}.txt");
-        if (File.Exists(filename))
+        DownloadStatus.AlreadyExists => "File already exists.",
+        DownloadStatus.Downloaded => "File successfully downloaded.",
+        DownloadStatus.NotYetAvailable => "Input is not available yet. Try again later.",
+        DownloadStatus.SessionExpired => "Session expired. Get a new session token and try again.",
+        _ => $"Couldn't download file. {(int?)result.StatusCode}: {result.Reason}"
+    };
+
+    private static async Task<int> DownloadInput(
+        AocClient client, string inputDirectoryPath,
+        int year, int day)
+    {
+        var result = await new InputDownloader(client).Download(inputDirectoryPath, year, day);
+        if (result.HasInput)
         {
-            if (isVerbose)
-            {
-                ConsoleWriter.Info("File already exists.");
-            }
+            ConsoleWriter.Info(Describe(result));
             return 0;
         }
 
-        // Prevent hammering the site
-        await Task.Delay(TimeSpan.FromSeconds(1));
-
-        using var response = await client.GetAsync($"/{year}/day/{day}/input");
-
-        if (response.IsSuccessStatusCode)
-        {
-            using var stream = await response.Content.ReadAsStreamAsync();
-            using var file = new FileStream(filename, FileMode.Create, FileAccess.Write, FileShare.None);
-            await stream.CopyToAsync(file);
-            if (isVerbose)
-            {
-                ConsoleWriter.Info("File successfully downloaded.");
-            }
-            return 0;
-        }
-        else if (isVerbose)
-        {
-            ConsoleWriter.Error($"Couldn't download file. {(int)response.StatusCode}: {response.ReasonPhrase}");
-        }
+        ConsoleWriter.Error(Describe(result));
         return 1;
     }
 
-    internal static bool SetUpDirectories(string inputDirectory, int year, bool isVerbose = true)
-    {
-        if (!Directory.Exists(inputDirectory))
-        {
-            if (isVerbose)
-            {
-                ConsoleWriter.Error("Couldn't find root input directory.");
-            }
-            return false;
-        }
-
-        var thisYearDirectory = Path.Join(inputDirectory, year.ToString());
-        if (!Directory.Exists(thisYearDirectory))
-        {
-            if (isVerbose)
-            {
-                ConsoleWriter.Info($"Creating new directory for {year}...");
-            }
-            Directory.CreateDirectory(thisYearDirectory);
-        }
-        return true;
-    }
-
-    private static async Task<int> DownloadToday(AocConfiguration configuration)
+    private static async Task<int> DownloadToday(AocConfiguration configuration, DateUtilities dateUtilities)
     {
         ConsoleWriter.Info("Downloading today's input...");
 
-        var today = Utilities.TodayEST();
-        if (today.Month != 12 || !Utilities.IsValidDay(today.Year, today.Day))
+        var today = dateUtilities.TodayEST();
+        if (today.Month != 12 || !dateUtilities.IsValidDay(today.Year, today.Day))
         {
             ConsoleWriter.Error("Advent of Code is not active today.");
             return 1;
         }
 
         using var client = CreateClient(configuration);
-        return await DownloadDay(client, configuration, today.Year, today.Day);
+        return await DownloadInput(client, configuration.InputDirectoryPath, today.Year, today.Day);
     }
 
-    private static async Task<int> DownloadYear(AocConfiguration configuration, int year)
+    private static async Task<int> DownloadYear(AocConfiguration configuration, int year, DateUtilities dateUtilities)
     {
         ConsoleWriter.Info($"Downloading all missing inputs for {year}...");
         using var client = CreateClient(configuration);
-        foreach (var day in Utilities.DaysForYear(year))
+        foreach (var day in dateUtilities.ValidDaysForYear(year))
         {
-            var result = await DownloadDay(client, configuration, year, day);
+            var result = await DownloadInput(client, configuration.InputDirectoryPath, year, day);
             if (result != 0)
             {
                 return result;
@@ -128,21 +99,9 @@ internal static class Downloader
         return 0;
     }
 
-    private static async Task<int> DownloadDay(HttpClient client, AocConfiguration configuration, int year, int day) =>
-        SetUpDirectories(configuration.InputDirectoryPath, year)
-            ? await DownloadInput(client, configuration.InputDirectoryPath, year, day)
-            : 1;
-
-    internal static HttpClient CreateClient(AocConfiguration configuration)
-    {
-        var uri = new Uri("https://adventofcode.com");
-        var cookies = new CookieContainer();
-        cookies.Add(uri, new Cookie("session", configuration.SessionKey));
-        var handler = new HttpClientHandler() { CookieContainer = cookies };
-        var client = new HttpClient(handler) { BaseAddress = uri };
-
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(configuration.UserAgentName, "1.0"));
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue($"(+{configuration.UserUrl}; {configuration.UserEmail})"));
-        return client;
-    }
+    internal static AocClient CreateClient(AocConfiguration configuration) =>
+        AocClient.Create(configuration.SessionKey,
+            configuration.UserAgentName,
+            configuration.UserUrl,
+            configuration.UserEmail);
 }

@@ -9,6 +9,7 @@
   </Folder>
   <Project Path="AdventOfCode.ConsoleApp/AdventOfCode.ConsoleApp.csproj" />
   <Project Path="AdventOfCode.Core/AdventOfCode.Core.csproj" />
+  <Project Path="AdventOfCode.Infrastructure/AdventOfCode.Infrastructure.csproj" />
   <Project Path="AdventOfCode.Solvers/AdventOfCode.Solvers.csproj" />
   <Project Path="AdventOfCode.Tests/AdventOfCode.Tests.csproj" />
 </Solution>

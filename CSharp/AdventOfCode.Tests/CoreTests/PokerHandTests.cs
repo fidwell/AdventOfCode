@@ -1,6 +1,6 @@
 using AdventOfCode.Core.Poker;
 
-namespace AdventOfCode.Tests.UtilityTests;
+namespace AdventOfCode.Tests.CoreTests;
 
 [TestClass]
 public class PokerHandTests

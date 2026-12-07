@@ -10,6 +10,7 @@ re-usable code, with an architecture that makes starting each new puzzle simple.
 - `AdventOfCode.ConsoleApp`: Command-line utility for downloading input, running
   solvers individually, and benchmarking suites; see below.
 - `AdventOfCode.Core`: Common library functions.
+- `AdventOfCode.Infrastructure`: Utility functions specific to the Advent of Code event and website.
 - `AdventOfCode.Solvers`: Classes for solving each problem. Each solver
   implements the `PuzzleSolver` abstract class, which requires separate
   implementations for both parts of each day's puzzle.

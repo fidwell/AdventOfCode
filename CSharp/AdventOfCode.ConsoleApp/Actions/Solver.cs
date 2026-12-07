@@ -1,22 +1,23 @@
 using System.Diagnostics;
-using AdventOfCode.Core.Input;
+using AdventOfCode.Infrastructure;
 using AdventOfCode.Solvers;
 
 namespace AdventOfCode.ConsoleApp.Actions;
 
 internal static class Solver
 {
-    internal static async Task<int> Solve(int? year, int? day, int? part, bool useExample, bool isVerbose)
+    internal static async Task<int> Solve(int? year, int? day, int? part,
+        bool useExample, bool isVerbose, DateUtilities dateUtilities)
     {
         var configuration = AocConfiguration.Get();
 
         if (!year.HasValue)
         {
-            var today = Utilities.TodayEST();
+            var today = dateUtilities.TodayEST();
             year = today.Year;
             day = today.Day;
 
-            if (today.Month != 12 || !Utilities.IsValidDay(year.Value, day.Value))
+            if (today.Month != 12 || !dateUtilities.IsValidDay(year.Value, day.Value))
             {
                 ConsoleWriter.Error("Advent of Code is not active today.");
                 return 1;
@@ -28,7 +29,7 @@ internal static class Solver
             return await RunSolver(configuration, year.Value, day.Value, part, useExample, isVerbose);
         }
 
-        var daysForYear = Utilities.DaysForYear(year.Value);
+        var daysForYear = dateUtilities.ValidDaysForYear(year.Value);
 
         if (!daysForYear.Any())
         {
@@ -57,16 +58,16 @@ internal static class Solver
 
         IEnumerable<int> partsToRun = part.HasValue
             ? [part.Value]
-            : Utilities.HasPartTwo(year, day)
+            : DateUtilities.HasPartTwo(year, day)
                 ? [1, 2]
                 : [1];
 
         foreach (var partToRun in partsToRun)
         {
-            await RunSolverPart(configuration, partToRun == 1 ? solver.SolvePartOne : solver.SolvePartTwo,
-                year, day, partToRun, useExample);
             try
             {
+                await RunSolverPart(configuration, partToRun == 1 ? solver.SolvePartOne : solver.SolvePartTwo,
+                    year, day, partToRun, useExample);
             }
             catch (Exception e)
             {
@@ -94,18 +95,15 @@ internal static class Solver
 
     private static async Task<string> GetData(AocConfiguration configuration, int year, int day, int part, bool useExample)
     {
-        try
+        if (useExample)
         {
-            return DataReader.GetData(configuration.InputDirectoryPath, year, day, part, useExample);
+            return DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year, day, part, true);
         }
-        catch (FileNotFoundException) when (!useExample)
-        {
-            if (Downloader.SetUpDirectories(configuration.InputDirectoryPath, year))
-            {
-                using var client = Downloader.CreateClient(configuration);
-                await Downloader.DownloadInput(client, configuration.InputDirectoryPath, year, day);
-            }
-            return DataReader.GetData(configuration.InputDirectoryPath, year, day, part, useExample);
-        }
+
+        using var client = Downloader.CreateClient(configuration);
+        var result = await new InputDownloader(client).Download(configuration.InputDirectoryPath, year, day);
+        return result.HasInput
+            ? DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year, day, part, false)
+            : throw new InvalidOperationException(Downloader.Describe(result));
     }
 }

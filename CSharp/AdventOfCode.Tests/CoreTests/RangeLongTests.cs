@@ -1,7 +1,6 @@
-﻿using AdventOfCode.Core.Ranges;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using AdventOfCode.Core.Ranges;
 
-namespace AdventOfCode.Tests.UtilityTests;
+namespace AdventOfCode.Tests.CoreTests;
 
 [TestClass]
 public class RangeLongTests
@@ -61,7 +60,7 @@ public class RangeLongTests
         var b = RangeLong.ByBounds(5, 15);
         var differences = a.Difference(b).ToList();
 
-        Assert.AreEqual(2, differences.Count);
+        Assert.HasCount(2, differences);
         Assert.AreEqual(RangeLong.ByBounds(1, 5), differences[0]);
         Assert.AreEqual(RangeLong.ByBounds(10, 15), differences[1]);
     }
@@ -73,7 +72,7 @@ public class RangeLongTests
         var b = RangeLong.ByBounds(1, 10);
         var differences = a.Difference(b).ToList();
 
-        Assert.AreEqual(2, differences.Count);
+        Assert.HasCount(2, differences);
         Assert.AreEqual(RangeLong.ByBounds(1, 5), differences[0]);
         Assert.AreEqual(RangeLong.ByBounds(10, 15), differences[1]);
     }
@@ -85,7 +84,7 @@ public class RangeLongTests
         var b = RangeLong.ByBounds(1, 10);
         var differences = a.Difference(b).ToList();
 
-        Assert.AreEqual(0, differences.Count);
+        Assert.IsEmpty(differences);
     }
 
     [TestMethod]
@@ -95,7 +94,7 @@ public class RangeLongTests
         var b = RangeLong.ByBounds(10, 20);
         var differences = a.Difference(b).ToList();
 
-        Assert.AreEqual(2, differences.Count);
+        Assert.HasCount(2, differences);
         Assert.AreEqual(a, differences[0]);
         Assert.AreEqual(b, differences[1]);
     }
@@ -107,7 +106,7 @@ public class RangeLongTests
         var b = RangeLong.ByBounds(20, 30);
         var differences = a.Difference(b).ToList();
 
-        Assert.AreEqual(2, differences.Count);
+        Assert.HasCount(2, differences);
         Assert.AreEqual(a, differences[0]);
         Assert.AreEqual(b, differences[1]);
     }
