@@ -1,4 +1,5 @@
-﻿using AdventOfCode.Core.StringUtilities;
+using AdventOfCode.Core.Geometry;
+using AdventOfCode.Core.StringUtilities;
 
 namespace AdventOfCode.Solvers._2025;
 

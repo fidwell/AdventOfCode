@@ -1,4 +1,4 @@
-﻿using AdventOfCode.Core.Geometry;
+using AdventOfCode.Core.Geometry;
 using AdventOfCode.Core.StringUtilities;
 
 namespace AdventOfCode.Solvers._2024;
@@ -118,7 +118,7 @@ public class Puzzle15Solver : PuzzleSolver
                 : Boxes.Where(b => b == box.Go(direction, AreBoxesWide ? 2 : 1)))
                 .Select(b => IterateDependency(b, direction)));
 
-        public int BoxLocationSum => Boxes.Sum(b => b.Item1 + 100 * b.Item2);
+        public int BoxLocationSum => Boxes.Sum(b => b.X + 100 * b.Y);
 
         private class BoxDependency(Coord root, IEnumerable<BoxDependency> branches)
         {

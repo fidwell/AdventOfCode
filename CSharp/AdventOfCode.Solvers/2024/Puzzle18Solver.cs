@@ -1,4 +1,4 @@
-﻿using AdventOfCode.Core.MathUtilities;
+using AdventOfCode.Core.Geometry;
 using AdventOfCode.Core.StringUtilities;
 
 namespace AdventOfCode.Solvers._2024;
@@ -42,7 +42,7 @@ public class Puzzle18Solver : PuzzleSolver
         }
 
         var resultCoord = coords[maxIndex - 1];
-        return $"{resultCoord.Item1},{resultCoord.Item2}";
+        return $"{resultCoord.X},{resultCoord.Y}";
     }
 
     private static bool[,] FillMemory(List<Coord> coords, int? maxCoords = null)
@@ -54,7 +54,7 @@ public class Puzzle18Solver : PuzzleSolver
         var coordCount = maxCoords ?? (isExample ? 12 : 1024);
         foreach (var coord in coords.Take(coordCount))
         {
-            memory[coord.Item1, coord.Item2] = true;
+            memory[coord.X, coord.Y] = true;
         }
         return memory;
     }
@@ -69,7 +69,7 @@ public class Puzzle18Solver : PuzzleSolver
     private static List<Coord> Solve(bool[,] maze)
     {
         var mazeSize = maze.GetLength(0);
-        var end = (mazeSize - 1, mazeSize - 1);
+        Coord end = (mazeSize - 1, mazeSize - 1);
 
         var queue = new PriorityQueue<State, int>();
         var visited = new HashSet<Coord>();
@@ -109,7 +109,7 @@ public class Puzzle18Solver : PuzzleSolver
         return [];
     }
 
-    private static List<Coord> ReconstructPath(Dictionary<Coord, Coord> parent, (int X, int Y) end)
+    private static List<Coord> ReconstructPath(Dictionary<Coord, Coord> parent, Coord end)
     {
         var path = new List<Coord>();
         for (var current = end; parent.ContainsKey(current); current = parent[current])

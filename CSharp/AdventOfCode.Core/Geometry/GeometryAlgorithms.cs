@@ -1,4 +1,4 @@
-﻿using AdventOfCode.Core.StringUtilities;
+using AdventOfCode.Core.StringUtilities;
 
 namespace AdventOfCode.Core.Geometry;
 
@@ -29,4 +29,14 @@ public static class GeometryAlgorithms
         }
         return [.. result.OrderBy(c => c)];
     }
+
+    /// <summary>
+    /// Returns the Manhattan distance between two coordinate points.
+    /// </summary>
+    public static int ManhattanDistance(this Coord a, Coord b) => Math.Abs(b.X - a.X) + Math.Abs(b.Y - a.Y);
+
+    /// <summary>
+    /// Returns the Manhattan distance between two coordinate points.
+    /// </summary>
+    public static long ManhattanDistance(this CoordLong a, CoordLong b) => Math.Abs(b.X - a.X) + Math.Abs(b.Y - a.Y);
 }

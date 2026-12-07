@@ -1,4 +1,4 @@
-﻿using AdventOfCode.Core.Geometry;
+using AdventOfCode.Core.Geometry;
 using AdventOfCode.Core.StringUtilities;
 
 namespace AdventOfCode.Solvers._2024;
@@ -39,10 +39,10 @@ public class Puzzle12Solver : PuzzleSolver
             var sum = 0;
             foreach (var a in Locations)
             {
-                var hasTopBorder = a.Item2 == 0 || !Locations.Any(b => a.Item1 == b.Item1 && a.Item2 == b.Item2 + 1);
-                var hasBottomBorder = a.Item2 == map.Height - 1 || !Locations.Any(b => a.Item1 == b.Item1 && a.Item2 == b.Item2 - 1);
-                var hasRightBorder = a.Item1 == map.Width - 1 || !Locations.Any(b => a.Item1 == b.Item1 - 1 && a.Item2 == b.Item2);
-                var hasLeftBorder = a.Item1 == 0 || !Locations.Any(b => a.Item1 == b.Item1 + 1 && a.Item2 == b.Item2);
+                var hasTopBorder = a.Y == 0 || !Locations.Any(b => a.X == b.X && a.Y == b.Y + 1);
+                var hasBottomBorder = a.Y == map.Height - 1 || !Locations.Any(b => a.X == b.X && a.Y == b.Y - 1);
+                var hasRightBorder = a.X == map.Width - 1 || !Locations.Any(b => a.X == b.X - 1 && a.Y == b.Y);
+                var hasLeftBorder = a.X == 0 || !Locations.Any(b => a.X == b.X + 1 && a.Y == b.Y);
                 sum +=
                     (hasTopBorder ? 1 : 0) +
                     (hasBottomBorder ? 1 : 0) +
@@ -58,14 +58,14 @@ public class Puzzle12Solver : PuzzleSolver
 
             foreach (var c in Locations)
             {
-                var e = Locations.Contains((c.Item1 + 1, c.Item2));
-                var s = Locations.Contains((c.Item1, c.Item2 + 1));
-                var w = Locations.Contains((c.Item1 - 1, c.Item2));
-                var n = Locations.Contains((c.Item1, c.Item2 - 1));
-                var se = Locations.Contains((c.Item1 + 1, c.Item2 + 1));
-                var sw = Locations.Contains((c.Item1 - 1, c.Item2 + 1));
-                var nw = Locations.Contains((c.Item1 - 1, c.Item2 - 1));
-                var ne = Locations.Contains((c.Item1 + 1, c.Item2 - 1));
+                var e = Locations.Contains((c.X + 1, c.Y));
+                var s = Locations.Contains((c.X, c.Y + 1));
+                var w = Locations.Contains((c.X - 1, c.Y));
+                var n = Locations.Contains((c.X, c.Y - 1));
+                var se = Locations.Contains((c.X + 1, c.Y + 1));
+                var sw = Locations.Contains((c.X - 1, c.Y + 1));
+                var nw = Locations.Contains((c.X - 1, c.Y - 1));
+                var ne = Locations.Contains((c.X + 1, c.Y - 1));
 
                 if (!e && !n || e && n && !ne)
                     sum++;

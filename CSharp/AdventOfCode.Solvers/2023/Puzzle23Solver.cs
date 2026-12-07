@@ -1,4 +1,4 @@
-﻿using AdventOfCode.Core.Geometry;
+using AdventOfCode.Core.Geometry;
 using AdventOfCode.Core.StringUtilities;
 using AdventOfCode.Solvers.Common;
 
@@ -137,13 +137,13 @@ public class Puzzle23Solver : PuzzleSolver
 
     private static Direction DirectionFrom(Coord a, Coord b)
     {
-        if (a.Item1 > b.Item1)
+        if (a.X > b.X)
             return Direction.Left;
-        if (a.Item1 < b.Item1)
+        if (a.X < b.X)
             return Direction.Right;
-        if (a.Item2 > b.Item2)
+        if (a.Y > b.Y)
             return Direction.Up;
-        if (a.Item2 < b.Item2)
+        if (a.Y < b.Y)
             return Direction.Down;
         return Direction.Undefined;
     }

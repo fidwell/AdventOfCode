@@ -1,4 +1,5 @@
-﻿using AdventOfCode.Core.StringUtilities;
+using AdventOfCode.Core.Geometry;
+using AdventOfCode.Core.StringUtilities;
 
 namespace AdventOfCode.Solvers._2026;
 
@@ -18,8 +19,8 @@ public class Puzzle03Solver : PuzzleSolver
             // Only check for the second tree by traveling east, then south.
             // This should eliminate duplicates. (It works for me, anyway.)
             var treeTwos = (allowSkewed
-                ? trees.Where(t => treeOne.Item1 < t.Item1 && treeOne.Item2 <= t.Item2)
-                : trees.Where(t => treeOne.Item1 < t.Item1 && treeOne.Item2 == t.Item2))
+                ? trees.Where(t => treeOne.X < t.X && treeOne.Y <= t.Y)
+                : trees.Where(t => treeOne.X < t.X && treeOne.Y == t.Y))
                 .ToList();
             foreach (var treeTwo in treeTwos)
             {
@@ -44,7 +45,7 @@ public class Puzzle03Solver : PuzzleSolver
 
 
     // Todo - why don't I have core utility extension methods for these yet??
-    private static Coord Plus(Coord a, Coord b) => (a.Item1 + b.Item1, a.Item2 + b.Item2);
-    private static Coord Minus(Coord a, Coord b) => (b.Item1 - a.Item1, b.Item2 - a.Item2);
-    private static Coord Rotate90CW(Coord c) => (-c.Item2, c.Item1);
+    private static Coord Plus(Coord a, Coord b) => (a.X + b.X, a.Y + b.Y);
+    private static Coord Minus(Coord a, Coord b) => (b.X - a.X, b.Y - a.Y);
+    private static Coord Rotate90CW(Coord c) => (-c.Y, c.X);
 }

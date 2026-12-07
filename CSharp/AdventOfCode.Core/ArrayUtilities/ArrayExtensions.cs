@@ -1,3 +1,5 @@
+using AdventOfCode.Core.Geometry;
+
 namespace AdventOfCode.Core.ArrayUtilities;
 
 public static class ArrayExtensions
@@ -45,7 +47,7 @@ public static class ArrayExtensions
     }
 
     public static IEnumerable<Coord> AllPoints(int xCount, int yCount) =>
-        Enumerable.Range(0, yCount).SelectMany(y => Enumerable.Range(0, xCount).Select(x => (x, y)));
+        Enumerable.Range(0, yCount).SelectMany(y => Enumerable.Range(0, xCount).Select(x => new Coord(x, y)));
 
     /// <summary>
     /// Determines whether the elements in an array are in a sorted order,

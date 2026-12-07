@@ -1,4 +1,5 @@
-﻿using AdventOfCode.Core.Optimization;
+using AdventOfCode.Core.Geometry;
+using AdventOfCode.Core.Optimization;
 using AdventOfCode.Core.StringUtilities;
 
 namespace AdventOfCode.Solvers._2025;
@@ -15,20 +16,20 @@ public class Puzzle07Solver : PuzzleSolver
         };
 
         var splits = 0;
-        while (beams.All(b => b.Item2 < grid.Height))
+        while (beams.All(b => b.Y < grid.Height))
         {
             var nextBeams = new HashSet<Coord>();
             foreach (var beam in beams)
             {
-                if (grid.CharAt((beam.Item1, beam.Item2 + 1)) == '^')
+                if (grid.CharAt((beam.X, beam.Y + 1)) == '^')
                 {
-                    nextBeams.Add((beam.Item1 - 1, beam.Item2 + 1));
-                    nextBeams.Add((beam.Item1 + 1, beam.Item2 + 1));
+                    nextBeams.Add((beam.X - 1, beam.Y + 1));
+                    nextBeams.Add((beam.X + 1, beam.Y + 1));
                     splits++;
                 }
                 else
                 {
-                    nextBeams.Add((beam.Item1, beam.Item2 + 1));
+                    nextBeams.Add((beam.X, beam.Y + 1));
                 }
             }
 
@@ -47,14 +48,14 @@ public class Puzzle07Solver : PuzzleSolver
     public static long PossibleStatesAfter(CharacterMatrix grid, Coord beam) =>
         Memoizer.Memoize<Coord, long>((c, func) =>
         {
-            if (c.Item2 >= grid.Height)
+            if (c.Y >= grid.Height)
                 return 1;
 
-            return grid.CharAt((c.Item1, c.Item2 + 1)) switch
+            return grid.CharAt((c.X, c.Y + 1)) switch
             {
-                '^' => func((c.Item1 - 1, c.Item2 + 1)) +
-                    func((c.Item1 + 1, c.Item2 + 1)),
-                _ => func((c.Item1, c.Item2 + 1))
+                '^' => func((c.X - 1, c.Y + 1)) +
+                    func((c.X + 1, c.Y + 1)),
+                _ => func((c.X, c.Y + 1))
             };
         })(beam);
 }

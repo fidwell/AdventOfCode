@@ -1,4 +1,4 @@
-﻿using AdventOfCode.Core.Geometry;
+using AdventOfCode.Core.Geometry;
 using AdventOfCode.Core.StringUtilities;
 
 namespace AdventOfCode.Solvers._2023;
@@ -69,6 +69,5 @@ public class Puzzle14Solver : PuzzleSolver
 
     private static int LoadNorth(CharacterMatrix matrix) =>
         matrix.FindAllCharacters('O')
-        .Select(coord => matrix.Height - coord.Item2)
-        .Sum();
+        .Sum(coord => matrix.Height - coord.Y);
 }

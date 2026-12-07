@@ -1,4 +1,5 @@
-﻿using AdventOfCode.Core.Optimization;
+using AdventOfCode.Core.Geometry;
+using AdventOfCode.Core.Optimization;
 
 namespace AdventOfCode.Solvers._2016;
 
@@ -77,19 +78,19 @@ public class Puzzle13Solver : PuzzleSolver
 
     private static IEnumerable<Coord> NeighborsOf(Coord c)
     {
-        if (c.Item1 > 0)
-            yield return (c.Item1 - 1, c.Item2);
-        if (c.Item2 > 0)
-            yield return (c.Item1, c.Item2 - 1);
-        yield return (c.Item1 + 1, c.Item2);
-        yield return (c.Item1, c.Item2 + 1);
+        if (c.X > 0)
+            yield return (c.X - 1, c.Y);
+        if (c.Y > 0)
+            yield return (c.X, c.Y - 1);
+        yield return (c.X + 1, c.Y);
+        yield return (c.X, c.Y + 1);
     }
 
     private static bool IsOpenSpace2(Coord coord, int favNum) =>
         Memoizer.Memoize<Coord, bool>((c, func) =>
         {
-            var x = c.Item1;
-            var y = c.Item2;
+            var x = c.X;
+            var y = c.Y;
             var z = x * x + 3 * x + 2 * x * y + y + y * y;
             z += favNum;
             var binaryRep = Convert.ToString(z, 2);
