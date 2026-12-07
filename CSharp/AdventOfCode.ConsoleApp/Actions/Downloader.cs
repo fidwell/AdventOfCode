@@ -100,7 +100,7 @@ internal static class Downloader
     }
 
     internal static AocClient CreateClient(AocConfiguration configuration) =>
-        new(configuration.SessionKey,
+        AocClient.Create(configuration.SessionKey,
             configuration.UserAgentName,
             configuration.UserUrl,
             configuration.UserEmail);

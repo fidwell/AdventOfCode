@@ -3,21 +3,46 @@ using System.Net.Http.Headers;
 
 namespace AdventOfCode.Infrastructure;
 
-public sealed class AocClient(
-    string sessionKey,
-    string userAgentName,
-    string userUrl,
-    string userEmail) : IDisposable
+public sealed class AocClient : IDisposable
 {
-    private readonly Lazy<HttpClient> httpClient =
-        new(() => CreateClient(sessionKey, userAgentName, userUrl, userEmail));
+    private static readonly Uri BaseUri = new("https://adventofcode.com");
+    private static readonly TimeSpan MinimumTimeBetweenRequests = TimeSpan.FromSeconds(1);
+
+    private readonly Lazy<HttpClient> httpClient;
+    private readonly bool ownsHttpClient;
+    private readonly TimeProvider timeProvider;
+    private DateTimeOffset? lastRequestTime;
+
+    /// <summary>
+    /// The caller keeps ownership of <paramref name="httpClient"/>; it is not disposed with this client.
+    /// </summary>
+    public AocClient(HttpClient httpClient, TimeProvider timeProvider)
+        : this(new Lazy<HttpClient>(httpClient), ownsHttpClient: false, timeProvider)
+    {
+    }
+
+    private AocClient(Lazy<HttpClient> httpClient, bool ownsHttpClient, TimeProvider timeProvider)
+    {
+        this.httpClient = httpClient;
+        this.ownsHttpClient = ownsHttpClient;
+        this.timeProvider = timeProvider;
+    }
+
+    /// <summary>
+    /// The HTTP client is built on the first request, so a client that is never used
+    /// does not need valid settings.
+    /// </summary>
+    public static AocClient Create(string sessionKey, string userAgentName, string userUrl, string userEmail) =>
+        new(new Lazy<HttpClient>(() => CreateHttpClient(sessionKey, userAgentName, userUrl, userEmail)),
+            ownsHttpClient: true,
+            TimeProvider.System);
 
     public async Task<InputResponse> DownloadInput(int year, int day)
     {
-        // Prevent hammering the site
-        await Task.Delay(TimeSpan.FromSeconds(1));
+        await WaitBeforeNextRequest();
 
-        using var response = await httpClient.Value.GetAsync($"/{year}/day/{day}/input");
+        using var response = await httpClient.Value.GetAsync(new Uri(BaseUri, $"/{year}/day/{day}/input"));
+        lastRequestTime = timeProvider.GetUtcNow();
 
         if (response.IsSuccessStatusCode)
         {
@@ -30,13 +55,27 @@ public sealed class AocClient(
 
     public void Dispose()
     {
-        if (httpClient.IsValueCreated)
+        if (ownsHttpClient && httpClient.IsValueCreated)
         {
             httpClient.Value.Dispose();
         }
     }
 
-    private static HttpClient CreateClient(
+    private async Task WaitBeforeNextRequest()
+    {
+        if (lastRequestTime is not { } previousRequestTime)
+        {
+            return;
+        }
+
+        var remaining = MinimumTimeBetweenRequests - (timeProvider.GetUtcNow() - previousRequestTime);
+        if (remaining > TimeSpan.Zero)
+        {
+            await Task.Delay(remaining, timeProvider);
+        }
+    }
+
+    private static HttpClient CreateHttpClient(
         string sessionKey,
         string userAgentName,
         string userUrl,
@@ -55,11 +94,10 @@ public sealed class AocClient(
             throw new ArgumentException("User email not provided");
         }
 
-        var uri = new Uri("https://adventofcode.com");
         var cookies = new CookieContainer();
-        cookies.Add(uri, new Cookie("session", sessionKey));
+        cookies.Add(BaseUri, new Cookie("session", sessionKey));
         var handler = new HttpClientHandler() { CookieContainer = cookies };
-        var client = new HttpClient(handler) { BaseAddress = uri };
+        var client = new HttpClient(handler);
 
         client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(userAgentName, "1.0"));
         client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue($"(+{userUrl}; {userEmail})"));
