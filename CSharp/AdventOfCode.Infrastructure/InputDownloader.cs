@@ -9,7 +9,7 @@ public sealed class InputDownloader(AocClient client)
         var path = FileUtilities.GetInputFilePath(inputDirectoryPath, year, day);
         if (File.Exists(path))
         {
-            return new(DownloadStatus.AlreadyExists, null, null);
+            return new(DownloadStatus.AlreadyExists);
         }
 
         FileUtilities.SetUpDirectories(inputDirectoryPath, year);
@@ -20,7 +20,7 @@ public sealed class InputDownloader(AocClient client)
         }
 
         await File.WriteAllTextAsync(path, response.InputText);
-        return new(DownloadStatus.Downloaded, null, null);
+        return new(DownloadStatus.Downloaded);
     }
 
     private static DownloadStatus ToStatus(HttpStatusCode statusCode) =>

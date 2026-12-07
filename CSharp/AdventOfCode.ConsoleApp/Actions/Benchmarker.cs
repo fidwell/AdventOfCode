@@ -94,7 +94,7 @@ internal static class Benchmarker
         }
         catch (HttpRequestException)
         {
-            WriteSkippedDay(day, $"Download failed (network error)");
+            WriteSkippedDay(day, "Download failed (network error).");
             return null;
         }
 

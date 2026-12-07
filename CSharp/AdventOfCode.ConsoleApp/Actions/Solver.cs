@@ -87,13 +87,6 @@ internal static class Solver
         var stopwatch = new Stopwatch();
         ConsoleWriter.Info($"Solving day {day} part {part}...");
         var input = await GetData(configuration, year, day, part, useExample);
-
-        if (string.IsNullOrWhiteSpace(input))
-        {
-            ConsoleWriter.Error("No input found for this puzzle");
-            return;
-        }
-
         stopwatch.Start();
         var answer = solverFunc(input);
         stopwatch.Stop();
@@ -111,6 +104,6 @@ internal static class Solver
         var result = await new InputDownloader(client).Download(configuration.InputDirectoryPath, year, day);
         return result.HasInput
             ? DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year, day, part, false)
-            : string.Empty;
+            : throw new InvalidOperationException(Downloader.Describe(result));
     }
 }

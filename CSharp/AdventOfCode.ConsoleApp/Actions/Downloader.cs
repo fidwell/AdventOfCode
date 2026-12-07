@@ -22,44 +22,50 @@ internal static class Downloader
             return 1;
         }
 
-        if (year.HasValue)
+        try
         {
-            if (day.HasValue)
+            if (year.HasValue)
             {
-                using var client = CreateClient(configuration);
-                return await DownloadDay(client, configuration, year.Value, day.Value);
+                if (day.HasValue)
+                {
+                    using var client = CreateClient(configuration);
+                    return await DownloadInput(client, configuration.InputDirectoryPath, year.Value, day.Value);
+                }
+
+                return await DownloadYear(configuration, year.Value, dateUtilities);
             }
 
-            return await DownloadYear(configuration, year.Value, dateUtilities);
+            return await DownloadToday(configuration, dateUtilities);
         }
-
-        return await DownloadToday(configuration, dateUtilities);
+        catch (Exception exception) when (exception is DirectoryNotFoundException or HttpRequestException)
+        {
+            ConsoleWriter.Error(exception.Message);
+            return 1;
+        }
     }
 
-    internal static async Task<int> DownloadInput(
+    internal static string Describe(DownloadResult result) => result.Status switch
+    {
+        DownloadStatus.AlreadyExists => "File already exists.",
+        DownloadStatus.Downloaded => "File successfully downloaded.",
+        DownloadStatus.NotYetAvailable => "Input is not available yet. Try again later.",
+        DownloadStatus.SessionExpired => "Session expired. Get a new session token and try again.",
+        _ => $"Couldn't download file. {(int?)result.StatusCode}: {result.Reason}"
+    };
+
+    private static async Task<int> DownloadInput(
         AocClient client, string inputDirectoryPath,
         int year, int day)
     {
-        var (downloadStatus, statusCode, message) =
-            await new InputDownloader(client).Download(inputDirectoryPath, year, day);
-        switch (downloadStatus)
+        var result = await new InputDownloader(client).Download(inputDirectoryPath, year, day);
+        if (result.HasInput)
         {
-            case DownloadStatus.AlreadyExists:
-                ConsoleWriter.Info("File already exists.");
-                return 0;
-            case DownloadStatus.Downloaded:
-                ConsoleWriter.Info("File successfully downloaded.");
-                return 0;
-            case DownloadStatus.NotYetAvailable:
-                ConsoleWriter.Error("File note yet available. Try again later.");
-                return 1;
-            case DownloadStatus.SessionExpired:
-                ConsoleWriter.Error("Session expired. Get a new session token and try again.");
-                return 1;
-            default:
-                ConsoleWriter.Error($"Couldn't download file. {(int?)statusCode}: {message}");
-                return 1;
+            ConsoleWriter.Info(Describe(result));
+            return 0;
         }
+
+        ConsoleWriter.Error(Describe(result));
+        return 1;
     }
 
     private static async Task<int> DownloadToday(AocConfiguration configuration, DateUtilities dateUtilities)
@@ -74,7 +80,7 @@ internal static class Downloader
         }
 
         using var client = CreateClient(configuration);
-        return await DownloadDay(client, configuration, today.Year, today.Day);
+        return await DownloadInput(client, configuration.InputDirectoryPath, today.Year, today.Day);
     }
 
     private static async Task<int> DownloadYear(AocConfiguration configuration, int year, DateUtilities dateUtilities)
@@ -83,7 +89,7 @@ internal static class Downloader
         using var client = CreateClient(configuration);
         foreach (var day in dateUtilities.ValidDaysForYear(year))
         {
-            var result = await DownloadDay(client, configuration, year, day);
+            var result = await DownloadInput(client, configuration.InputDirectoryPath, year, day);
             if (result != 0)
             {
                 return result;
@@ -91,12 +97,6 @@ internal static class Downloader
         }
 
         return 0;
-    }
-
-    private static async Task<int> DownloadDay(AocClient client, AocConfiguration configuration, int year, int day)
-    {
-        FileUtilities.SetUpDirectories(configuration.InputDirectoryPath, year);
-        return await DownloadInput(client, configuration.InputDirectoryPath, year, day);
     }
 
     internal static AocClient CreateClient(AocConfiguration configuration) =>
