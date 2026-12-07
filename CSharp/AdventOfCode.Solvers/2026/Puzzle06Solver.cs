@@ -144,6 +144,8 @@ public class Puzzle06Solver : PuzzleSolver
         // it's also very slow for real puzzle input.
         // it works, but it needs optimization badly.
 
+        // go in a spiral -- should be O(n)!
+
         var allCorners = allIDs.Where(id => connections.Count(c => c.Item1 == id || c.Item2 == id) == 2).ToList();
         var allEdges = allIDs.Where(id => connections.Count(c => c.Item1 == id || c.Item2 == id) == 3).ToList();
         var allInteriors = allIDs.Where(id => connections.Count(c => c.Item1 == id || c.Item2 == id) == 4).ToList();
