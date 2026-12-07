@@ -38,8 +38,6 @@ public static class FileUtilities
         throw new FileNotFoundException("Could not find input file.", fileWithoutPart);
     }
 
-    public static bool DoesFileExist(string filePath) => File.Exists(filePath);
-
     private static string PuzzleFilePath(string inputDirectoryPath, int year, int day, string suffix) =>
         Path.Combine(inputDirectoryPath, year.ToString(), $"puzzle{day:00}{suffix}.txt");
 }

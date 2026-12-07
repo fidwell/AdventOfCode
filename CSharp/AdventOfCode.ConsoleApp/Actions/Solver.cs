@@ -90,6 +90,7 @@ internal static class Solver
 
         if (string.IsNullOrWhiteSpace(input))
         {
+            ConsoleWriter.Error("No input found for this puzzle");
             return;
         }
 
@@ -101,29 +102,15 @@ internal static class Solver
 
     private static async Task<string> GetData(AocConfiguration configuration, int year, int day, int part, bool useExample)
     {
-        try
+        if (useExample)
         {
-            if (useExample)
-            {
-                return DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year, day, part, true);
-            }
-            else
-            {
-                using var client = Downloader.CreateClient(configuration);
-                var result = await new InputDownloader(client).Download(configuration.InputDirectoryPath, year, day);
-                if (result.HasInput)
-                {
-                    return DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year, day, part, false);
-                }
+            return DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year, day, part, true);
+        }
 
-                ConsoleWriter.Error("No input found for this puzzle");
-                return "";
-            }
-        }
-        catch (FileNotFoundException)
-        {
-            ConsoleWriter.Error("No input found for this puzzle");
-            return "";
-        }
+        using var client = Downloader.CreateClient(configuration);
+        var result = await new InputDownloader(client).Download(configuration.InputDirectoryPath, year, day);
+        return result.HasInput
+            ? DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year, day, part, false)
+            : string.Empty;
     }
 }

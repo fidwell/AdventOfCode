@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using AdventOfCode.Core.StringUtilities;
 using AdventOfCode.Infrastructure;
 using AdventOfCode.Solvers;
 
@@ -17,6 +16,12 @@ internal static class Benchmarker
 
         Console.WriteLine($"Running benchmarks for year {year}...");
 
+        if (!Directory.Exists(configuration.InputDirectoryPath))
+        {
+            ConsoleWriter.Error($"Input directory not found: {configuration.InputDirectoryPath}");
+            return 1;
+        }
+
 #if DEBUG
         ConsoleWriter.Error($"WARNING: Running benchmarks in debug mode.");
 #endif
@@ -27,6 +32,7 @@ internal static class Benchmarker
         var aggregates = new List<Aggregate>();
         var days = day.HasValue ? [day.Value] : dateUtilities.ValidDaysForYear(year.Value);
         using var client = Downloader.CreateClient(configuration);
+        var downloader = new InputDownloader(client);
 
         foreach (var d in days)
         {
@@ -36,52 +42,23 @@ internal static class Benchmarker
                 continue;
             }
 
-            var dayNum = int.Parse(Regexes.NonNegativeInteger().Match(solver.GetType().Name).Value);
-
-            string input;
-            try
+            var input = await GetInput(downloader, configuration.InputDirectoryPath, year.Value, d);
+            if (input is null)
             {
-                input = DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year.Value, dayNum, 0, false);
-            }
-            catch (FileNotFoundException)
-            {
-                try
-                {
-                    if (string.IsNullOrWhiteSpace(configuration.SessionKey))
-                    {
-                        ConsoleWriter.Write($"│             │ No session value provided; couldn't download input. Skipping day. │");
-                        continue;
-                    }
-                    var result = await new InputDownloader(client).Download(configuration.InputDirectoryPath, year.Value, dayNum);
-                    if (result.HasInput)
-                    {
-                        input = DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year.Value, dayNum, 0, false);
-                    }
-                    else
-                    {
-                        ConsoleWriter.Write($"│             │ No puzzle input found; skipping day.                              │");
-                        continue;
-                    }
-                }
-                catch
-                {
-                    ConsoleWriter.Write("├─────┼──────┼────┼─────────────┼─────────────┼─────────────┼─────────────┤");
-                    ConsoleWriter.Write($"│  {dayNum,2} │ Could not run: no input file found.                               │");
-                    continue;
-                }
+                continue;
             }
 
             ConsoleWriter.Write("├─────┼──────┼────┼─────────────┼─────────────┼─────────────┼─────────────┤");
 
-            var partOne = AggregateSolves(dayNum, 1, () => solver.SolvePartOne(input));
+            var partOne = AggregateSolves(d, 1, () => solver.SolvePartOne(input));
             aggregates.AddRange(partOne);
-            WritePartLine(dayNum, 1, partOne);
+            WritePartLine(d, 1, partOne);
 
-            if (DateUtilities.HasPartTwo(year.Value, dayNum))
+            if (DateUtilities.HasPartTwo(year.Value, d))
             {
-                var partTwo = AggregateSolves(dayNum, 2, () => solver.SolvePartTwo(input));
+                var partTwo = AggregateSolves(d, 2, () => solver.SolvePartTwo(input));
                 aggregates.AddRange(partTwo);
-                WritePartLine(dayNum, 2, partTwo);
+                WritePartLine(d, 2, partTwo);
             }
         }
         ConsoleWriter.Write("└─────┴──────┴────┴─────────────┴─────────────┴─────────────┴─────────────┘");
@@ -106,6 +83,39 @@ internal static class Benchmarker
         ConsoleWriter.Write("└─────────────────┴─────────────┴─────────────┴─────────────┴─────────────┘");
 
         return 0;
+    }
+
+    private static async Task<string?> GetInput(InputDownloader downloader, string inputDirectoryPath, int year, int day)
+    {
+        DownloadResult result;
+        try
+        {
+            result = await downloader.Download(inputDirectoryPath, year, day);
+        }
+        catch (HttpRequestException)
+        {
+            WriteSkippedDay(day, $"Download failed (network error)");
+            return null;
+        }
+
+        if (result.HasInput)
+        {
+            return DataUtilities.GetPuzzleInput(inputDirectoryPath, year, day, 0, false);
+        }
+
+        WriteSkippedDay(day, result.Status switch
+        {
+            DownloadStatus.SessionExpired => "Session key is missing or expired.",
+            DownloadStatus.NotYetAvailable => "Input is not available yet.",
+            _ => $"Download failed ({(int?)result.StatusCode})"
+        });
+        return null;
+    }
+
+    private static void WriteSkippedDay(int day, string reason)
+    {
+        ConsoleWriter.Write("├─────┼──────┼────┼─────────────┼─────────────┼─────────────┼─────────────┤");
+        ConsoleWriter.Write($"│  {day,2} │ {reason,-66}│");
     }
 
     private static void WriteAggregateMean(List<Aggregate> aggregates, string header, Func<Aggregate, bool> matcher)
