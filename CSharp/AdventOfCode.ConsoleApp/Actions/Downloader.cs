@@ -1,4 +1,3 @@
-using System.Text;
 using AdventOfCode.Infrastructure;
 
 namespace AdventOfCode.ConsoleApp.Actions;
@@ -41,35 +40,32 @@ internal static class Downloader
         AocClient client, string inputDirectoryPath,
         int year, int day, bool isVerbose = true)
     {
-        var filename = FileUtilities.GetInputFilePath(inputDirectoryPath, year, day);
-        if (File.Exists(filename))
+        var (downloadStatus, statusCode, message) =
+            await new InputDownloader(client).Download(inputDirectoryPath, year, day);
+        switch (downloadStatus)
         {
-            if (isVerbose)
-            {
-                ConsoleWriter.Info("File already exists.");
-            }
-            return 0;
+            case DownloadStatus.AlreadyExists:
+                if (isVerbose)
+                {
+                    ConsoleWriter.Info("File already exists.");
+                }
+                return 0;
+            case DownloadStatus.Downloaded:
+                if (isVerbose)
+                {
+                    ConsoleWriter.Info("File successfully downloaded.");
+                }
+                return 0;
+            case DownloadStatus.NotYetAvailable:
+                ConsoleWriter.Error($"File note yet available. Try again later.");
+                return 1;
+            case DownloadStatus.SessionExpired:
+                ConsoleWriter.Error($"Session expired. Get a new session token and try again.");
+                return 1;
+            default:
+                ConsoleWriter.Error($"Couldn't download file. {(int?)statusCode}: {message}");
+                return 1;
         }
-
-        var response = await client.DownloadInput(year, day);
-
-        if (response.WasSuccess)
-        {
-            using var file = new FileStream(filename, FileMode.Create, FileAccess.Write, FileShare.None);
-            var bytes = new UTF8Encoding().GetBytes(response.InputText);
-            file.Write(bytes);
-
-            if (isVerbose)
-            {
-                ConsoleWriter.Info("File successfully downloaded.");
-            }
-            return 0;
-        }
-        else if (isVerbose)
-        {
-            ConsoleWriter.Error($"Couldn't download file. {(int)response.StatusCode}: {response.StatusText}");
-        }
-        return 1;
     }
 
     private static async Task<int> DownloadToday(AocConfiguration configuration, DateUtilities dateUtilities)
@@ -103,10 +99,18 @@ internal static class Downloader
         return 0;
     }
 
-    private static async Task<int> DownloadDay(AocClient client, AocConfiguration configuration, int year, int day) =>
-        FileUtilities.SetUpDirectories(configuration.InputDirectoryPath, year)
-            ? await DownloadInput(client, configuration.InputDirectoryPath, year, day)
-            : 1;
+    private static async Task<int> DownloadDay(AocClient client, AocConfiguration configuration, int year, int day)
+    {
+        try
+        {
+            FileUtilities.SetUpDirectories(configuration.InputDirectoryPath, year);
+            return await DownloadInput(client, configuration.InputDirectoryPath, year, day);
+        }
+        catch
+        {
+            return 1;
+        }
+    }
 
     internal static AocClient CreateClient(AocConfiguration configuration) =>
         new(configuration.SessionKey,

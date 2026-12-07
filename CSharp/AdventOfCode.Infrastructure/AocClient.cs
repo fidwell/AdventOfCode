@@ -9,15 +9,15 @@ public class AocClient(
     string userUrl,
     string userEmail) : IDisposable
 {
-    private readonly HttpClient httpClient =
-        CreateClient(sessionKey, userAgentName, userUrl, userEmail);
+    private readonly Lazy<HttpClient> httpClient =
+        new(() => CreateClient(sessionKey, userAgentName, userUrl, userEmail));
 
     public async Task<InputResponse> DownloadInput(int year, int day)
     {
         // Prevent hammering the site
         await Task.Delay(TimeSpan.FromSeconds(1));
 
-        using var response = await httpClient.GetAsync($"/{year}/day/{day}/input");
+        using var response = await httpClient.Value.GetAsync($"/{year}/day/{day}/input");
 
         if (response.IsSuccessStatusCode)
         {
@@ -31,7 +31,10 @@ public class AocClient(
     void IDisposable.Dispose()
     {
         GC.SuppressFinalize(this);
-        httpClient.Dispose();
+        if (httpClient.IsValueCreated)
+        {
+            httpClient.Value.Dispose();
+        }
     }
 
     private static HttpClient CreateClient(
@@ -40,6 +43,19 @@ public class AocClient(
         string userUrl,
         string userEmail)
     {
+        if (string.IsNullOrWhiteSpace(userAgentName))
+        {
+            throw new ArgumentException("User agent not provided");
+        }
+        if (string.IsNullOrWhiteSpace(userUrl))
+        {
+            throw new ArgumentException("User URL not provided");
+        }
+        if (string.IsNullOrWhiteSpace(userEmail))
+        {
+            throw new ArgumentException("User email not provided");
+        }
+
         var uri = new Uri("https://adventofcode.com");
         var cookies = new CookieContainer();
         cookies.Add(uri, new Cookie("session", sessionKey));

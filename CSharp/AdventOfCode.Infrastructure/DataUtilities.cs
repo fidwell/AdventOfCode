@@ -15,7 +15,7 @@ public static class DataUtilities
             : FileUtilities.GetInputFilePath(inputDirectoryPath, year, day);
         if (!File.Exists(inputFilePath))
         {
-            throw new FileNotFoundException("Could not find answer file.", inputFilePath);
+            throw new FileNotFoundException("Could not find input file.", inputFilePath);
         }
         return File.ReadAllText(inputFilePath);
     }

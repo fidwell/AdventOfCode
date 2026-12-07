@@ -52,13 +52,16 @@ internal static class Benchmarker
                         ConsoleWriter.Write($"│             │ No session value provided; couldn't download input. Skipping day. │");
                         continue;
                     }
-                    if (!FileUtilities.SetUpDirectories(configuration.InputDirectoryPath, year.Value))
+                    var result = await new InputDownloader(client).Download(configuration.InputDirectoryPath, year.Value, dayNum);
+                    if (result.HasInput)
                     {
-                        ConsoleWriter.Write($"│             │ Couldn't set up directories.                                      │");
-                        return 1;
+                        input = DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year.Value, dayNum, 0, false);
                     }
-                    await Downloader.DownloadInput(client, configuration.InputDirectoryPath, year.Value, dayNum, isVerbose: false);
-                    input = DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year.Value, dayNum, 0, false);
+                    else
+                    {
+                        ConsoleWriter.Write($"│             │ No puzzle input found; skipping day.                              │");
+                        continue;
+                    }
                 }
                 catch
                 {

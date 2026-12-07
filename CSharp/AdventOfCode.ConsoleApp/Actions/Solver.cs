@@ -87,6 +87,12 @@ internal static class Solver
         var stopwatch = new Stopwatch();
         ConsoleWriter.Info($"Solving day {day} part {part}...");
         var input = await GetData(configuration, year, day, part, useExample);
+
+        if (string.IsNullOrWhiteSpace(input))
+        {
+            return;
+        }
+
         stopwatch.Start();
         var answer = solverFunc(input);
         stopwatch.Stop();
@@ -97,16 +103,27 @@ internal static class Solver
     {
         try
         {
-            return DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year, day, part, useExample);
-        }
-        catch (FileNotFoundException) when (!useExample)
-        {
-            if (FileUtilities.SetUpDirectories(configuration.InputDirectoryPath, year))
+            if (useExample)
+            {
+                return DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year, day, part, true);
+            }
+            else
             {
                 using var client = Downloader.CreateClient(configuration);
-                await Downloader.DownloadInput(client, configuration.InputDirectoryPath, year, day);
+                var result = await new InputDownloader(client).Download(configuration.InputDirectoryPath, year, day);
+                if (result.HasInput)
+                {
+                    return DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year, day, part, false);
+                }
+
+                ConsoleWriter.Error("No input found for this puzzle");
+                return "";
             }
-            return DataUtilities.GetPuzzleInput(configuration.InputDirectoryPath, year, day, part, useExample);
+        }
+        catch (FileNotFoundException)
+        {
+            ConsoleWriter.Error("No input found for this puzzle");
+            return "";
         }
     }
 }

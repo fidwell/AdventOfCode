@@ -2,7 +2,7 @@ namespace AdventOfCode.Infrastructure;
 
 public static class FileUtilities
 {
-    public static bool SetUpDirectories(string inputDirectory, int year)
+    public static void SetUpDirectories(string inputDirectory, int year)
     {
         if (!Directory.Exists(inputDirectory))
         {
@@ -12,29 +12,24 @@ public static class FileUtilities
         var thisYearDirectory = Path.Join(inputDirectory, year.ToString());
         if (!Directory.Exists(thisYearDirectory))
         {
-            //if (isVerbose)
-            //{
-            //    ConsoleWriter.Info($"Creating new directory for {year}...");
-            //}
             Directory.CreateDirectory(thisYearDirectory);
         }
-        return true;
     }
 
     public static string GetInputFilePath(string inputDirectoryPath, int year, int day) =>
-        Path.Combine(inputDirectoryPath, year.ToString(), $"puzzle{day:00}.txt");
+        PuzzleFilePath(inputDirectoryPath, year, day, string.Empty);
 
     public static string GetExampleInputFilePath(string inputDirectoryPath, int year, int day, int part)
     {
         var exampleStringWithPart = $"_part{part}_example";
-        var pathWithPart = Path.Combine(inputDirectoryPath, year.ToString(), $"puzzle{day:00}{exampleStringWithPart}.txt");
+        var pathWithPart = PuzzleFilePath(inputDirectoryPath, year, day, exampleStringWithPart);
         if (File.Exists(pathWithPart))
         {
             return pathWithPart;
         }
 
         var exampleStringWithoutPart = $"_example";
-        var fileWithoutPart = Path.Combine(inputDirectoryPath, year.ToString(), $"puzzle{day:00}{exampleStringWithoutPart}.txt");
+        var fileWithoutPart = PuzzleFilePath(inputDirectoryPath, year, day, exampleStringWithoutPart);
         if (File.Exists(fileWithoutPart))
         {
             return fileWithoutPart;
@@ -42,4 +37,9 @@ public static class FileUtilities
 
         throw new FileNotFoundException("Could not find input file.", fileWithoutPart);
     }
+
+    public static bool DoesFileExist(string filePath) => File.Exists(filePath);
+
+    private static string PuzzleFilePath(string inputDirectoryPath, int year, int day, string suffix) =>
+        Path.Combine(inputDirectoryPath, year.ToString(), $"puzzle{day:00}{suffix}.txt");
 }
