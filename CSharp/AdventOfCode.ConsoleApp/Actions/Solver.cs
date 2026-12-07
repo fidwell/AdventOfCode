@@ -64,10 +64,10 @@ internal static class Solver
 
         foreach (var partToRun in partsToRun)
         {
-            await RunSolverPart(configuration, partToRun == 1 ? solver.SolvePartOne : solver.SolvePartTwo,
-                year, day, partToRun, useExample);
             try
             {
+                await RunSolverPart(configuration, partToRun == 1 ? solver.SolvePartOne : solver.SolvePartTwo,
+                    year, day, partToRun, useExample);
             }
             catch (Exception e)
             {
