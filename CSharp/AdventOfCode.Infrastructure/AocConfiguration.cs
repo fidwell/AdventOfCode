@@ -1,8 +1,8 @@
-﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Configuration;
 
-namespace AdventOfCode;
+namespace AdventOfCode.Infrastructure;
 
-internal sealed class AocConfiguration
+public sealed class AocConfiguration
 {
     public string SessionKey { get; set; } = string.Empty;
     public string InputDirectoryPath { get; set; } = string.Empty;
@@ -13,7 +13,7 @@ internal sealed class AocConfiguration
     public string UserUrl { get; set; } = string.Empty;
     public string UserEmail { get; set; } = string.Empty;
 
-    internal static AocConfiguration Get()
+    public static AocConfiguration Get()
     {
         var configurationRoot = new ConfigurationBuilder()
             .SetBasePath(AppContext.BaseDirectory)

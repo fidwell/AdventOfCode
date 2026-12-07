@@ -3,7 +3,7 @@ using System.Net.Http.Headers;
 
 namespace AdventOfCode.Infrastructure;
 
-public class AocClient(
+public sealed class AocClient(
     string sessionKey,
     string userAgentName,
     string userUrl,
@@ -28,9 +28,8 @@ public class AocClient(
         return new InputResponse(string.Empty, response.StatusCode, response.ReasonPhrase ?? string.Empty);
     }
 
-    void IDisposable.Dispose()
+    public void Dispose()
     {
-        GC.SuppressFinalize(this);
         if (httpClient.IsValueCreated)
         {
             httpClient.Value.Dispose();
