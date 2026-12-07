@@ -1,5 +1,6 @@
-﻿using System.Text.RegularExpressions;
+using System.Text.RegularExpressions;
 using AdventOfCode.Core.ArrayUtilities;
+using AdventOfCode.Core.Geometry;
 
 namespace AdventOfCode.Core.StringUtilities;
 
@@ -104,7 +105,7 @@ public class CharacterMatrix
     /// <param name="coord">The coordinate.</param>
     /// <returns>The character at this position in the matrix.</returns>
     public char CharAt(Coord coord, bool allowOutOfBounds = false) =>
-        CharAt(coord.Item1, coord.Item2, allowOutOfBounds);
+        CharAt(coord.X, coord.Y, allowOutOfBounds);
 
     /// <summary>
     /// Returns a string starting at a given index, of a given length.
@@ -114,8 +115,8 @@ public class CharacterMatrix
     /// <returns>A string starting at a given index, of a given length.</returns>
     public string StringAt(Coord start, int length)
     {
-        var row = RowAt(start.Item2);
-        return new string([.. Enumerable.Range(start.Item1, length).Select(i => row[i])]);
+        var row = RowAt(start.Y);
+        return new string([.. Enumerable.Range(start.X, length).Select(i => row[i])]);
     }
 
     /// <summary>
@@ -124,7 +125,7 @@ public class CharacterMatrix
     /// <param name="matchingChar">The character to search for.</param>
     /// <returns>All coordinates that match that character.</returns>
     public IEnumerable<Coord> FindAllCharacters(char matchingChar) =>
-        AllCoordinates.Where(c => _data[c.Item1, c.Item2] == matchingChar);
+        AllCoordinates.Where(c => _data[c.X, c.Y] == matchingChar);
 
     /// <summary>
     /// Finds the location that is the sole match for a specific character.
@@ -132,7 +133,7 @@ public class CharacterMatrix
     /// <param name="matchingChar">A character to search for.</param>
     /// <returns>The location of the character.</returns>
     public Coord SingleMatch(char matchingChar) =>
-        AllCoordinates.Single(c => matchingChar == _data[c.Item1, c.Item2]);
+        AllCoordinates.Single(c => matchingChar == _data[c.X, c.Y]);
 
     /// <summary>
     /// Finds "words" in the data that match the specified regular expression.
@@ -182,7 +183,7 @@ public class CharacterMatrix
     /// <param name="coordinates">The coordinates, represented as a <see cref="Coord"/>, indicating
     /// the position in the grid where the character will be set.</param>
     /// <param name="value">The character to assign at the specified coordinates.</param>
-    public void SetCharacter(Coord coordinates, char value) => SetCharacter(coordinates.Item1, coordinates.Item2, value);
+    public void SetCharacter(Coord coordinates, char value) => SetCharacter(coordinates.X, coordinates.Y, value);
 
     /// <summary>
     /// Sets the character at the specified coordinates within the grid.
@@ -226,10 +227,10 @@ public class CharacterMatrix
     /// item represents the horizontal position; the /// second item represents the vertical position.</param>
     /// <returns>true if the coordinate is inside the grid boundaries; otherwise, false.</returns>
     public bool IsInBounds(Coord coordinate) =>
-        coordinate.Item1 >= 0 &&
-        coordinate.Item2 >= 0 &&
-        coordinate.Item1 < Width &&
-        coordinate.Item2 < Height;
+        coordinate.X >= 0 &&
+        coordinate.Y >= 0 &&
+        coordinate.X < Width &&
+        coordinate.Y < Height;
 
     /// <summary>
     /// Finds the coordinate values of all characters in a word.
@@ -237,7 +238,7 @@ public class CharacterMatrix
     /// <param name="word">The word in question.</param>
     /// <returns>A list of the coordinate values of each character in that word.</returns>
     private static IEnumerable<Coord> CoordinatesOfWord(Word word) =>
-        Enumerable.Range(0, word.Length).Select(x => (word.StartCoordinate.Item1 + x, word.StartCoordinate.Item2));
+        Enumerable.Range(0, word.Length).Select(x => new Coord(word.StartCoordinate.X + x, word.StartCoordinate.Y));
 
     /// <summary>
     /// Returns the coordinates of all neighboring cells that are adjacent to any of the specified
@@ -298,7 +299,7 @@ public class CharacterMatrix
     /// cells. The collection will be empty if the coordinate has no valid neighbors.</returns>
     public IEnumerable<char> ValuesOfNeighbors(Coord coordinate, bool allEight = true) =>
         CoordinatesOfNeighbors(coordinate, allEight, allowWrapping: false)
-        .Select(c => _data[c.Item1, c.Item2]);
+        .Select(c => _data[c.X, c.Y]);
 
     public class Word(Coord startCoordinate, int length, string value)
     {

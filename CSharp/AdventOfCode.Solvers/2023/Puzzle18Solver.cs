@@ -1,4 +1,4 @@
-﻿using AdventOfCode.Core.Geometry;
+using AdventOfCode.Core.Geometry;
 using AdventOfCode.Core.StringUtilities;
 
 namespace AdventOfCode.Solvers._2023;
@@ -14,23 +14,23 @@ public class Puzzle18Solver : PuzzleSolver
     private static long Solve(IEnumerable<Instruction> instructions) =>
         Shoelace(FindVertices(instructions)) + instructions.Sum(i => i.Amount) / 2 + 1;
 
-    private static List<(long, long)> FindVertices(IEnumerable<Instruction> instructions)
+    private static List<Coord> FindVertices(IEnumerable<Instruction> instructions)
     {
-        var vertices = new List<(long, long)>();
-        _ = instructions.Aggregate((0, 0), (a, b) =>
+        var vertices = new List<Coord>();
+        _ = instructions.Aggregate(new Coord(0, 0), (current, instruction) =>
         {
-            var newPoint = a.Go(b.Dir, b.Amount);
-            vertices.Add(newPoint);
-            return newPoint;
+            var next = current.Go(instruction.Dir, instruction.Amount);
+            vertices.Add(next);
+            return next;
         });
         return vertices;
     }
 
-    private static long Shoelace(List<(long, long)> vertexes) =>
-        Enumerable.Range(0, vertexes.Count)
-            .Select(i => Determinant(vertexes[i], vertexes[i == vertexes.Count - 1 ? 0 : i + 1])).Sum() / 2;
+    private static long Shoelace(List<Coord> vertices) =>
+        Enumerable.Range(0, vertices.Count)
+            .Sum(i => Determinant(vertices[i], vertices[i == vertices.Count - 1 ? 0 : i + 1])) / 2;
 
-    private static long Determinant((long, long) p1, (long, long) p2) => p1.Item1 * p2.Item2 - p2.Item1 * p1.Item2;
+    private static long Determinant(Coord p1, Coord p2) => (long)p1.X * p2.Y - (long)p2.X * p1.Y;
 
     private class Instruction
     {

@@ -1,4 +1,4 @@
-﻿using AdventOfCode.Core.Geometry;
+using AdventOfCode.Core.Geometry;
 using AdventOfCode.Core.Hashing;
 using AdventOfCode.Solvers.Common;
 
@@ -67,22 +67,22 @@ public class Puzzle17Solver : PuzzleSolver
 
             // Up
             if (md5Hash[0] >= 'b' && md5Hash[0] <= 'f' &&
-                Location.Item2 > 0)
+                Location.Y > 0)
                 yield return new State(Location.Go(Direction.Up), $"{PathSoFar}U");
 
             // Down
             if (md5Hash[1] >= 'b' && md5Hash[1] <= 'f' &&
-                Location.Item2 < 3)
+                Location.Y < 3)
                 yield return new State(Location.Go(Direction.Down), $"{PathSoFar}D");
 
             // Left
             if (md5Hash[2] >= 'b' && md5Hash[2] <= 'f' &&
-                Location.Item1 > 0)
+                Location.X > 0)
                 yield return new State(Location.Go(Direction.Left), $"{PathSoFar}L");
 
             // Right
             if (md5Hash[3] >= 'b' && md5Hash[3] <= 'f' &&
-                Location.Item1 < 3)
+                Location.X < 3)
                 yield return new State(Location.Go(Direction.Right), $"{PathSoFar}R");
         }
 

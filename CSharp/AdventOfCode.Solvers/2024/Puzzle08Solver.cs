@@ -1,4 +1,5 @@
-﻿using AdventOfCode.Core.ArrayUtilities;
+using AdventOfCode.Core.ArrayUtilities;
+using AdventOfCode.Core.Geometry;
 using AdventOfCode.Core.StringUtilities;
 
 namespace AdventOfCode.Solvers._2024;
@@ -18,7 +19,7 @@ public class Puzzle08Solver : PuzzleSolver
 
     private static IEnumerable<IEnumerable<Antenna>> GetAntennas(CharacterMatrix map) =>
         map.AllCoordinates
-            .Select(c => new Antenna(c.Item1, c.Item2, map.CharAt(c)))
+            .Select(c => new Antenna(c.X, c.Y, map.CharAt(c)))
             .Where(a => a.Type != '.').GroupBy(a => a.Type).Select(g => g);
 
     private static IEnumerable<Coord> NodesCausedByAntennas(
@@ -58,10 +59,10 @@ public class Puzzle08Solver : PuzzleSolver
     }
 
     private static Coord Add(Coord a, Coord b) =>
-        (a.Item1 + b.Item1, a.Item2 + b.Item2);
+        (a.X + b.X, a.Y + b.Y);
 
     private static Coord Subtract(Coord a, Coord b) =>
-        (a.Item1 - b.Item1, a.Item2 - b.Item2);
+        (a.X - b.X, a.Y - b.Y);
 
     private record Antenna(int X, int Y, char Type)
     {

@@ -1,4 +1,4 @@
-﻿namespace AdventOfCode.Core.Geometry;
+namespace AdventOfCode.Core.Geometry;
 
 public enum Direction : byte
 {
@@ -24,14 +24,14 @@ public static class DirectionExtensions
     public static Coord Go(this Coord start, Direction direction, int amount = 1) =>
         direction switch
         {
-            Direction.East => (start.Item1 + amount, start.Item2),
-            Direction.Southeast => (start.Item1 + amount, start.Item2 + amount),
-            Direction.South => (start.Item1, start.Item2 + amount),
-            Direction.Southwest => (start.Item1 - amount, start.Item2 + amount),
-            Direction.West => (start.Item1 - amount, start.Item2),
-            Direction.Northwest => (start.Item1 - amount, start.Item2 - amount),
-            Direction.North => (start.Item1, start.Item2 - amount),
-            Direction.Northeast => (start.Item1 + amount, start.Item2 - amount),
+            Direction.East => (start.X + amount, start.Y),
+            Direction.Southeast => (start.X + amount, start.Y + amount),
+            Direction.South => (start.X, start.Y + amount),
+            Direction.Southwest => (start.X - amount, start.Y + amount),
+            Direction.West => (start.X - amount, start.Y),
+            Direction.Northwest => (start.X - amount, start.Y - amount),
+            Direction.North => (start.X, start.Y - amount),
+            Direction.Northeast => (start.X + amount, start.Y - amount),
             _ => start
         };
 

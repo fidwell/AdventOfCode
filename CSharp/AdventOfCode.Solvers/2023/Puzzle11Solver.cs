@@ -1,4 +1,5 @@
-﻿using AdventOfCode.Core.ArrayUtilities;
+using AdventOfCode.Core.ArrayUtilities;
+using AdventOfCode.Core.Geometry;
 using AdventOfCode.Core.MathUtilities;
 using AdventOfCode.Core.StringUtilities;
 
@@ -20,22 +21,21 @@ public class Puzzle11Solver : PuzzleSolver
         var rowsWithNoGalaxies = data.RowsWhere(row => row.All(c => c != '#')).ToList();
         return galaxyCoordinates
             .Pairs()
-            .Select(pair =>
+            .Sum(pair =>
             {
-                var (bigX, smallX) = pair[0].Item1 > pair[1].Item1
-                    ? (pair[0].Item1, pair[1].Item1)
-                    : (pair[1].Item1, pair[0].Item1);
-                var (bigY, smallY) = pair[0].Item2 > pair[1].Item2
-                    ? (pair[0].Item2, pair[1].Item2)
-                    : (pair[1].Item2, pair[0].Item2);
+                var (bigX, smallX) = pair[0].X > pair[1].X
+                    ? (pair[0].X, pair[1].X)
+                    : (pair[1].X, pair[0].X);
+                var (bigY, smallY) = pair[0].Y > pair[1].Y
+                    ? (pair[0].Y, pair[1].Y)
+                    : (pair[1].Y, pair[0].Y);
 
                 var emptyColumnsBetween = columnsWithNoGalaxies.Count(c => c < bigX && c > smallX) * gapSize;
                 var emptyRowsBetween = rowsWithNoGalaxies.Count(c => c < bigY && c > smallY) * gapSize;
 
-                return (bigX, bigY).ManhattanDistance((smallX, smallY))
+                return new Coord(bigX, bigY).ManhattanDistance((smallX, smallY))
                     + emptyColumnsBetween + emptyRowsBetween;
             })
-            .Sum()
             .ToString();
     }
 }

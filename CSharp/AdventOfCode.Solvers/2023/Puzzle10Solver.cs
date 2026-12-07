@@ -1,4 +1,4 @@
-﻿using AdventOfCode.Core.Geometry;
+using AdventOfCode.Core.Geometry;
 using AdventOfCode.Core.StringUtilities;
 
 namespace AdventOfCode.Solvers._2023;
@@ -57,8 +57,8 @@ public class Puzzle10Solver : PuzzleSolver
     }
 
     private static bool IsInsideLoop(CharacterMatrix matrix, Coord startingCoordinate) =>
-        startingCoordinate.Item1 > 0 &&
-            matrix.StringAt((0, startingCoordinate.Item2), startingCoordinate.Item1)
+        startingCoordinate.X > 0 &&
+            matrix.StringAt((0, startingCoordinate.Y), startingCoordinate.X)
                 .Replace(".", "")
                 .Replace("-", "")
                 .Replace("L7", "|")
@@ -70,23 +70,23 @@ public class Puzzle10Solver : PuzzleSolver
     private static (Coord, Direction) Travel(CharacterMatrix data, Coord coordinate, Direction currentDirection) => data.CharAt(coordinate) switch
     {
         '|' => currentDirection == Direction.Up
-            ? ((coordinate.Item1, coordinate.Item2 - 1), Direction.Up)
-            : ((coordinate.Item1, coordinate.Item2 + 1), Direction.Down),
+            ? ((coordinate.X, coordinate.Y - 1), Direction.Up)
+            : ((coordinate.X, coordinate.Y + 1), Direction.Down),
         '-' => currentDirection == Direction.Right
-            ? ((coordinate.Item1 + 1, coordinate.Item2), Direction.Right)
-            : ((coordinate.Item1 - 1, coordinate.Item2), Direction.Left),
+            ? ((coordinate.X + 1, coordinate.Y), Direction.Right)
+            : ((coordinate.X - 1, coordinate.Y), Direction.Left),
         'F' => currentDirection == Direction.Up
-            ? ((coordinate.Item1 + 1, coordinate.Item2), Direction.Right)
-            : ((coordinate.Item1, coordinate.Item2 + 1), Direction.Down),
+            ? ((coordinate.X + 1, coordinate.Y), Direction.Right)
+            : ((coordinate.X, coordinate.Y + 1), Direction.Down),
         '7' => currentDirection == Direction.Up
-            ? ((coordinate.Item1 - 1, coordinate.Item2), Direction.Left)
-            : ((coordinate.Item1, coordinate.Item2 + 1), Direction.Down),
+            ? ((coordinate.X - 1, coordinate.Y), Direction.Left)
+            : ((coordinate.X, coordinate.Y + 1), Direction.Down),
         'J' => currentDirection == Direction.Down
-            ? ((coordinate.Item1 - 1, coordinate.Item2), Direction.Left)
-            : ((coordinate.Item1, coordinate.Item2 - 1), Direction.Up),
+            ? ((coordinate.X - 1, coordinate.Y), Direction.Left)
+            : ((coordinate.X, coordinate.Y - 1), Direction.Up),
         'L' => currentDirection == Direction.Down
-            ? ((coordinate.Item1 + 1, coordinate.Item2), Direction.Right)
-            : ((coordinate.Item1, coordinate.Item2 - 1), Direction.Up),
+            ? ((coordinate.X + 1, coordinate.Y), Direction.Right)
+            : ((coordinate.X, coordinate.Y - 1), Direction.Up),
         _ => throw new Exception("Didn't consider some case"),
     };
 }

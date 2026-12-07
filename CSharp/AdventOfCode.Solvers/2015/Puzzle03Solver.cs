@@ -1,4 +1,6 @@
-﻿namespace AdventOfCode.Solvers._2015;
+using AdventOfCode.Core.Geometry;
+
+namespace AdventOfCode.Solvers._2015;
 
 public class Puzzle03Solver : PuzzleSolver
 {

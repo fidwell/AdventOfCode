@@ -1,4 +1,5 @@
-﻿using AdventOfCode.Core.StringUtilities;
+using AdventOfCode.Core.Geometry;
+using AdventOfCode.Core.StringUtilities;
 
 namespace AdventOfCode.Solvers._2025;
 
@@ -13,8 +14,8 @@ public partial class Puzzle09Solver : PuzzleSolver
         {
             for (var j = i + 1; j < redTiles.Length; j++)
             {
-                var width = Math.Abs(redTiles[i].Item1 - redTiles[j].Item1) + 1;
-                var height = Math.Abs(redTiles[i].Item2 - redTiles[j].Item2) + 1;
+                var width = Math.Abs(redTiles[i].X - redTiles[j].X) + 1;
+                var height = Math.Abs(redTiles[i].Y - redTiles[j].Y) + 1;
                 var size = (long)width * height;
                 if (size > largestSize)
                     largestSize = size;
@@ -42,10 +43,10 @@ public partial class Puzzle09Solver : PuzzleSolver
             var next = cornerCoordinates[nextI];
 
             // Precompute "ideal" edge (lower coordinates first)
-            var minX = Math.Min(here.Item1, next.Item1);
-            var maxX = Math.Max(here.Item1, next.Item1);
-            var minY = Math.Min(here.Item2, next.Item2);
-            var maxY = Math.Max(here.Item2, next.Item2);
+            var minX = Math.Min(here.X, next.X);
+            var maxX = Math.Max(here.X, next.X);
+            var minY = Math.Min(here.Y, next.Y);
+            var maxY = Math.Max(here.Y, next.Y);
             edgeDefinitions.Add(((minX, minY), (maxX, maxY)));
 
             // Add to list of all tiles in set
@@ -66,7 +67,7 @@ public partial class Puzzle09Solver : PuzzleSolver
         }
 
         // Step 3: Iterate over all rectangles
-        var biggestX = cornerCoordinates.Max(t => t.Item1);
+        var biggestX = cornerCoordinates.Max(t => t.X);
         var largestArea = 0L;
         for (var i = 0; i < cornerCoordinates.Length - 1; i++)
         {
@@ -74,10 +75,10 @@ public partial class Puzzle09Solver : PuzzleSolver
             {
                 var item1 = cornerCoordinates[i];
                 var item2 = cornerCoordinates[j];
-                var minX = Math.Min(item1.Item1, item2.Item1);
-                var maxX = Math.Max(item1.Item1, item2.Item1);
-                var minY = Math.Min(item1.Item2, item2.Item2);
-                var maxY = Math.Max(item1.Item2, item2.Item2);
+                var minX = Math.Min(item1.X, item2.X);
+                var maxX = Math.Max(item1.X, item2.X);
+                var minY = Math.Min(item1.Y, item2.Y);
+                var maxY = Math.Max(item1.Y, item2.Y);
 
                 var rectArea = (long)(maxX - minX + 1) * (maxY - minY + 1);
                 if (rectArea > largestArea &&
@@ -99,13 +100,13 @@ public partial class Puzzle09Solver : PuzzleSolver
 
     private static bool DoesEdgeIntersectWithRectangle(Coord item1, Coord item2, (Coord, Coord) edge)
     {
-        var minX = Math.Min(item1.Item1, item2.Item1);
-        var maxX = Math.Max(item1.Item1, item2.Item1);
-        var minY = Math.Min(item1.Item2, item2.Item2);
-        var maxY = Math.Max(item1.Item2, item2.Item2);
+        var minX = Math.Min(item1.X, item2.X);
+        var maxX = Math.Max(item1.X, item2.X);
+        var minY = Math.Min(item1.Y, item2.Y);
+        var maxY = Math.Max(item1.Y, item2.Y);
 
-        return edge.Item1.Item2 == edge.Item2.Item2
-            ? edge.Item1.Item2 > minY && edge.Item1.Item2 < maxY && edge.Item2.Item1 > minX && edge.Item1.Item1 < maxX
-            : edge.Item1.Item1 > minX && edge.Item1.Item1 < maxX && edge.Item2.Item2 > minY && edge.Item1.Item2 < maxY;
+        return edge.Item1.Y == edge.Item2.Y
+            ? edge.Item1.Y > minY && edge.Item1.Y < maxY && edge.Item2.X > minX && edge.Item1.X < maxX
+            : edge.Item1.X > minX && edge.Item1.X < maxX && edge.Item2.Y > minY && edge.Item1.Y < maxY;
     }
 }

@@ -1,4 +1,4 @@
-﻿using AdventOfCode.Core.Geometry;
+using AdventOfCode.Core.Geometry;
 using AdventOfCode.Core.StringUtilities;
 
 namespace AdventOfCode.Solvers._2024;
@@ -16,7 +16,7 @@ public class Puzzle04Solver : PuzzleSolver
     public override string SolvePartTwo(string input)
     {
         var wordSearch = new CharacterMatrix(input);
-        return wordSearch.AllCoordinates.Count(c => XmasLocatedAt(wordSearch, c.Item1, c.Item2)).ToString();
+        return wordSearch.AllCoordinates.Count(c => XmasLocatedAt(wordSearch, c.X, c.Y)).ToString();
     }
 
     private static int XmasesStartingAt(CharacterMatrix wordSearch, Coord coord) =>
@@ -24,7 +24,7 @@ public class Puzzle04Solver : PuzzleSolver
         DirectionExtensions.All8.Count(d => IsXmas(wordSearch, [.. _xmas.Select((c, i) => coord.Go(d, i))]));
 
     private static bool IsXmas(CharacterMatrix wordSearch, Coord[] coords) =>
-        Enumerable.Range(1, 3).All(i => wordSearch.CharAt(coords[i].Item1, coords[i].Item2) == _xmas[i]);
+        Enumerable.Range(1, 3).All(i => wordSearch.CharAt(coords[i].X, coords[i].Y) == _xmas[i]);
 
     private static bool XmasLocatedAt(CharacterMatrix wordSearch, int x, int y)
     {

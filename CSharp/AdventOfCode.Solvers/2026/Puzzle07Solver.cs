@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using AdventOfCode.Core.Geometry;
 using AdventOfCode.Core.StringUtilities;
 using AdventOfCode.Solvers.Common;
 using Microsoft.Z3;
@@ -45,16 +46,16 @@ public partial class Puzzle07Solver : PuzzleSolver
                 var variable = parts[0];
                 var coordinate = FromOffset(parts[3]);
 
-                solverX.Assert(contextX.MkEq(VarX(variable), contextX.MkInt(coordinate.Item1)));
-                solverY.Assert(contextY.MkEq(VarY(variable), contextY.MkInt(coordinate.Item2)));
+                solverX.Assert(contextX.MkEq(VarX(variable), contextX.MkInt(coordinate.X)));
+                solverY.Assert(contextY.MkEq(VarY(variable), contextY.MkInt(coordinate.Y)));
             }
             else if (direction.Contains("from"))
             {
                 var reference = parts[4];
                 var target = parts[0];
                 var offset = FromOffset(parts[2]);
-                solverX.Assert(contextX.MkEq(VarX(target), contextX.MkAdd(VarX(reference), contextX.MkInt(offset.Item1))));
-                solverY.Assert(contextY.MkEq(VarY(target), contextY.MkAdd(VarY(reference), contextY.MkInt(offset.Item2))));
+                solverX.Assert(contextX.MkEq(VarX(target), contextX.MkAdd(VarX(reference), contextX.MkInt(offset.X))));
+                solverY.Assert(contextY.MkEq(VarY(target), contextY.MkAdd(VarY(reference), contextY.MkInt(offset.Y))));
             }
             else if (direction.Contains("between"))
             {

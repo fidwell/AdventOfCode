@@ -1,4 +1,4 @@
-﻿using AdventOfCode.Core.MathUtilities;
+using AdventOfCode.Core.Geometry;
 using AdventOfCode.Core.StringUtilities;
 
 namespace AdventOfCode.Solvers._2024;
@@ -30,7 +30,7 @@ public class Puzzle20Solver : PuzzleSolver
                 if (maze.CharAt((x, y)) == '#')
                     continue;
 
-                var cheatStart = (x, y);
+                Coord cheatStart = (x, y);
 
                 // Find cheat end point
                 for (var y0 = y - cheatMax; y0 <= y + cheatMax; y0++)
@@ -43,13 +43,13 @@ public class Puzzle20Solver : PuzzleSolver
                         if (maze.CharAt((x0, y0)) == '#')
                             continue;
 
-                        var cheatEnd = (x0, y0);
+                        var cheatEnd = new Coord(x0, y0);
                         var manhattanDistance = cheatStart.ManhattanDistance(cheatEnd);
                         if (manhattanDistance > cheatMax)
                             continue;
 
-                        var costAtStart = stepCosts[cheatStart.x, cheatStart.y];
-                        var costAtEnd = stepCosts[cheatEnd.x0, cheatEnd.y0];
+                        var costAtStart = stepCosts[cheatStart.X, cheatStart.Y];
+                        var costAtEnd = stepCosts[cheatEnd.X, cheatEnd.Y];
                         var difference = costAtEnd - costAtStart;
                         var totalGain = difference - manhattanDistance;
 
@@ -76,8 +76,8 @@ public class Puzzle20Solver : PuzzleSolver
         while (current != end)
         {
             var next = maze.CoordinatesOfNeighbors(current, allEight: false)
-                .Single(n => maze.CharAt(n) != '#' && result[n.Item1, n.Item2] == 0 && n != start);
-            result[next.Item1, next.Item2] = ++currentCost;
+                .Single(n => maze.CharAt(n) != '#' && result[n.X, n.Y] == 0 && n != start);
+            result[next.X, next.Y] = ++currentCost;
             current = next;
         }
         return result;

@@ -1,4 +1,4 @@
-﻿using AdventOfCode.Core.Geometry;
+using AdventOfCode.Core.Geometry;
 using AdventOfCode.Core.StringUtilities;
 
 namespace AdventOfCode.Solvers._2023;
@@ -51,7 +51,7 @@ public class Puzzle16Solver : PuzzleSolver
         public Pose Pose { get; set; } = pose;
         public bool ShouldDestroy { get; set; } = false;
 
-        public override int GetHashCode() => (Pose.Location.Item1 * 110 + Pose.Location.Item2) * 8 + (int)Pose.Direction;
+        public override int GetHashCode() => (Pose.Location.X * 110 + Pose.Location.Y) * 8 + (int)Pose.Direction;
     }
 
     private static int EnergizedCellsStartingAt(CharacterMatrix matrix, Coord start, Direction dir0)
