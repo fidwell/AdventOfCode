@@ -1,4 +1,4 @@
-﻿using AdventOfCode.Solvers;
+using AdventOfCode.Solvers;
 
 namespace AdventOfCode.Tests.SolutionVerifiers;
 
@@ -22,6 +22,17 @@ public class SolutionVerifier2026() : SolutionVerifier(2026)
     [DataRow(4, 1, false, DisplayName = "2026.04.1-problem")]
     [DataRow(4, 2, true, DisplayName = "2026.04.2-example")]
     [DataRow(4, 2, false, DisplayName = "2026.04.2-problem")]
+    [DataRow(5, 1, true, DisplayName = "2026.05.1-example")]
+    [DataRow(5, 1, false, DisplayName = "2026.05.1-problem")]
+    [DataRow(5, 2, true, DisplayName = "2026.05.2-example")]
+    [DataRow(5, 2, false, DisplayName = "2026.05.2-problem")]
+    [DataRow(6, 1, true, DisplayName = "2026.06.1-example")]
+    [DataRow(6, 1, false, DisplayName = "2026.06.1-problem")]
+    [DataRow(6, 2, true, DisplayName = "2026.06.2-example")]
+    [DataRow(6, 2, false, DisplayName = "2026.06.2-problem")]
+    [DataRow(7, 1, true, DisplayName = "2026.07.1-example")]
+    [DataRow(7, 1, false, DisplayName = "2026.07.1-problem")]
+    [DataRow(7, 2, false, DisplayName = "2026.07.2-problem")]
     public void Solve_2026(int day, int part, bool useExample)
     {
         var solver = PuzzleSolverFactory.Create(Year, day);

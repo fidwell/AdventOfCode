@@ -1,4 +1,4 @@
-﻿namespace AdventOfCode.Core.ArrayUtilities;
+namespace AdventOfCode.Core.ArrayUtilities;
 
 public static class ArrayExtensions
 {
@@ -97,5 +97,39 @@ public static class ArrayExtensions
         {
             yield return arr.Skip(i * size).Take(size);
         }
+    }
+
+    public static T[,] RotateCW<T>(this T[,] arr)
+    {
+        var width = arr.GetLength(0);
+        var height = arr.GetLength(1);
+
+        var ret = new T[height, width];
+        for (var y = 0; y < height; y++)
+        {
+            for (var x = 0; x < width; x++)
+            {
+                ret[x, y] = arr[y, height - x - 1];
+            }
+        }
+
+        return ret;
+    }
+
+    public static T[,] FlipHorizontal<T>(this T[,] arr)
+    {
+        var width = arr.GetLength(0);
+        var height = arr.GetLength(1);
+
+        var ret = new T[width, height];
+        for (var y = 0; y < height; y++)
+        {
+            for (var x = 0; x < width; x++)
+            {
+                ret[x, y] = arr[width - x - 1, y];
+            }
+        }
+
+        return ret;
     }
 }
