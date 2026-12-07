@@ -35,20 +35,6 @@ public static class DirectionExtensions
             _ => start
         };
 
-    public static CoordLong Go(this CoordLong start, Direction direction, int amount = 1) =>
-        direction switch
-        {
-            Direction.East => new CoordLong(start.X + amount, start.Y),
-            Direction.Southeast => new CoordLong(start.X + amount, start.Y + amount),
-            Direction.South => new CoordLong(start.X, start.Y + amount),
-            Direction.Southwest => new CoordLong(start.X - amount, start.Y + amount),
-            Direction.West => new CoordLong(start.X - amount, start.Y),
-            Direction.Northwest => new CoordLong(start.X - amount, start.Y - amount),
-            Direction.North => new CoordLong(start.X, start.Y - amount),
-            Direction.Northeast => new CoordLong(start.X + amount, start.Y - amount),
-            _ => start
-        };
-
 
     public static Direction Opposite(this Direction direction) =>
         direction switch

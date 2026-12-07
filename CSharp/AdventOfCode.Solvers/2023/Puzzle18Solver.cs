@@ -14,10 +14,10 @@ public class Puzzle18Solver : PuzzleSolver
     private static long Solve(IEnumerable<Instruction> instructions) =>
         Shoelace(FindVertices(instructions)) + instructions.Sum(i => i.Amount) / 2 + 1;
 
-    private static List<CoordLong> FindVertices(IEnumerable<Instruction> instructions)
+    private static List<Coord> FindVertices(IEnumerable<Instruction> instructions)
     {
-        var vertices = new List<CoordLong>();
-        _ = instructions.Aggregate(new CoordLong(0, 0), (current, instruction) =>
+        var vertices = new List<Coord>();
+        _ = instructions.Aggregate(new Coord(0, 0), (current, instruction) =>
         {
             var next = current.Go(instruction.Dir, instruction.Amount);
             vertices.Add(next);
@@ -26,11 +26,11 @@ public class Puzzle18Solver : PuzzleSolver
         return vertices;
     }
 
-    private static long Shoelace(List<CoordLong> vertices) =>
+    private static long Shoelace(List<Coord> vertices) =>
         Enumerable.Range(0, vertices.Count)
-            .Select(i => Determinant(vertices[i], vertices[i == vertices.Count - 1 ? 0 : i + 1])).Sum() / 2;
+            .Sum(i => Determinant(vertices[i], vertices[i == vertices.Count - 1 ? 0 : i + 1])) / 2;
 
-    private static long Determinant(CoordLong p1, CoordLong p2) => p1.X * p2.Y - p2.X * p1.Y;
+    private static long Determinant(Coord p1, Coord p2) => (long)p1.X * p2.Y - (long)p2.X * p1.Y;
 
     private class Instruction
     {

@@ -33,7 +33,7 @@ public class Puzzle11Solver : PuzzleSolver
                 var emptyColumnsBetween = columnsWithNoGalaxies.Count(c => c < bigX && c > smallX) * gapSize;
                 var emptyRowsBetween = rowsWithNoGalaxies.Count(c => c < bigY && c > smallY) * gapSize;
 
-                return new CoordLong(bigX, bigY).ManhattanDistance((smallX, smallY))
+                return new Coord(bigX, bigY).ManhattanDistance((smallX, smallY))
                     + emptyColumnsBetween + emptyRowsBetween;
             })
             .ToString();
