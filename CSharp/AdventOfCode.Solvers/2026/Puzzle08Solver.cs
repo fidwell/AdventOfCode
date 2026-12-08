@@ -4,44 +4,42 @@ namespace AdventOfCode.Solvers._2026;
 
 public partial class Puzzle08Solver : PuzzleSolver
 {
-    public override object SolvePartOne(string input)
+    public override object SolvePartOne(string input) => Solve(input, 0);
+
+    public override object SolvePartTwo(string input) => Solve(input, 100000000000000);
+
+    private static string Solve(string input, long offset)
     {
         var (seed, start, length) = ParseInput(input);
+        start += offset;
 
         var answer = new char[length];
         for (var i = 0; i < length; i++)
         {
-            var c = GetCharAt(seed, start - 1 + i);
-            Console.WriteLine($"Found {c}");
-            answer[i] = c;
+            answer[i] = GetCharAt(seed, start - 1 + i);
         }
         return new string(answer);
     }
 
-    public override object SolvePartTwo(string input)
-    {
-        throw new NotImplementedException();
-    }
-
-    private static char GetCharAt(string seed, int index)
+    private static char GetCharAt(string seed, long index)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(index);
 
         if (index < seed.Length)
         {
-            return seed[index];
+            return seed[(int)index];
         }
 
         // position of the character in the extended
         // seed, excluding the seed itself.
-        var actualIndex = index - seed.Length;
+        long actualIndex = index - seed.Length;
 
         // chunks (strings created at each step)
         // are of length 1, 2, 3, 4, etc. ...
         // so which chunk are we in?
         // https://oeis.org/A003056
         // 0-indexed id of the chunk we're inspecting
-        var chunkId = (int)((Math.Sqrt(1 + 8 * actualIndex) - 1) / 2);
+        var chunkId = (long)((Math.Sqrt(1 + 8 * actualIndex) - 1) / 2);
 
         // find which substring this chunk was derived from
 
@@ -54,7 +52,7 @@ public partial class Puzzle08Solver : PuzzleSolver
         return GetCharAt(seed, chunkId + reversedId);
     }
 
-    private static (string, int, int) ParseInput(string input)
+    private static (string, long, int) ParseInput(string input)
     {
         var matches = InputRegex.Match(input);
         var seed = matches.Groups[1].Value;
