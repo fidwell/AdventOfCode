@@ -1,4 +1,4 @@
-﻿namespace AdventOfCode.Core.StringUtilities;
+namespace AdventOfCode.Core.StringUtilities;
 
 public static class StringExtensions
 {
@@ -89,4 +89,11 @@ public static class StringExtensions
 
     public static int[] ParseInts(this string input) =>
         [.. Regexes.NonNegativeInteger().Matches(input).Select(m => int.Parse(m.Value))];
+
+    public static string Reverse(this string input)
+    {
+        var asArray = input.ToCharArray();
+        asArray = asArray.Reverse().ToArray();
+        return new string(asArray);
+    }
 }
