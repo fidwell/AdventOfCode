@@ -2660,7 +2660,7 @@
     },
     "7": {
       "1": {
-        "example": "",
+        "example": "10185,13797",
         "problem": ""
       },
       "2": {
@@ -2670,21 +2670,21 @@
     },
     "8": {
       "1": {
-        "example": "",
+        "example": "dceacbed",
         "problem": ""
       },
       "2": {
-        "example": "",
+        "example": "edebcaac",
         "problem": ""
       }
     },
     "9": {
       "1": {
-        "example": "",
+        "example": "26338",
         "problem": ""
       },
       "2": {
-        "example": "",
+        "example": "662985",
         "problem": ""
       }
     },
