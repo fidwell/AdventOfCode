@@ -8,12 +8,32 @@ public class Puzzle09Solver : PuzzleSolver
     public override object SolvePartOne(string input)
     {
         var grid = new CharacterMatrix(input);
-        var answerTotal = 0L;
 
-        var queue = new Queue<Coord>(grid.AllCoordinates);
-        while (queue.Count > 0)
+        bool somethingChanged;
+        do
         {
-            var coord = queue.Dequeue();
+            (grid, somethingChanged) = SinglePass(grid);
+        } while (somethingChanged);
+
+        var answerTotal = 0L;
+        foreach (var coord in grid.AllCoordinates)
+        {
+            var charHere = grid.CharAt(coord);
+            var printTime = PrintTime(charHere);
+            var printFactor = 1L + 1000 * coord.X + coord.Y;
+            var totalPrintTime = printTime * printFactor;
+            answerTotal += totalPrintTime;
+        }
+        return answerTotal;
+    }
+
+    public override object SolvePartTwo(string input) => throw new NotImplementedException();
+
+    private static (CharacterMatrix, bool) SinglePass(CharacterMatrix grid)
+    {
+        var somethingChanged = false;
+        foreach (var coord in grid.AllCoordinates)
+        {
             var charAt = grid.CharAt(coord);
 
             if (charAt == '#')
@@ -33,32 +53,12 @@ public class Puzzle09Solver : PuzzleSolver
                 {
                     // Set on grid
                     grid.SetCharacter(coord, newChar);
-                    charAt = newChar;
+                    somethingChanged = true;
                 }
             }
-
-            if (charAt != '.')
-            {
-                // Add to answer
-                var printTime = PrintTime(charAt);
-                var printFactor = 1L + 1000 * coord.X + coord.Y;
-                var totalPrintTime = printTime * printFactor;
-                answerTotal += totalPrintTime;
-                // Do not requeue
-                //Console.WriteLine(grid.DisplayString);
-                Console.WriteLine($"Answer so far: {answerTotal}");
-                // Need a breaking condition...
-            }
-            else
-            {
-                queue.Enqueue(coord);
-            }
         }
-
-        return answerTotal;
+        return (grid, somethingChanged);
     }
-
-    public override object SolvePartTwo(string input) => throw new NotImplementedException();
 
     private static NeighborStatus GetNeighborOf(CharacterMatrix grid, Coord coord, Direction direction)
     {
@@ -166,7 +166,7 @@ public class Puzzle09Solver : PuzzleSolver
         '7' => 7,
         'L' => 11,
         'J' => 13,
-        _ => throw new NotSupportedException()
+        _ => 0
     };
 
     private enum NeighborStatus
