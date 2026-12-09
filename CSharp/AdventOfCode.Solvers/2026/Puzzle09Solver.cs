@@ -1,44 +1,68 @@
 using AdventOfCode.Core.Geometry;
 using AdventOfCode.Core.StringUtilities;
+using AdventOfCode.Solvers.Common;
 
 namespace AdventOfCode.Solvers._2026;
 
 public class Puzzle09Solver : PuzzleSolver
 {
-    public override object SolvePartOne(string input) =>
-        CostOf(WithKnownTraces(new CharacterMatrix(input)), ShouldPrint);
+    public override object SolvePartOne(string input)
+    {
+        var grid = new CharacterMatrix(input);
+        ApplyKnownTraces(grid);
+        return CostOf(grid, ShouldPrint);
+    }
 
     public override object SolvePartTwo(string input)
     {
-        var grid = WithKnownTraces(new CharacterMatrix(input));
-        Console.WriteLine(grid.DisplayString);
-        var targetLoopSize = grid.Width * grid.Height - grid.FindAllCharacters('#').Count();
-        var (_, solution) = TrySolve(grid, targetLoopSize);
-        return CostOf(solution!, ShouldPrint);
-    }
+        var grid = new CharacterMatrix(input);
+        ApplyKnownTraces(grid);
 
-    private static (bool, CharacterMatrix? grid) TrySolve(CharacterMatrix grid, int targetLoopSize)
-    {
-        var loopSize = LoopSize(grid);
-        if (loopSize == targetLoopSize)
-            return (true, grid);
-
-        var allPeriods = grid.FindAllCharacters('.');
-
-        if (!allPeriods.Any())
-            return (false, null);
-
-        var firstPeriod = allPeriods.First();
-        var candidates = PotentialValues(grid, firstPeriod);
-        foreach (var candidate in candidates)
+        if (ShouldPrint)
         {
-            var newGrid = new CharacterMatrix(grid);
-            newGrid.SetCharacter(firstPeriod, candidate);
-            var (couldSolve, solution) = TrySolve(newGrid, targetLoopSize);
-            if (couldSolve)
-                return (true, solution);
+            PrintGrid(grid);
         }
-        return (false, null);
+
+        var targetLoopSize = grid.Width * grid.Height - grid.FindAllCharacters('#').Count();
+        var allPeriods = grid.FindAllCharacters('.');
+        var candidates = allPeriods.ToDictionary(c => c, c => PotentialValues(grid, c));
+        while (allPeriods.Any())
+        {
+
+            foreach (var period in allPeriods)
+            {
+                foreach (var candidate in candidates[period])
+                {
+                    var result = CheckValidity(grid, period, candidate, targetLoopSize);
+                    if (result.Item1 == ValidityCheckResult.SolutionFound)
+                    {
+                        return CostOf(result.Item2!, ShouldPrint);
+                    }
+                    if (result.Item1 == ValidityCheckResult.Invalid)
+                    {
+                        candidates[period] = candidates[period].Except([candidate]);
+                    }
+                }
+
+                if (!candidates[period].Any())
+                {
+                    throw new SolutionNotFoundException();
+                }
+
+                if (candidates[period].Count() == 1)
+                {
+                    grid.SetCharacter(period, candidates[period].Single());
+                    candidates.Remove(period);
+                    if (ShouldPrint)
+                    {
+                        PrintGrid(grid);
+                    }
+                }
+            }
+            allPeriods = grid.FindAllCharacters('.');
+        }
+
+        throw new SolutionNotFoundException();
     }
 
     private static long CostOf(CharacterMatrix grid, bool shouldPrint = false)
@@ -76,6 +100,18 @@ public class Puzzle09Solver : PuzzleSolver
         _ => 0
     };
 
+    private static void PrintGrid(CharacterMatrix grid)
+    {
+        var copy = new CharacterMatrix(grid.Width, grid.Height, '\0');
+        foreach (var coordinate in copy.AllCoordinates)
+        {
+            copy.SetCharacter(coordinate, PrintChar(grid.CharAt(coordinate)));
+        }
+
+        Console.WriteLine();
+        Console.WriteLine(copy.DisplayString);
+    }
+
     private static char PrintChar(char c) => c switch
     {
         '|' => '│',
@@ -88,17 +124,16 @@ public class Puzzle09Solver : PuzzleSolver
         _ => c
     };
 
-    private static CharacterMatrix WithKnownTraces(CharacterMatrix grid)
+    private static void ApplyKnownTraces(CharacterMatrix grid)
     {
         bool somethingChanged;
         do
         {
-            (grid, somethingChanged) = SinglePass(grid);
+            somethingChanged = SinglePass(grid);
         } while (somethingChanged);
-        return grid;
     }
 
-    private static (CharacterMatrix, bool) SinglePass(CharacterMatrix grid)
+    private static bool SinglePass(CharacterMatrix grid)
     {
         var somethingChanged = false;
         foreach (var coord in grid.AllCoordinates)
@@ -126,7 +161,7 @@ public class Puzzle09Solver : PuzzleSolver
                 }
             }
         }
-        return (grid, somethingChanged);
+        return somethingChanged;
     }
 
     private static NeighborStatus GetNeighborOf(CharacterMatrix grid, Coord coord, Direction direction)
@@ -254,64 +289,138 @@ public class Puzzle09Solver : PuzzleSolver
             yield return '-';
     }
 
-    // Find the loop in the grid, if one exists; return its size. If not, return 0.
-    private static int LoopSize(CharacterMatrix grid)
+    private static (ValidityCheckResult, CharacterMatrix?) CheckValidity(
+        CharacterMatrix grid, Coord coord, char newValue, int targetLoopSize)
     {
-        var coordsToCheck = new HashSet<Coord>(grid.AllCoordinates);
-        while (coordsToCheck.Count != 0)
+        var copy = new CharacterMatrix(grid);
+        copy.SetCharacter(coord, newValue);
+        ApplyKnownTraces(copy);
+
+        // Check for bad connections
+        // Might be redundant with part 1's algorithm
+        foreach (var neighbor in copy.CoordinatesOfNeighbors(coord, allEight: false))
         {
-            var firstCoord = coordsToCheck.First();
-            var currentCoord = firstCoord;
-            coordsToCheck.Remove(currentCoord);
-            var charHere = grid.CharAt(firstCoord);
-            if (charHere == '.' || charHere == '#')
-                continue;
+            var neighborValue = copy.CharAt(neighbor);
 
-            var direction = Direction.Undefined;
-            var loopSize = 0;
-            do
-            {
-                coordsToCheck.Remove(currentCoord);
-                direction = NextDirection(charHere, direction);
-                currentCoord = currentCoord.Go(direction);
-                charHere = grid.CharAt(currentCoord);
-                loopSize++;
-            } while (currentCoord != firstCoord && charHere != '.');
-
-            if (currentCoord == firstCoord)
-                return loopSize;
+            if (neighbor.X < coord.X && MisconnectedWestEast(neighborValue, newValue))
+                return (ValidityCheckResult.Invalid, null);
+            if (coord.X < neighbor.X && MisconnectedWestEast(newValue, neighborValue))
+                return (ValidityCheckResult.Invalid, null);
+            if (neighbor.Y < coord.Y && MisconnectedNorthSouth(neighborValue, newValue))
+                return (ValidityCheckResult.Invalid, null);
+            if (coord.Y < neighbor.Y && MisconnectedNorthSouth(newValue, neighborValue))
+                return (ValidityCheckResult.Invalid, null);
         }
 
+        var loopSize = FindLoopAt(copy, coord, newValue);
+
+        if (loopSize == targetLoopSize)
+            return (ValidityCheckResult.SolutionFound, copy);
+
+        if (loopSize > 0)
+            return (ValidityCheckResult.Invalid, null);
+
+        return (ValidityCheckResult.PotentiallyValid, null);
+    }
+
+    private enum ValidityCheckResult
+    {
+        Invalid,
+        PotentiallyValid,
+        SolutionFound
+    }
+
+    private static bool MisconnectedWestEast(char west, char east) =>
+        (west == '|' && east == '7') ||
+        (west == '|' && east == 'J') ||
+        (west == '|' && east == '-') ||
+        (west == 'J' && east == '7') ||
+        (west == 'J' && east == 'J') ||
+        (west == 'J' && east == '-') ||
+        (west == '7' && east == '7') ||
+        (west == '7' && east == 'J') ||
+        (west == '7' && east == '-') ||
+        (west == '-' && east == 'F') ||
+        (west == '-' && east == 'L') ||
+        (west == '-' && east == '|') ||
+        (west == 'F' && east == 'F') ||
+        (west == 'F' && east == 'L') ||
+        (west == 'F' && east == '|') ||
+        (west == 'L' && east == 'F') ||
+        (west == 'L' && east == 'L') ||
+        (west == 'L' && east == '|');
+
+    private static bool MisconnectedNorthSouth(char north, char south) =>
+        (north == '-' && south == '|') ||
+        (north == '-' && south == 'J') ||
+        (north == '-' && south == 'L') ||
+        (north == 'J' && south == '|') ||
+        (north == 'J' && south == 'J') ||
+        (north == 'J' && south == 'L') ||
+        (north == 'F' && south == '-') ||
+        (north == 'F' && south == '7') ||
+        (north == 'F' && south == 'F') ||
+        (north == '7' && south == '7') ||
+        (north == '7' && south == 'F') ||
+        (north == '7' && south == '-') ||
+        (north == 'L' && south == '|') ||
+        (north == 'L' && south == 'J') ||
+        (north == 'L' && south == 'L') ||
+        (north == '|' && south == 'F') ||
+        (north == '|' && south == '7') ||
+        (north == '|' && south == '-');
+
+    private static int FindLoopAt(CharacterMatrix grid, Coord start, char startChar)
+    {
+        var loopSize = 0;
+        foreach (var startDir in DefaultDirection(startChar))
+        {
+            Coord coord = start;
+            var direction = startDir;
+            do
+            {
+                coord = coord.Go(direction);
+                loopSize++;
+                if (coord == start)
+                    return loopSize;
+                direction = NextDirection(direction, grid.CharAt(coord));
+            } while (direction != Direction.Undefined);
+        }
         return 0;
     }
 
-    private static Direction NextDirection(char c, Direction startingDirection) => c switch
+    private static Direction[] DefaultDirection(char value) => value switch
     {
-        '-' when startingDirection == Direction.Undefined => Direction.East,
-        '-' when startingDirection == Direction.West => Direction.West,
-        '-' when startingDirection == Direction.East => Direction.East,
+        '-' => [Direction.West, Direction.East],
+        '|' => [Direction.North, Direction.South],
+        'F' => [Direction.South, Direction.East],
+        'J' => [Direction.West, Direction.North],
+        'L' => [Direction.North, Direction.East],
+        '7' => [Direction.West, Direction.South],
+        _ => throw new NotSupportedException()
+    };
 
-        '|' when startingDirection == Direction.Undefined => Direction.South,
-        '|' when startingDirection == Direction.North => Direction.North,
-        '|' when startingDirection == Direction.South => Direction.South,
-
-        'F' when startingDirection == Direction.Undefined => Direction.East,
-        'F' when startingDirection == Direction.North => Direction.East,
-        'F' when startingDirection == Direction.West => Direction.South,
-
-        'J' when startingDirection == Direction.Undefined => Direction.West,
-        'J' when startingDirection == Direction.South => Direction.West,
-        'J' when startingDirection == Direction.East => Direction.North,
-
-        '7' when startingDirection == Direction.Undefined => Direction.West,
-        '7' when startingDirection == Direction.North => Direction.West,
-        '7' when startingDirection == Direction.East => Direction.South,
-
-        'L' when startingDirection == Direction.Undefined => Direction.East,
-        'L' when startingDirection == Direction.South => Direction.East,
-        'L' when startingDirection == Direction.West => Direction.North,
-
-        _ => throw new NotSupportedException(),
+    private static Direction NextDirection(Direction direction, char value) => value switch
+    {
+        '-' when direction == Direction.Undefined => Direction.East,
+        '-' when direction == Direction.East => Direction.East,
+        '-' when direction == Direction.West => Direction.West,
+        '|' when direction == Direction.Undefined => Direction.South,
+        '|' when direction == Direction.South => Direction.South,
+        '|' when direction == Direction.North => Direction.North,
+        'F' when direction == Direction.Undefined => Direction.East,
+        'F' when direction == Direction.North => Direction.East,
+        'F' when direction == Direction.West => Direction.South,
+        'J' when direction == Direction.Undefined => Direction.North,
+        'J' when direction == Direction.East => Direction.North,
+        'J' when direction == Direction.South => Direction.West,
+        'L' when direction == Direction.Undefined => Direction.East,
+        'L' when direction == Direction.South => Direction.East,
+        'L' when direction == Direction.West => Direction.North,
+        '7' when direction == Direction.Undefined => Direction.South,
+        '7' when direction == Direction.East => Direction.South,
+        '7' when direction == Direction.North => Direction.West,
+        _ => Direction.Undefined
     };
 
     private enum NeighborStatus

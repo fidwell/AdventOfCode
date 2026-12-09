@@ -39,6 +39,8 @@ public class SolutionVerifier2026() : SolutionVerifier(2026)
     [DataRow(8, 2, false, DisplayName = "2026.08.2-problem")]
     [DataRow(9, 1, true, DisplayName = "2026.09.1-example")]
     [DataRow(9, 1, false, DisplayName = "2026.09.1-problem")]
+    [DataRow(9, 2, true, DisplayName = "2026.09.2-example")]
+    [DataRow(9, 2, false, DisplayName = "2026.09.2-problem")]
     public void Solve_2026(int day, int part, bool useExample)
     {
         var solver = PuzzleSolverFactory.Create(Year, day);
