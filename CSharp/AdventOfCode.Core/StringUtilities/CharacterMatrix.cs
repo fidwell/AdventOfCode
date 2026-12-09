@@ -63,6 +63,25 @@ public class CharacterMatrix
     }
 
     /// <summary>
+    /// Creates a copy of a character matrix.
+    /// </summary>
+    /// <param name="source">The source matrix to copy.</param>
+    public CharacterMatrix(CharacterMatrix source)
+    {
+        Width = source.Width;
+        Height = source.Height;
+        _data = new char[Width, Height];
+
+        for (var y = 0; y < Height; y++)
+        {
+            for (var x = 0; x < Width; x++)
+            {
+                _data[x, y] = source._data[x, y];
+            }
+        }
+    }
+
+    /// <summary>
     /// Gets a string representation of the grid, with each row separated by a newline character.
     /// </summary>
     public string DisplayString =>
