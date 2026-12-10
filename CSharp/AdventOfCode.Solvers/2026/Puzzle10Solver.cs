@@ -19,12 +19,12 @@ public class Puzzle10Solver : PuzzleSolver
 
     private static int CountForRegion(CharacterMatrix grid, bool isPartTwo)
     {
-        SingleRobotDistanceCache.Clear();
+        SingleRobotDistanceToGoalCache.Clear();
         Coord[] robotStarts = [.. grid.FindAllCharacters('@')];
 
         for (var i = 0; i < robotStarts.Length; i++)
         {
-            SingleRobotDistanceCache.Add(i, []);
+            SingleRobotDistanceToGoalCache.Add(i, []);
         }
 
         return isPartTwo
@@ -51,16 +51,37 @@ public class Puzzle10Solver : PuzzleSolver
             var robotStart = startingRobots[i];
             paths[i] = new HashSet<Coord>(GeometryAlgorithms.FloodFill(grid, robotStart, c => c != '#'));
             goals[i] = grid.FindAllCharacters('S').Single(paths[i].Contains);
+            PrecacheDistancesToGoal(i, paths[i], goals[i]);
         }
 
         return AStarSeveralRobots(paths, startingRobots, goals);
     }
 
+    private static void PrecacheDistancesToGoal(int robotIndex, IEnumerable<Coord> validCoords, Coord start)
+    {
+        SingleRobotDistanceToGoalCache[robotIndex].Clear();
+        var queue = new Queue<PathfindState>();
+        var initialState = new PathfindState(start, 0);
+        queue.Enqueue(initialState);
+        var visitedCoords = new HashSet<Coord>();
+
+        while (queue.Count > 0)
+        {
+            var thisState = queue.Dequeue();
+            visitedCoords.Add(thisState.Coord);
+            SingleRobotDistanceToGoalCache[robotIndex].Add(thisState.Coord, thisState.InstructionCount);
+
+            var nextStates = GetNextStates(validCoords, thisState.Coord, thisState.InstructionCount);
+            var validStates = nextStates.Where(s => !visitedCoords.Contains(s.Coord));
+            foreach (var nextState in validStates)
+            {
+                queue.Enqueue(nextState);
+            }
+        }
+    }
+
     private static int AStarOneRobot(int robotIndex, IEnumerable<Coord> validCoords, Coord start, Coord goal)
     {
-        if (SingleRobotDistanceCache[robotIndex].TryGetValue(start, out int cachedValue))
-            return cachedValue;
-
         var initialState = new PathfindState(start, 0);
         var queue = new PriorityQueue<PathfindState, int>();
         queue.Enqueue(initialState, 0);
@@ -72,7 +93,7 @@ public class Puzzle10Solver : PuzzleSolver
             var thisState = queue.Dequeue();
             if (thisState.Coord == goal)
             {
-                SingleRobotDistanceCache[robotIndex].Add(start, thisState.InstructionCount);
+                SingleRobotDistanceToGoalCache[robotIndex].Add(start, thisState.InstructionCount);
                 return thisState.InstructionCount;
             }
 
@@ -105,6 +126,11 @@ public class Puzzle10Solver : PuzzleSolver
             if (thisState.Coords.SequenceEqual(end))
                 return thisState.InstructionCount;
 
+            // Skip over any state we've already visited before
+            // (it already had a lower instruction count)
+            if (visitedStates.Contains(thisState))
+                continue;
+
             visitedStates.Add(thisState);
             var nextStates = GetNextStates(validCoords, thisState.Coords, thisState.InstructionCount);
             var unvisited = nextStates.Where(s => !visitedStates.Contains(s));
@@ -112,7 +138,7 @@ public class Puzzle10Solver : PuzzleSolver
             foreach (var nextState in unvisited)
             {
                 var nextDistances = nextState.Coords.Select((c, i) =>
-                    AStarOneRobot(i, validCoords[i], c, end[i]));
+                    SingleRobotDistanceToGoalCache[i][c]);
                 var furthestDistance = nextDistances.Max();
 
                 // For priority queue: sort by minimum possible moves.
@@ -173,6 +199,8 @@ public class Puzzle10Solver : PuzzleSolver
 
     // Cache A* distance values for part 2.
     // Outer dictionary's key is the index for a single robot.
+    // Inner dictionary's key is any coordinate that robot could land on.
+    // Return value is the distance from that coordinate to the goal.
     // Must clear before calculating each region.
-    private static readonly Dictionary<int, Dictionary<Coord, int>> SingleRobotDistanceCache = [];
+    private static readonly Dictionary<int, Dictionary<Coord, int>> SingleRobotDistanceToGoalCache = [];
 }
