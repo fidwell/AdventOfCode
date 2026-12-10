@@ -85,7 +85,8 @@ internal static class Solver
         int year, int day, int part, bool useExample)
     {
         var stopwatch = new Stopwatch();
-        ConsoleWriter.Info($"Solving day {day} part {part}...");
+        var exampleStr = useExample ? " with example data" : string.Empty;
+        ConsoleWriter.Info($"Solving day {day} part {part}{exampleStr}...");
         var input = await GetData(configuration, year, day, part, useExample);
         stopwatch.Start();
         var answer = solverFunc(input);

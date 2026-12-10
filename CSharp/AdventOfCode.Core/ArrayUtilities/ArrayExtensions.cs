@@ -134,4 +134,7 @@ public static class ArrayExtensions
 
         return ret;
     }
+
+    public static int GetHashCode(this IEnumerable<int> array) =>
+        array.Aggregate(0, (a, v) => HashCode.Combine(a, v.GetHashCode()));
 }
