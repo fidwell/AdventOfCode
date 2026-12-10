@@ -19,7 +19,8 @@ public class Puzzle12Solver : PuzzleSolver
         while (coordsToRegionize.Count != 0)
         {
             var start = coordsToRegionize[0];
-            var coords = GeometryAlgorithms.FloodFill(map, start);
+            var startChar = map.CharAt(start);
+            var coords = GeometryAlgorithms.FloodFill(map, start, c => c == startChar);
             plots.Add(new Region(map.CharAt(coords[0]), coords));
             coordsToRegionize.RemoveAll(coords.Contains);
         }

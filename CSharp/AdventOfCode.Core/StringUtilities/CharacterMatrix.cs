@@ -42,6 +42,31 @@ public class CharacterMatrix
     }
 
     /// <summary>
+    /// Creates a matrix of characters from a collection of string arrays.
+    /// </summary>
+    /// <param name="rows">An array of strings that represent each row.</param>
+    public CharacterMatrix(string[] rows)
+    {
+        Width = rows[0].Length;
+        Height = rows.Length;
+        _data = new char[Width, Height];
+
+        for (var y = 0; y < Height; y++)
+        {
+            var thisLine = rows[y];
+            if (thisLine.Length != Width)
+            {
+                throw new ArgumentException("All lines must be the same length.", nameof(rows));
+            }
+
+            for (var x = 0; x < thisLine.Length; x++)
+            {
+                _data[x, y] = thisLine[x];
+            }
+        }
+    }
+
+    /// <summary>
     /// Creates a matrix of characters initialized to one value.
     /// </summary>
     /// <param name="width">The width of the matrix.</param>
