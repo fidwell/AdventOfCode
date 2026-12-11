@@ -76,76 +76,27 @@ public partial class Puzzle11Solver : PuzzleSolver
         public readonly bool ConditionIsLessThan;
         public readonly long Comparand;
 
-        public long Execute(long accumulator)
-        {
-            if (HasCondition)
-            {
-                if (ConditionIsLessThan && accumulator >= Comparand)
-                    return accumulator;
-                if (!ConditionIsLessThan && accumulator <= Comparand)
-                    return accumulator;
-            }
+        public long Execute(long accumulator) => ConditionFulfilled(accumulator)
+            ? accumulator * (NegateAccumulator ? -1 : 1) + Operand
+            : accumulator;
 
-            return accumulator * (NegateAccumulator ? -1 : 1) + Operand;
-        }
+        private bool ConditionFulfilled(long value) =>
+            !HasCondition ||
+            (ConditionIsLessThan && value < Comparand) ||
+            (!ConditionIsLessThan && value > Comparand);
 
         // Returns the zero, one, or two inputs that would give this answer.
         public IEnumerable<long> Reverse(long target)
         {
-            if (HasCondition)
-            {
-                // Case: acc = Operand - acc if acc > Comparand
-                if (NegateAccumulator && !ConditionIsLessThan)
-                {
-                    // Condition fulfilled
-                    if (Operand - target > Comparand)
-                        yield return Operand - target;
+            var computedValue = NegateAccumulator
+                ? Operand - target
+                : target - Operand;
 
-                    // Condition not fulfilled
-                    if (target <= Comparand)
-                        yield return target;
-                }
+            if (!ConditionFulfilled(target))
+                yield return target;
 
-                // Case: acc = Operand - acc if acc < Comparand
-                else if (NegateAccumulator && ConditionIsLessThan)
-                {
-                    // Condition fulfilled
-                    if (Operand - target < Comparand)
-                        yield return Operand - target;
-
-                    // Condition not fulfilled
-                    if (target >= Comparand)
-                        yield return target;
-                }
-
-                // Case: acc = Operand + acc if acc > Comparand
-                else if (!NegateAccumulator && !ConditionIsLessThan)
-                {
-                    // Condition fulfilled
-                    if (target - Operand > Comparand)
-                        yield return target - Operand;
-
-                    // Condition not fulfilled
-                    if (target <= Comparand)
-                        yield return target;
-                }
-
-                // Case: acc = Operand + acc if acc < Comparand
-                else if (!NegateAccumulator && ConditionIsLessThan)
-                {
-                    // Condition fulfilled
-                    if (target - Operand < Comparand)
-                        yield return target - Operand;
-
-                    // Condition not fulfilled
-                    if (target >= Comparand)
-                        yield return target;
-                }
-            }
-            else
-            {
-                yield return (target - Operand) * (NegateAccumulator ? -1 : 1);
-            }
+            if (ConditionFulfilled(computedValue))
+                yield return computedValue;
         }
     }
 }
