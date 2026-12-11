@@ -15,10 +15,13 @@ public partial class Puzzle11Solver : PuzzleSolver
         // just run the rules in reverse, of course
         var instructions = input.SplitByNewline().Select(l => new Instruction(l));
         instructions = instructions.Reverse();
+        var instructionsParsed = 0;
 
         var currentValues = new HashSet<long>() { 2026 };
         foreach (var instruction in instructions)
         {
+            instructionsParsed++;
+            Console.WriteLine($"Calculating instruction {instructionsParsed}; {currentValues.Count} possible values");
             var newValues = new HashSet<long>();
             foreach (var value in currentValues)
             {
