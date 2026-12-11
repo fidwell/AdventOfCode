@@ -1,4 +1,4 @@
-﻿using AdventOfCode.Core.StringUtilities;
+using AdventOfCode.Core.StringUtilities;
 
 namespace AdventOfCode.Core.Ranges;
 
@@ -24,7 +24,7 @@ public static class RangeLongExtensions
     public static RangeLong Intersection(this RangeLong left, RangeLong right)
     {
         var intersectionStart = Math.Max(left.Start, right.Start);
-        var intersectionEnd = Math.Min(left.Start + left.Length, right.Start + right.Length);
+        var intersectionEnd = Math.Min(left.End, right.End);
         var intersectionLength = Math.Max(0, intersectionEnd - intersectionStart);
         return RangeLong.ByLength(intersectionStart, intersectionLength);
     }

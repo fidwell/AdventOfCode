@@ -12,29 +12,31 @@ public partial class Puzzle11Solver : PuzzleSolver
 
     public override object SolvePartTwo(string input)
     {
-        // just run the rules in reverse, of course
         var instructions = input.SplitByNewline().Select(l => new Instruction(l));
-        instructions = instructions.Reverse();
-        var instructionsParsed = 0;
 
-        var currentValues = new HashSet<long>() { 2026 };
-        foreach (var instruction in instructions)
+        const int target = 2026;
+        var startingRange = (target, target);
+        var ranges = new HashSet<(long, long)>
         {
-            instructionsParsed++;
-            Console.WriteLine($"Calculating instruction {instructionsParsed}; {currentValues.Count} possible values");
-            var newValues = new HashSet<long>();
-            foreach (var value in currentValues)
+            startingRange
+        };
+
+        foreach (var instruction in instructions.Reverse())
+        {
+            var newRanges = new HashSet<(long, long)>();
+            foreach (var range in ranges)
             {
-                var inputs = instruction.Reverse(value);
-                foreach (var i in inputs)
+                var instructionRanges = instruction.Reverse(range);
+                foreach (var i in instructionRanges)
                 {
-                    newValues.Add(i);
+                    newRanges.Add(i);
                 }
             }
-            currentValues = newValues;
+
+            ranges = [.. MergeNeighboringRanges(newRanges)];
         }
 
-        return currentValues.Count;
+        return ranges.Sum(r => r.Item2 - r.Item1 + 1);
     }
 
     [GeneratedRegex(@"acc = (-?\d+|acc) (\+|-) (-?\d+|acc)")]
@@ -47,6 +49,8 @@ public partial class Puzzle11Solver : PuzzleSolver
     {
         public Instruction(string definition)
         {
+            Definition = definition;
+
             var operationMatches = OperationRegex.Match(definition);
             var operand1 = operationMatches.Groups[1].Value;
             var operation = operationMatches.Groups[2].Value;
@@ -69,6 +73,8 @@ public partial class Puzzle11Solver : PuzzleSolver
             }
         }
 
+        public readonly string Definition;
+
         public readonly long Operand;
         public readonly bool NegateAccumulator;
 
@@ -85,18 +91,68 @@ public partial class Puzzle11Solver : PuzzleSolver
             (ConditionIsLessThan && value < Comparand) ||
             (!ConditionIsLessThan && value > Comparand);
 
-        // Returns the zero, one, or two inputs that would give this answer.
-        public IEnumerable<long> Reverse(long target)
+        public IEnumerable<(long, long)> Reverse((long, long) range)
         {
-            var computedValue = NegateAccumulator
-                ? Operand - target
-                : target - Operand;
+            if (HasCondition)
+            {
+                var valuesThatFailCondition = ConditionIsLessThan
+                    ? (Comparand, long.MaxValue)
+                    : (long.MinValue, Comparand);
+                var intersection = Intersection(range, valuesThatFailCondition);
+                if (IsValidRange(intersection))
+                    yield return intersection;
+            }
 
-            if (!ConditionFulfilled(target))
-                yield return target;
+            var mappedRange = (
+                NegateAccumulator ? Operand - range.Item1 : range.Item1 - Operand,
+                NegateAccumulator ? Operand - range.Item2 : range.Item2 - Operand);
+            if (NegateAccumulator)
+            {
+                mappedRange = (mappedRange.Item2, mappedRange.Item1);
+            }
 
-            if (ConditionFulfilled(computedValue))
-                yield return computedValue;
+            if (HasCondition)
+            {
+                var valuesThatPassCondition = ConditionIsLessThan
+                    ? (long.MinValue, Comparand - 1)
+                    : (Comparand + 1, long.MaxValue);
+                var intersection = Intersection(mappedRange, valuesThatPassCondition);
+                if (IsValidRange(intersection))
+                    yield return intersection;
+            }
+            else
+            {
+                yield return mappedRange;
+            }
         }
     }
+
+    private static List<(long, long)> MergeNeighboringRanges(IEnumerable<(long, long)> input)
+    {
+        var sorted = input.OrderBy(r => r.Item1).ToList();
+
+        for (var i = 0; i < sorted.Count - 1;)
+        {
+            if (sorted[i].Item2 + 1 == sorted[i + 1].Item1)
+            {
+                sorted[i] = (sorted[i].Item1, sorted[i + 1].Item2);
+                sorted.RemoveAt(i + 1);
+            }
+            else
+            {
+                i++;
+            }
+        }
+
+        return sorted;
+    }
+
+    private static (long, long) Intersection((long, long) left, (long, long) right)
+    {
+        var intersectionStart = Math.Max(left.Item1, right.Item1);
+        var intersectionEnd = Math.Min(left.Item2, right.Item2);
+        return (intersectionStart, intersectionEnd);
+    }
+
+    private static bool IsValidRange((long, long) range) => range.Item1 <= range.Item2;
 }
